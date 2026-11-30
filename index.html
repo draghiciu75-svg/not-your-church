@@ -2117,6 +2117,7 @@
           <li><a href="#connect" id="fNavConnect">Conectează-te</a></li>
           <li><a href="#prayer" id="fNavPrayer">Ajutor &amp; Lumânare</a></li>
           <li><a href="https://not-your-bible-chat.netlify.app" target="_blank" rel="noopener noreferrer" id="fNavBibleChat" style="color: var(--gold); font-weight: 700;">Not Your Bible Chat ↗</a></li>
+          <li><a href="investors.html" id="fNavInvestors" style="color: var(--gold); font-weight: 700;">Investitori &amp; Parteneri ↗</a></li>
         </ul>
       </div>
 
@@ -2405,6 +2406,7 @@
         fNavCert: "Adeverință",
         fNavConnect: "Conectează-te",
         fNavPrayer: "Ajutor & Lumânare",
+        fNavInvestors: "Investitori & Parteneri ↗",
         footerContactTitle: "Contact",
         footerContactDesc: "Ai o întrebare sau vrei să vorbești direct cu consilierul spiritual? Scrie-ne oricând.",
         footerContactCta: "Trimite un mesaj prin „Sunt nou aici” →",
@@ -2668,6 +2670,7 @@
         fNavCert: "Certificate",
         fNavConnect: "Connect",
         fNavPrayer: "Help & Candle",
+        fNavInvestors: "Investors & Partners ↗",
         footerContactTitle: "Contact Us",
         footerContactDesc: "Have a question or want to talk with our spiritual counselor? Reach out anytime.",
         footerContactCta: "Send a note via “I'm New Here” →",
@@ -2931,6 +2934,7 @@
         fNavCert: "Urkunde",
         fNavConnect: "Vernetzen",
         fNavPrayer: "Hilfe & Kerze",
+        fNavInvestors: "Investoren & Partner ↗",
         footerContactTitle: "Kontakt",
         footerContactDesc: "Hast du eine Frage oder möchtest mit unserem spirituellen Berater sprechen? Melde dich jederzeit.",
         footerContactCta: "Nachricht über „Ich bin neu hier“ senden →",
@@ -3556,7 +3560,7 @@
         "prayerFormTitle", "lblName", "lblMessage", "btnSendPrayer",
         "candleTitle", "candleDesc", "btnLightCandle",
         "footerAbout", "footerLinksTitle",
-        "fNavHome", "fNavAbout", "fNavDaily", "fNavMedia", "fNavBeliefs", "fNavCert", "fNavConnect", "fNavPrayer",
+        "fNavHome", "fNavAbout", "fNavDaily", "fNavMedia", "fNavBeliefs", "fNavCert", "fNavConnect", "fNavPrayer", "fNavInvestors",
         "footerContactTitle", "footerContactDesc", "footerContactCta", "footerFollowLabel"
       ];
 
@@ -3892,9 +3896,40 @@
       box.textContent = JSON.stringify(entry, null, 2) + ",";
     });
 
-    // Language Switcher
+    // Language Switcher (persists choice & supports ?lang=en|ro|de)
+    const STORAGE_KEY_LANG = "nyc_preferred_lang_v1";
+
+    function detectInitialLanguage() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const queryLang = (params.get("lang") || "").toLowerCase().trim();
+        if (ALL_LANGS.includes(queryLang)) return queryLang;
+      } catch (_) {}
+
+      try {
+        const saved = (localStorage.getItem(STORAGE_KEY_LANG) || "").toLowerCase().trim();
+        if (ALL_LANGS.includes(saved)) return saved;
+      } catch (_) {}
+
+      const browserLangs = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "en"];
+
+      for (const raw of browserLangs) {
+        const code = String(raw || "").toLowerCase().slice(0, 2);
+        if (code === "ro") return "ro";
+        if (code === "de") return "de";
+        if (code === "en") return "en";
+      }
+      return "en";
+    }
+
     document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+      btn.addEventListener("click", () => {
+        const nextLang = btn.dataset.lang;
+        try { localStorage.setItem(STORAGE_KEY_LANG, nextLang); } catch (_) {}
+        applyLanguage(nextLang);
+      });
     });
 
     // Reflection Oracle
@@ -4400,7 +4435,7 @@
     }
 
     initDynamicBrandPresence();
-    applyLanguage("ro");
+    applyLanguage(detectInitialLanguage());
   </script>
 </body>
 </html>
