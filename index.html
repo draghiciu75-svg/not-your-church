@@ -574,6 +574,15 @@
       white-space: pre-line;
       margin-bottom: 14px;
     }
+    .daily-post-img {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 14px;
+      display: block;
+      margin: 12px 0 16px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 6px 18px rgba(31, 28, 24, 0.08);
+    }
 
     .daily-author {
       font-size: 0.86rem;
@@ -2212,6 +2221,15 @@
         dailyBadgeToday: "Nota zilei",
         dailyBadgeArchive: "Arhivă optimistă",
         defaultDailyPosts: [
+                    {
+            date: "1 decembrie 2026",
+            title: "Cel mai bun Out of Office din istorie, inventat cu mii de ani înainte ca Silicon Valley să vândă liniștea pe bani grei.",
+            image: "sabat-detox.jpg",
+            imageAlt: "Exodul 20:8–10 — Sabatul: Digital Detox-ul original. Gratuit de peste 3.000 de ani.",
+            body: "",
+            author: "Constantin Ziegler — Founder & Consilier Spiritual, Influencer"
+          },
+
           {
             date: "30 noiembrie 2026",
             title: "Zgomotul armelor nu se aude doar la granițe, ci și în spatele ușilor închise 🕊️",
@@ -2477,6 +2495,15 @@
         dailyBadgeToday: "Today's Note",
         dailyBadgeArchive: "Cheerful Archive",
         defaultDailyPosts: [
+                    {
+            date: "December 1, 2026",
+            title: "The best Out of Office in history, invented thousands of years before Silicon Valley started selling silence for big money.",
+            image: "sabat-detox.jpg",
+            imageAlt: "Exodus 20:8–10 — Sabbath: The original Digital Detox. Free for over 3,000 years.",
+            body: "",
+            author: "Constantin Ziegler — Founder & Spiritual Counselor, Influencer"
+          },
+
           {
             date: "November 30, 2026",
             title: "The sound of weapons is not heard only at borders, but behind closed doors too 🕊️",
@@ -2742,6 +2769,15 @@
         dailyBadgeToday: "Notiz des Tages",
         dailyBadgeArchive: "Heiteres Archiv",
         defaultDailyPosts: [
+                    {
+            date: "1. Dezember 2026",
+            title: "Das beste „Out of Office“ der Geschichte – erfunden Jahrtausende bevor das Silicon Valley Stille für viel Geld verkaufte.",
+            image: "sabat-detox.jpg",
+            imageAlt: "2. Mose 20,8–10 — Der Sabbat: Das ursprüngliche Digital Detox. Kostenlos seit über 3.000 Jahren.",
+            body: "",
+            author: "Constantin Ziegler — Founder & Spiritueller Berater, Influencer"
+          },
+
           {
             date: "30. November 2026",
             title: "Der Lärm der Waffen ist nicht nur an den Grenzen zu hören, sondern auch hinter verschlossenen Türen 🕊️",
@@ -3440,11 +3476,22 @@
 
         footerRow.appendChild(shareRow);
 
-        article.appendChild(meta);
+                article.appendChild(meta);
         article.appendChild(h3);
-        article.appendChild(p);
+        if (post.image) {
+          const img = document.createElement("img");
+          img.src = post.image;
+          img.alt = post.imageAlt || post.title;
+          img.className = "daily-post-img";
+          img.loading = "lazy";
+          article.appendChild(img);
+        }
+        if (post.body) {
+          article.appendChild(p);
+        }
         article.appendChild(footerRow);
         article.appendChild(postStatus);
+
         feed.appendChild(article);
       });
     }
