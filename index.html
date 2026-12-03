@@ -51,14 +51,14 @@
   </script>
   <style>
     :root {
-      --bg-sunny: #fffaf0;
-      --bg-cream: #fef3dc;
-      --bg-peach: #fde6c4;
-      --bg-mint: #eef7f1;
-      --bg-sky: #eef5fc;
-      --bg-lavender: #f5f0fc;
-      --bg-rose: #fdf0f3;
-      --bg-sage: #edf4ea;
+      --bg-sunny: #fff6df;
+      --bg-cream: #ffedc2;
+      --bg-peach: #ffe0c2;
+      --bg-mint: #dff5e9;
+      --bg-sky: #dff0ff;
+      --bg-lavender: #eee5ff;
+      --bg-rose: #ffe2e8;
+      --bg-sage: #e5f1d8;
       --card-bg: #ffffff;
       --ink: #1f1c18;
       --muted: #575046;
@@ -93,7 +93,7 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(255, 250, 240, 0.94);
+      background: rgba(255, 247, 226, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1.5px solid var(--border);
@@ -240,7 +240,11 @@
 
     /* Sunny Hero */
     .hero {
-      background: radial-gradient(circle at 85% 15%, #ffe08a 0%, #fff4d6 45%, #fffaf0 100%);
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(255, 196, 74, 0.78) 0%, transparent 38%),
+        radial-gradient(ellipse at 88% 12%, rgba(255, 119, 96, 0.42) 0%, transparent 34%),
+        radial-gradient(ellipse at 70% 100%, rgba(104, 190, 173, 0.32) 0%, transparent 42%),
+        linear-gradient(135deg, #fff0b8 0%, #ffe0c8 48%, #f5e7ff 100%);
       border-bottom: 2px solid var(--border);
       padding: 64px 20px 76px;
     }
@@ -362,15 +366,15 @@
       z-index: 1;
     }
 
-    .sec-about { background: var(--bg-sunny); }
-    .sec-pastor-daily { background: var(--bg-lavender); }
-    .sec-media { background: var(--bg-rose); }
-    .sec-beliefs { background: var(--bg-cream); }
-    .sec-faq { background: var(--bg-mint); }
-    .sec-reflection { background: var(--bg-peach); }
-    .sec-cert { background: var(--bg-sky); }
-    .sec-connect { background: var(--bg-sage); }
-    .sec-prayer { background: var(--bg-sunny); }
+    .sec-about { background: linear-gradient(135deg, #fff6df 0%, #ffe9c9 100%); }
+    .sec-pastor-daily { background: linear-gradient(135deg, #eee5ff 0%, #e3eaff 100%); }
+    .sec-media { background: linear-gradient(135deg, #ffe2e8 0%, #ffe9d7 100%); }
+    .sec-beliefs { background: linear-gradient(135deg, #ffedc2 0%, #ffe2ae 100%); }
+    .sec-faq { background: linear-gradient(135deg, #dff5e9 0%, #e8f5d9 100%); }
+    .sec-reflection { background: linear-gradient(135deg, #ffe0c2 0%, #ffd5b5 100%); }
+    .sec-cert { background: linear-gradient(135deg, #dff0ff 0%, #e9e5ff 100%); }
+    .sec-connect { background: linear-gradient(135deg, #e5f1d8 0%, #d8f0df 100%); }
+    .sec-prayer { background: linear-gradient(135deg, #fff6df 0%, #fbe4c8 100%); }
 
     .section-head {
       max-width: 740px;
