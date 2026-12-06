@@ -3,63 +3,229 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Investors &amp; US Partners — Not Your Church</title>
-  <meta name="description" content="Still searching? Good. That's the whole point. 75M+ Americans left church, but never stopped searching. Not Your Church is where the search gets company." />
+  <title>Investors &amp; US Data Room — Not Your Church + Not Your Bible Chat</title>
+  <meta name="description" content="Still searching? Good. That's a 75M-person market. Interactive pre-seed pitch deck, competitive market map, and ARR simulator for Not Your Church + Not Your Bible Chat." />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#d94e1f" />
+  <meta name="theme-color" content="#152520" />
   <link rel="canonical" href="https://draghiciu75-svg.github.io/not-your-church/investors.html" />
+
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Not Your Church" />
   <meta property="og:url" content="https://draghiciu75-svg.github.io/not-your-church/investors.html" />
-  <meta property="og:title" content="Investors &amp; US Partners — Not Your Church" />
-  <meta property="og:description" content="Still searching? Good. That's the whole point. 75M+ Americans left church, but never stopped searching. Come as you are. Doubt out loud." />
+  <meta property="og:title" content="Investors &amp; US Data Room — Not Your Church" />
+  <meta property="og:description" content="75M+ Americans left church, not meaning. Explore our interactive 10-slide pre-seed deck, live AI companion, and ARR simulator." />
   <meta property="og:image" content="https://draghiciu75-svg.github.io/not-your-church/pastor.jpg" />
+
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Investors &amp; US Partners — Not Your Church" />
-  <meta name="twitter:description" content="Still searching? Good. That's the whole point. 75M+ Americans left church, but never stopped searching. Not Your Church is where the search gets company." />
+  <meta name="twitter:title" content="Investors &amp; US Data Room — Not Your Church" />
+  <meta name="twitter:description" content="Consumer AI + Open Community for the 75M+ Americans who left church, not meaning." />
   <meta name="twitter:image" content="https://draghiciu75-svg.github.io/not-your-church/pastor.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg-sunny: #fffaf0;
-      --bg-cream: #fef3dc;
-      --bg-mint: #eef7f1;
-      --bg-sky: #eef5fc;
-      --card-bg: #ffffff;
-      --ink: #1f1c18;
-      --muted: #575046;
-      --primary: #d94e1f;
-      --primary-hover: #b83d14;
-      --gold: #f2b705;
-      --dark: #1f1c18;
-      --border: rgba(31, 28, 24, 0.14);
-      --radius: 18px;
-      --maxw: 1080px;
+      --bg: #faf6ee;
+      --bg-alt: #f3ece0;
+      --surface: #fffdf9;
+      --forest: #152520;
+      --forest-mid: #1e352d;
+      --forest-soft: #2a463c;
+      --ink: #17231e;
+      --muted: #52615b;
+      --primary: #d94426;
+      --primary-hover: #b83318;
+      --gold: #e6a817;
+      --gold-light: #f8d46b;
+      --sage: #2b6e5d;
+      --border: rgba(21, 37, 32, 0.12);
+      --border-strong: rgba(21, 37, 32, 0.22);
+      --shadow-sm: 0 4px 16px rgba(21, 37, 32, 0.05);
+      --shadow-md: 0 14px 36px rgba(21, 37, 32, 0.09);
+      --shadow-lg: 0 24px 60px rgba(21, 37, 32, 0.16);
+      --radius: 20px;
+      --maxw: 1160px;
+      --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
+      background: var(--bg);
       color: var(--ink);
-      background: var(--bg-sunny);
-      line-height: 1.62;
+      line-height: 1.64;
+      -webkit-font-smoothing: antialiased;
     }
 
+    h1, h2, h3 { font-family: var(--font-serif); letter-spacing: -0.025em; color: var(--forest); }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    /* ================= NAVBAR ================= */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(255, 250, 240, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1.5px solid var(--border);
+      z-index: 80;
+      background: rgba(21, 37, 32, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f5f0e6;
     }
 
     .nav-wrap {
       max-width: var(--maxw);
       margin: 0 auto;
-      padding: 13px 20px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 66px;
+    }
+
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      color: #fff; display: grid; place-items: center; font-weight: 900;
+    }
+    .brand-title { font-family: var(--font-serif); font-weight: 700; font-size: 1rem; color: #fff; display: block; line-height: 1.1; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.64rem; color: var(--gold-light); letter-spacing: 0.11em; text-transform: uppercase; }
+
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: rgba(245, 240, 230, 0.78); transition: color 0.16s ease; white-space: nowrap; }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* ================= BUTTONS & TAGS ================= */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px; font-family: var(--font-sans);
+      font-size: 0.92rem; font-weight: 700; text-decoration: none;
+      border: 1.5px solid transparent; cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 24px rgba(217, 68, 38, 0.28); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-gold { background: var(--gold-light); color: var(--forest); font-weight: 800; }
+    .btn-gold:hover { background: var(--gold); }
+    .btn-ghost-dark { background: rgba(255, 255, 255, 0.08); color: #fff; border-color: rgba(255, 255, 255, 0.22); }
+    .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.15); }
+    .btn-secondary { background: var(--surface); color: var(--forest); border-color: var(--border-strong); }
+    .btn-sm { padding: 8px 14px; font-size: 0.82rem; border-radius: 9px; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.11em;
+      padding: 6px 13px; border-radius: 999px;
+      background: rgba(217, 68, 38, 0.1); color: var(--primary);
+      border: 1px solid rgba(217, 68, 38, 0.24); margin-bottom: 14px;
+    }
+    .eyebrow-gold {
+      background: rgba(248, 212, 107, 0.14); color: var(--gold-light);
+      border-color: rgba(248, 212, 107, 0.32);
+    }
+
+    /* ================= DARK EXECUTIVE HERO ================= */
+    .hero {
+      background:
+        radial-gradient(ellipse 60% 60% at 85% 15%, rgba(248, 212, 107, 0.18), transparent 65%),
+        radial-gradient(ellipse 45% 45% at 10% 85%, rgba(217, 68, 38, 0.16), transparent 65%),
+        linear-gradient(160deg, #101e19 0%, #182c25 60%, #1e372f 100%);
+      color: #f4efe6;
+      padding: clamp(54px, 7vw, 92px) 0 clamp(56px, 7vw, 88px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-inner { max-width: 900px; }
+    .hero h1 {
+      color: #fff;
+      font-size: clamp(2.3rem, 4.8vw, 3.9rem);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+      color: rgba(244, 239, 230, 0.84);
+      max-width: 720px;
+      margin-bottom: 12px;
+    }
+    .hero-tag {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--gold-light);
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .fact-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+    .fact-box span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .fact-box strong { font-size: 0.96rem; color: #fff; }
+
+    /* ================= SECTIONS ================= */
+    section { padding: clamp(60px, 7vw, 90px) 0; border-bottom: 1px solid var(--border); }
+    .sec-alt { background: var(--bg-alt); }
+    .sec-head { max-width: 760px; margin-bottom: 32px; }
+    .sec-head h2 { font-size: clamp(1.8rem, 3.1vw, 2.5rem); line-height: 1.15; margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 1.03rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h3 { font-size: 1.22rem; margin-bottom: 10px; }
+    .card p, .card li { color: var(--muted); font-size: 0.95rem; }
+    .card ul { padding-left: 18px; display: grid; gap: 8px; margin-top: 8px; }
+
+    /* ================= INTERACTIVE 10-SLIDE PITCH DECK ================= */
+    .deck-shell {
+      background: var(--forest);
+      color: #f4efe6;
+      border-radius: 24px;
+      border: 1px solid rgba(248, 212, 107, 0.25);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .deck-topbar {
+      padding: 14px 22px;
+      background: rgba(0, 0, 0, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -67,289 +233,274 @@
       gap: 12px;
     }
 
-    .brand {
-      text-decoration: none;
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--primary), var(--gold));
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-    }
-
-    .brand-title {
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      font-size: 1rem;
-      display: block;
-      line-height: 1.1;
-    }
-
-    .brand-sub {
+    .deck-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .deck-pill {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(244, 239, 230, 0.76);
+      font-family: var(--font-mono);
       font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--primary);
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .nav-links a:hover { color: var(--primary); }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-size: 0.95rem;
       font-weight: 700;
-      text-decoration: none;
-      border: 2px solid transparent;
+      padding: 6px 10px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.2s ease;
+      transition: all 0.15s ease;
+    }
+    .deck-pill.active {
+      background: var(--gold-light);
+      color: var(--forest);
+      border-color: var(--gold-light);
     }
 
-    .btn:hover { transform: translateY(-1px); }
-    .btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
-    .btn-primary { background: var(--primary); color: #ffffff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-secondary { background: #ffffff; color: var(--ink); border-color: var(--ink); }
-    .btn-dark { background: var(--dark); color: var(--gold); }
-
-    .hero {
-      background: radial-gradient(circle at 85% 15%, #ffe08a 0%, #fff4d6 45%, #fffaf0 100%);
-      border-bottom: 2px solid var(--border);
-      padding: 72px 20px 80px;
-    }
-
-    .hero-inner {
-      max-width: 860px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      background: var(--dark);
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 6px 15px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 3.35rem);
-      line-height: 1.14;
-      font-weight: 900;
-      margin-bottom: 16px;
-    }
-
-    .hero-sub {
-      font-size: clamp(1.08rem, 2vw, 1.28rem);
-      color: var(--muted);
-      max-width: 700px;
-      margin: 0 auto 18px;
-    }
-
-    .hero-tag {
-      font-size: clamp(1.05rem, 2vw, 1.25rem);
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 28px;
-    }
-
-    .hero-actions {
+    .deck-stage {
+      padding: clamp(28px, 4.5vw, 52px);
+      min-height: 360px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
     }
 
-    section {
-      padding: 64px 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .sec-cream { background: var(--bg-cream); }
-    .sec-mint { background: var(--bg-mint); }
-    .sec-sky { background: var(--bg-sky); }
-
-    .container {
-      max-width: var(--maxw);
-      margin: 0 auto;
-    }
-
-    .sec-head {
-      max-width: 740px;
-      margin-bottom: 30px;
-    }
-
-    .sec-tag {
-      display: inline-block;
+    .deck-kicker {
+      font-family: var(--font-mono);
       font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
-    .sec-head h2 {
-      font-size: clamp(1.6rem, 3vw, 2.25rem);
-      font-weight: 800;
-      line-height: 1.2;
+      color: var(--gold-light);
       margin-bottom: 10px;
     }
 
-    .sec-head p {
-      color: var(--muted);
+    .deck-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3vw, 2.45rem);
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .deck-lead {
       font-size: 1.03rem;
+      color: rgba(244, 239, 230, 0.84);
+      max-width: 780px;
+      margin-bottom: 22px;
     }
 
-    .grid-3 {
+    .deck-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
 
-    .grid-2 {
+    .deck-mini {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .deck-mini strong { display: block; color: var(--gold-light); font-family: var(--font-serif); font-size: 1.15rem; margin-bottom: 6px; }
+    .deck-mini p { font-size: 0.88rem; color: rgba(244, 239, 230, 0.8); }
+
+    .deck-controls {
+      padding: 16px 22px;
+      background: rgba(0, 0, 0, 0.22);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ================= 2x2 COMPETITIVE MATRIX ================= */
+    .quad-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 40px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .quad-grid {
+      position: relative;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+      background: var(--border-strong);
+      border: 2px solid var(--forest);
+      border-radius: 18px;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .quad-cell {
+      background: var(--bg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quad-cell.ours {
+      background: linear-gradient(135deg, #152520 0%, #233f35 100%);
+      color: #fff;
+    }
+
+    .quad-axis {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+    }
+    .quad-cell.ours .quad-axis { color: var(--gold-light); }
+
+    .quad-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--forest);
+      margin: 4px 6px 0 0;
+    }
+    .quad-cell.ours .quad-badge {
+      background: var(--gold-light);
+      color: var(--forest);
+      border-color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    /* ================= INTERACTIVE ARR SIMULATOR ================= */
+    .sim-shell {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 24px;
       align-items: start;
     }
 
-    .card {
-      background: var(--card-bg);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: 0 6px 18px rgba(31, 28, 24, 0.04);
+    .slider-row { margin-bottom: 20px; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--forest);
     }
-
-    .stat-num {
-      font-size: 2.3rem;
-      font-weight: 900;
+    .slider-val {
+      font-family: var(--font-mono);
       color: var(--primary);
-      line-height: 1.1;
-      margin-bottom: 8px;
+      background: rgba(217, 68, 38, 0.1);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
     }
 
-    .card h3 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 8px;
+    .sim-output {
+      background: var(--forest);
+      color: #f5f0e6;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
     }
 
-    .card p, .card li {
-      color: var(--muted);
-      font-size: 0.96rem;
+    .sim-arr-big {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      color: var(--gold-light);
+      line-height: 1.05;
+      margin: 6px 0 4px;
     }
 
-    .card ul {
-      padding-left: 18px;
+    .sim-kpis {
       display: grid;
-      gap: 8px;
-      margin-top: 8px;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .sim-kpi {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .sim-kpi span { display: block; font-family: var(--font-mono); font-size: 0.68rem; color: rgba(245, 240, 230, 0.68); text-transform: uppercase; }
+    .sim-kpi strong { font-size: 1.15rem; color: #fff; }
+
+    /* ================= ROADMAP & FOUNDER ================= */
+    .roadmap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .road-q {
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 800;
+      color: var(--primary); margin-bottom: 8px; display: block;
     }
 
     .founder-box {
-      background: #fff8e6;
-      border: 2px dashed var(--primary);
-      border-radius: var(--radius);
-      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(24px, 3.5vw, 38px);
       display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 26px;
+      grid-template-columns: 320px 1fr;
+      gap: 30px;
       align-items: center;
+      box-shadow: var(--shadow-md);
     }
-
     .founder-img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 3px solid rgba(217, 78, 31, 0.45);
+      border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3;
+      border: 3px solid var(--bg-alt); box-shadow: var(--shadow-md);
     }
+    .founder-img img { width: 100%; height: 100%; object-fit: cover; object-position: center center; }
 
-    .founder-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-    }
-
+    /* ================= FORMS ================= */
     .field-group { margin-bottom: 14px; }
-    .field-group label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 6px;
+    .field-group label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--forest); margin-bottom: 6px; }
+    .field-group input, .field-group select, .field-group textarea {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 1.5px solid var(--border-strong); background: #fff;
+      font-family: var(--font-sans); font-size: 0.94rem; color: var(--ink);
     }
-
-    .field-group input,
-    .field-group select,
-    .field-group textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 0.96rem;
-      color: var(--ink);
-    }
-
     .field-group textarea { min-height: 110px; resize: vertical; }
+    .status-msg { margin-top: 10px; font-size: 0.88rem; font-weight: 700; color: var(--sage); min-height: 1.3em; }
 
-    .status-msg {
-      margin-top: 12px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--primary-hover);
-      min-height: 1.4em;
+    .blurb-box {
+      margin-top: 18px;
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
     }
 
     footer {
-      background: var(--dark);
-      color: #d6cfc6;
-      padding: 34px 20px;
+      background: var(--forest);
+      color: rgba(245, 240, 230, 0.78);
+      padding: 36px 0;
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
+    footer a { color: var(--gold-light); font-weight: 700; text-decoration: none; }
 
-    footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
-
-    @media (max-width: 780px) {
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .fact-strip, .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
+      .deck-cards, .grid-3 { grid-template-columns: 1fr; }
+      .sim-shell, .grid-2, .quad-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .fact-strip, .roadmap-grid { grid-template-columns: 1fr; }
       .founder-box { grid-template-columns: 1fr; text-align: center; }
-      .founder-img { max-width: 280px; margin: 0 auto; }
+      .founder-img { max-width: 240px; margin: 0 auto; }
     }
   </style>
 </head>
@@ -360,166 +511,323 @@
         <span class="brand-icon" aria-hidden="true">+</span>
         <span>
           <span class="brand-title">Not Your Church</span>
-          <span class="brand-sub">Investors &amp; US Partners</span>
+          <span class="brand-sub">US Investor Data Room</span>
         </span>
       </a>
       <nav class="nav-links" aria-label="Investor navigation">
-        <a href="#market">Market</a>
-        <a href="#product">Product</a>
-        <a href="#business-model">Model</a>
+        <a href="#deck">10-Slide Deck</a>
+        <a href="#market-map">Market Map</a>
+        <a href="#simulator">ARR Simulator</a>
+        <a href="#roadmap">US Roadmap</a>
         <a href="#founder">Founder</a>
         <a href="#contact">Connect</a>
-        <a href="index.html?lang=en" style="color: var(--primary); font-weight: 800;">Live Site (EN) ↗</a>
       </nav>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a href="index.html?lang=en" class="btn btn-ghost-dark btn-sm">Live Site ↗</a>
+        <a href="#contact" class="btn btn-gold btn-sm">Request Call</a>
+      </div>
     </div>
   </div>
 
   <header class="hero">
-    <div class="hero-inner">
-      <span class="eyebrow">US Expansion · Pre-Seed &amp; Strategic Partnerships</span>
-      <h1>Still searching? Good. That's the whole point.</h1>
-      <p class="hero-sub">
-        75M+ Americans left church, but never stopped searching. <strong>Not Your Church</strong> is where the search gets company, and <strong>Not Your Bible Chat</strong> (AI-guided, taboo-free spiritual dialogue) is where the honest questions get asked.
-      </p>
-      <p class="hero-tag">Come as you are. Doubt out loud.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary">Partner or Invest With Us</a>
-        <a href="index.html?lang=en" class="btn btn-secondary">Explore Live Site (EN)</a>
-        <a href="https://not-your-bible-chat.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Try Not Your Bible Chat ↗</a>
+    <div class="container">
+      <div class="hero-inner">
+        <span class="eyebrow eyebrow-gold">US EXPANSION · PRE-SEED &amp; STRATEGIC PARTNERSHIPS</span>
+        <h1>Still searching? Good. That's a 75M-person US market.</h1>
+        <p class="hero-sub">
+          75M+ Americans walked away from institutional churches, yet never stopped searching for meaning, grounding, and real belonging. <strong>Not Your Church</strong> + <strong>Not Your Bible Chat</strong> combines a taboo-free AI spiritual companion ($1–$5/mo) with creator-led distribution and open human circles.
+        </p>
+        <p class="hero-tag">“Come as you are. Doubt out loud.”</p>
+        <div class="hero-actions">
+          <a href="#deck" class="btn btn-gold">Explore 10-Slide Interactive Deck ↓</a>
+          <a href="https://not-your-bible-chat.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Try Live AI Product ↗</a>
+          <a href="#contact" class="btn btn-ghost-dark">Schedule 15-Min Intro →</a>
+        </div>
+
+        <div class="fact-strip">
+          <div class="fact-box">
+            <span>Target Market</span>
+            <strong>75M+ US “Nones” &amp; SBNR</strong>
+          </div>
+          <div class="fact-box">
+            <span>Product Status</span>
+            <strong>Live MVP · EN / DE / RO</strong>
+          </div>
+          <div class="fact-box">
+            <span>Monetization</span>
+            <strong>$1–$5/mo AI Companion Pro</strong>
+          </div>
+          <div class="fact-box">
+            <span>Seeking in US</span>
+            <strong>Pre-Seed Angels &amp; Co-Founder</strong>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <section id="market">
+    <!-- Interactive 10-Slide Pitch Deck -->
+    <section id="deck">
       <div class="container">
         <div class="sec-head">
-          <span class="sec-tag">01 · Why Now</span>
+          <span class="eyebrow">01 · Interactive Pre-Seed Deck</span>
+          <h2>Browse All 10 Slides Right Here — Zero PDF Friction</h2>
+          <p>Use the numbered tabs, buttons, or your keyboard arrows (← / →) to step through the full investment thesis.</p>
+        </div>
+
+        <div class="deck-shell" tabindex="0" aria-label="Interactive 10-slide pitch deck">
+          <div class="deck-topbar">
+            <div class="deck-pills" id="deckPills"></div>
+            <span style="font-family:var(--font-mono);font-size:0.74rem;color:rgba(244,239,230,0.66);" id="deckCounter">SLIDE 01 / 10</span>
+          </div>
+
+          <div class="deck-stage" id="deckStage"></div>
+
+          <div class="deck-controls">
+            <button type="button" class="btn btn-ghost-dark btn-sm" id="btnDeckPrev">← Previous</button>
+            <span style="font-size:0.82rem;color:rgba(244,239,230,0.72);" id="deckHint">Keyboard ← / → supported</span>
+            <button type="button" class="btn btn-gold btn-sm" id="btnDeckNext">Next Slide →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2x2 Competitive White Space Matrix -->
+    <section id="market-map" class="sec-alt">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">02 · Category White Space</span>
           <h2>Too Spiritual for the Pews. Too Curious for the Wellness Apps.</h2>
-          <p>Americans are not losing the need for meaning, belonging, or spiritual grounding — they are walking away from guilt-driven institutions.</p>
+          <p>Hallow ($100M+ raised) and Glorify (a16z) proved spiritual consumer subscriptions print recurring revenue — while Calm &amp; Headspace proved secular wellness scale. Nobody owns the massive, unchurched middle.</p>
         </div>
-        <div class="grid-3">
+
+        <div class="quad-wrap">
+          <div class="quad-grid">
+            <div class="quad-cell">
+              <span class="quad-axis">High Spiritual Depth · Institutional / Dogmatic</span>
+              <div>
+                <h3 style="margin-bottom:8px;">Denominational Faith &amp; Devotional Apps</h3>
+                <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">Built for practicing believers who already accept institutional doctrine. Alienates skeptics and faith-deconstructing Americans.</p>
+                <span class="quad-badge">Hallow ($100M+)</span>
+                <span class="quad-badge">Glorify (a16z)</span>
+                <span class="quad-badge">Traditional Churches</span>
+              </div>
+            </div>
+
+            <div class="quad-cell ours">
+              <span class="quad-axis">★ WHITE SPACE WE OWN · High Honesty × Zero Dogma</span>
+              <div>
+                <h3 style="color:#fff;margin-bottom:8px;">Not Your Church + Not Your Bible Chat</h3>
+                <p style="font-size:0.92rem;color:rgba(255,255,255,0.84);margin-bottom:12px;">Theological depth (M.A. Theology) + 24/7 taboo-free AI dialogue + warm self-irony + real human Zoom circles. Built for the 75M+ unaffiliated US adults.</p>
+                <span class="quad-badge">Not Your Bible Chat (AI)</span>
+                <span class="quad-badge">US Human Circles</span>
+                <span class="quad-badge">$1–$5/mo Accessible</span>
+              </div>
+            </div>
+
+            <div class="quad-cell">
+              <span class="quad-axis">Low Spiritual Depth · Institutional / Passive</span>
+              <div>
+                <h3 style="margin-bottom:8px;">Legacy Self-Help &amp; Social Feeds</h3>
+                <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">Generic quote accounts and algorithmic feeds that spike dopamine without delivering real grounding or belonging.</p>
+                <span class="quad-badge">Algorithmic Feeds</span>
+                <span class="quad-badge">Generic Quote Apps</span>
+              </div>
+            </div>
+
+            <div class="quad-cell">
+              <span class="quad-axis">Secular Mindfulness · Non-Institutional</span>
+              <div>
+                <h3 style="margin-bottom:8px;">Secular Meditation &amp; Sleep Apps</h3>
+                <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">Great for sleep stories and breathing exercises, but intentionally avoid life's deeper existential, Scriptural, or moral questions — and charge $70+/yr.</p>
+                <span class="quad-badge">Calm ($2B Valuation)</span>
+                <span class="quad-badge">Headspace</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive ARR & Unit Economics Simulator -->
+    <section id="simulator">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">03 · Interactive Unit Economics</span>
+          <h2>Model Our Low-Friction Consumer AI Subscription ($1–$5/mo)</h2>
+          <p>Adjust monthly active seekers, conversion rate, price point, and churn — or test one of three US growth scenarios.</p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;">
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="seed">Year 1: Early US Traction (25K MAU)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="viral">Year 2: Creator Viral Wave (150K MAU)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="scale">Year 3: Category Breakout (500K MAU)</button>
+        </div>
+
+        <div class="sim-shell">
+          <div class="card">
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="slMau">Monthly Active Seekers (MAU)</label>
+                <span class="slider-val" id="valMau">150,000</span>
+              </div>
+              <input type="range" id="slMau" min="5000" max="500000" step="5000" value="150000" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="slConv">Free-to-Paid Conversion Rate</label>
+                <span class="slider-val" id="valConv">6.0%</span>
+              </div>
+              <input type="range" id="slConv" min="2" max="15" step="0.5" value="6" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="slArpu">AI Companion Pro Monthly Price</label>
+                <span class="slider-val" id="valArpu">$3.50/mo</span>
+              </div>
+              <input type="range" id="slArpu" min="1" max="5" step="0.5" value="3.5" />
+            </div>
+
+            <div class="slider-row" style="margin-bottom:0;">
+              <div class="slider-head">
+                <label for="slChurn">Estimated Monthly Churn</label>
+                <span class="slider-val" id="valChurn">6.0%</span>
+              </div>
+              <input type="range" id="slChurn" min="3" max="12" step="0.5" value="6" />
+            </div>
+          </div>
+
+          <div class="sim-output">
+            <span style="font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.1em;color:var(--gold-light);text-transform:uppercase;">PROJECTED ANNUAL RECURRING REVENUE (ARR)</span>
+            <div class="sim-arr-big" id="outArr">$378,000</div>
+            <p style="font-size:0.86rem;color:rgba(245,240,230,0.74);">Driven by organic creator-led CAC and accessible $1–$5/mo pricing with ~82% AI SaaS gross margin.</p>
+
+            <div class="sim-kpis">
+              <div class="sim-kpi">
+                <span>Paying Subscribers</span>
+                <strong id="outSubs">9,000</strong>
+              </div>
+              <div class="sim-kpi">
+                <span>Monthly Revenue (MRR)</span>
+                <strong id="outMrr">$31,500</strong>
+              </div>
+              <div class="sim-kpi">
+                <span>Est. Gross Profit (82%)</span>
+                <strong id="outMargin">$309,960/yr</strong>
+              </div>
+              <div class="sim-kpi">
+                <span>Implied Subscriber LTV</span>
+                <strong id="outLtv">$58.33</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12-Month US Go-To-Market Roadmap -->
+    <section id="roadmap" class="sec-alt">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">04 · US Execution Plan</span>
+          <h2>12-Month US Go-To-Market &amp; Product Roadmap</h2>
+          <p>Capital-efficient creator-led distribution paired with rapid consumer-AI iteration.</p>
+        </div>
+
+        <div class="roadmap-grid">
           <article class="card">
-            <div class="stat-num">75M+</div>
-            <h3>Religiously Unaffiliated US Adults</h3>
-            <p>Nearly 3 in 10 US adults identify as “Spiritual, Not Religious” or religiously unaffiliated (“The Nones”) — the fastest-growing spiritual demographic in America.</p>
+            <span class="road-q">Q1 · FOUNDATION</span>
+            <h3>US Launch &amp; Pro Billing</h3>
+            <p>Launch Stripe pay-what's-fair ($1–$5/mo) inside Not Your Bible Chat, persistent reflection memory, and inaugural US EST/PST Zoom circles.</p>
           </article>
           <article class="card">
-            <div class="stat-num">Proven VC Category</div>
-            <h3>Billion-Dollar Demand for Meaning</h3>
-            <p>Category leaders like <strong>Calm</strong>, <strong>Headspace</strong>, <strong>Hallow</strong> ($100M+ raised), and <strong>Glorify</strong> (a16z-backed) proved consumers pay consistently for daily spiritual and mental-wellness habits.</p>
+            <span class="road-q">Q2 · DISTRIBUTION</span>
+            <h3>Creator &amp; Podcast Engine</h3>
+            <p>Partner with 15+ US “faith deconstruction” &amp; SBNR podcasters and TikTok/Reels creators; push viral 1080×1350 certificate sharing loops.</p>
           </article>
           <article class="card">
-            <div class="stat-num">White Space</div>
-            <h3>Honest Humor + Real Humanity + AI</h3>
-            <p>Traditional faith apps alienate skeptics and “deconstructing” Christians; secular meditation apps avoid life’s deeper spiritual questions. We own the bridge in between.</p>
+            <span class="road-q">Q3 · RETENTION</span>
+            <h3>Voice Companion &amp; Mobile</h3>
+            <p>Ship conversational voice reflection mode, daily personalized morning grounding, and iOS/Android PWA wrapper to drive DAU/MAU habit loops.</p>
+          </article>
+          <article class="card">
+            <span class="road-q">Q4 · SCALE</span>
+            <h3>Seed Readiness &amp; Network</h3>
+            <p>Reach 5,000+ paying US subscribers, onboard independent US spiritual counselors onto hosted circles, and prepare institutional Seed round.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="product" class="sec-cream">
+    <!-- Founder-Market Fit -->
+    <section id="founder">
       <div class="container">
         <div class="sec-head">
-          <span class="sec-tag">02 · The Ecosystem</span>
-          <h2>Three Interlocking Pillars Designed for Organic Viral Acquisition &amp; Daily Retention</h2>
-          <p>Built lean and already live in <strong>English, German, and Romanian</strong> (auto-detected by visitor locale).</p>
+          <span class="eyebrow">05 · Founder-Market Fit</span>
+          <h2>Built by a Founder Who Lived Both Sides of the Problem</h2>
         </div>
-        <div class="grid-3">
-          <article class="card">
-            <h3>1. Not Your Bible Chat (AI Companion)</h3>
-            <p>An always-on, zero-judgment AI dialogue space where believers, agnostics, atheists, and curious minds can ask taboo questions about Scripture, meaning, and life without lectures or shame.</p>
-          </article>
-          <article class="card">
-            <h3>2. Viral Anti-Dogmatic Community Hub</h3>
-            <p>Daily short-form spiritual reflections (auto-translated across EN/DE/RO), shareable 1080×1350 PNG “Honorary Skeptic / Cosmic Innocence” certificates built for Instagram Stories &amp; TikTok, and an eco-candle &amp; mutual-aid wall.</p>
-          </article>
-          <article class="card">
-            <h3>3. Real Human Circles (Zoom &amp; Counselors)</h3>
-            <p>Online small groups and direct access to non-judgmental spiritual counseling — converting digital curiosity into authentic belonging.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section id="business-model" class="sec-mint">
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-tag">03 · Business Model &amp; US Go-To-Market</span>
-          <h2>Creator-Led Distribution Meets Simple Subscription Revenue</h2>
-          <p>Low-CAC viral growth via short-form video and shareable tools, monetized through one affordable AI Companion subscription.</p>
-        </div>
-        <div class="grid-2">
-          <article class="card">
-            <h3>Monetization Roadmap</h3>
-            <ul>
-              <li><strong>AI Companion Pro ($1–$5/mo):</strong> Personalized daily reflections, unlimited deep conversations in <em>Not Your Bible Chat</em>, voice reflection mode, and journaling history.</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>What We Are Seeking in Silicon Valley &amp; the US</h3>
-            <ul>
-              <li><strong>Pre-Seed Angels &amp; Micro-VCs:</strong> Consumer AI, mental-wellness, and community-tech investors aligned with human-first spiritual tech.</li>
-              <li><strong>US Co-Founder / Growth Partner:</strong> Product/engineering or US consumer-growth builder eager to scale <em>Not Your Church + Bible Chat</em> across North America.</li>
-              <li><strong>Media &amp; Creator Partners:</strong> US podcasters, TikTok/YouTube creators, and authors speaking to “spiritual, not religious” and faith-deconstruction audiences.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="founder" class="sec-sky">
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-tag">04 · Founder</span>
-          <h2>Built by a Founder Who Understands Both Spiritual Hunger and Institutional Burnout</h2>
-        </div>
         <div class="founder-box">
           <div class="founder-img">
-            <img src="pastor.jpg" alt="Constantin Ziegler — Founder &amp; Spiritual Counselor" />
+            <img src="pastor.jpg?v=20261206" alt="Constantin Daniel Ziegler — Founder" />
           </div>
           <div>
-            <h3 style="font-size: 1.4rem; margin-bottom: 6px;">Constantin Daniel Ziegler</h3>
-            <p style="font-weight: 700; color: var(--primary); margin-bottom: 12px;">Founder &amp; Spiritual Counselor · M.A. Theology (Friedensau, Germany) · Based in Regensburg (Open to US Relocation)</p>
-            <p style="margin-bottom: 10px;">
-              After completing his Master’s in Theology at Friedensau Adventist University in Germany and being accepted to pursue a PhD under a renowned German Evangelical theologian, Constantin experienced firsthand how denominational boundaries, hierarchy, and institutional politics can stand in the way of sincere service to people.
+            <h3 style="font-size:1.55rem;margin-bottom:4px;">Constantin Daniel Ziegler</h3>
+            <p style="font-weight:700;color:var(--primary);margin-bottom:12px;">
+              Founder &amp; Spiritual Counselor · M.A. Theology (Friedensau, Germany) · Open to US Relocation
             </p>
-            <p style="margin-bottom: 10px;">
-              “People didn’t stop needing spiritual guidance, peace, or honesty — they just got tired of institutional hierarchy, rigid borders, and guilt. Using modern AI-assisted development, I built <strong>Not Your Church</strong> and <strong>Not Your Bible Chat</strong> outside every denomination so believers, agnostics, atheists, and the spiritually exhausted finally have an authentic place built purely for people.”
+            <p style="color:var(--muted);margin-bottom:10px;">
+              After completing his Master’s in Theology at Friedensau Adventist University in Germany and being accepted to pursue a PhD under a renowned German Evangelical theologian, Constantin experienced firsthand how denominational boundaries, hierarchy, and institutional politics obstruct sincere human care.
             </p>
-            <p style="color: var(--muted); font-size: 0.94rem;">
-              Operating live across English, German, and Romanian — ready to travel/relocate to the US and actively seeking Silicon Valley pre-seed investors, a technical/growth US co-founder, and creator partners.
+            <p style="color:var(--ink);margin-bottom:10px;">
+              “People didn’t stop needing spiritual peace or honesty — they just got tired of institutional guilt. Using modern AI-assisted development, I shipped <strong>Not Your Church</strong> and <strong>Not Your Bible Chat</strong> live across English, German, and Romanian so seekers, skeptics, and the spiritually exhausted finally have a space built purely for humans.”
+            </p>
+            <p style="color:var(--muted);font-size:0.92rem;">
+              Actively seeking <strong>US Pre-Seed Angels &amp; Micro-VCs</strong>, a <strong>US Technical/Growth Co-Founder</strong>, and <strong>US Creator/Podcast Partners</strong>.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact">
+    <!-- Investor Inquiry & Forwardable Intro -->
+    <section id="contact" class="sec-alt">
       <div class="container">
-        <div class="grid-2">
+        <div class="grid-2" style="align-items:start;">
           <div>
-            <span class="sec-tag">05 · Let’s Talk</span>
-            <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px;">Request Our Full Pitch Deck or Schedule a 15-Minute Intro Call</h2>
-            <p style="color: var(--muted); margin-bottom: 18px;">
-              Whether you are an angel investor, pre-seed VC, potential US co-founder, or creator partner — drop a quick note and Constantin will reply personally.
+            <span class="eyebrow">06 · Let's Talk</span>
+            <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:12px;">Schedule a 15-Minute Intro Call or Request Full Metrics</h2>
+            <p style="color:var(--muted);margin-bottom:20px;">
+              Whether you're a Silicon Valley angel, pre-seed consumer-AI investor, prospective US co-founder, or US media creator — send a quick note and Constantin will reply personally within 24 hours.
             </p>
-            <div class="card" style="background: var(--bg-cream);">
-              <h3>Quick Live Links</h3>
+
+            <div class="card">
+              <h3>Live Product &amp; Channels</h3>
               <ul>
-                <li>Main Platform (EN): <a href="index.html?lang=en" style="color: var(--primary); font-weight: 700;">draghiciu75-svg.github.io/not-your-church/?lang=en</a></li>
-                <li>AI Companion App: <a href="https://not-your-bible-chat.netlify.app" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700;">not-your-bible-chat.netlify.app ↗</a></li>
+                <li>Consumer Platform (EN): <a href="index.html?lang=en" style="color:var(--primary);font-weight:700;">draghiciu75-svg.github.io/not-your-church ↗</a></li>
+                <li>Live AI Companion App: <a href="https://not-your-bible-chat.netlify.app/" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">not-your-bible-chat.netlify.app ↗</a></li>
                 <li>Social Channels:
-                  <a href="https://www.facebook.com/profile.php?id=61574697696437" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 700;">Facebook</a> ·
-                  <a href="https://www.instagram.com/dancos.1/" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 700;">Instagram</a> ·
-                  <a href="https://www.tiktok.com/@danieldraghiciu0" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 700;">TikTok</a>
+                  <a href="https://www.facebook.com/NotYourChurch" target="_blank" rel="noopener noreferrer" style="font-weight:700;">Facebook</a> ·
+                  <a href="https://www.instagram.com/dancos.1/" target="_blank" rel="noopener noreferrer" style="font-weight:700;">Instagram</a> ·
+                  <a href="https://www.tiktok.com/@danieldraghiciu0" target="_blank" rel="noopener noreferrer" style="font-weight:700;">TikTok</a> ·
+                  <a href="https://x.com/danielc93591801" target="_blank" rel="noopener noreferrer" style="font-weight:700;">X</a>
                 </li>
               </ul>
+
+              <div class="blurb-box">
+                <strong style="color:var(--forest);display:block;margin-bottom:6px;">Forwardable 1-Paragraph Investor Blurb:</strong>
+                <p id="forwardBlurb">Not Your Church + Not Your Bible Chat is building the AI spiritual companion ($1–$5/mo) and open human community for the 75M+ Americans who left institutional church but not meaning. Founded by M.A. Theologian &amp; AI-native builder Constantin Ziegler, the platform is already live across EN/DE/RO and expanding to the US. Live data room: https://draghiciu75-svg.github.io/not-your-church/investors.html</p>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnCopyBlurb" style="margin-top:10px;">Copy Forwardable Blurb</button>
+                <span id="blurbStatus" style="margin-left:10px;font-size:0.8rem;font-weight:700;color:var(--sage);"></span>
+              </div>
             </div>
           </div>
 
           <div class="card">
-            <h3 style="margin-bottom: 14px;">Investor &amp; Partner Inquiry</h3>
+            <h3 style="margin-bottom:16px;">US Investor &amp; Partner Inquiry</h3>
             <form id="investorForm" novalidate>
               <div class="field-group">
                 <label for="invName">Your Name *</label>
@@ -527,26 +835,35 @@
               </div>
               <div class="field-group">
                 <label for="invEmail">Work Email *</label>
-                <input type="email" id="invEmail" required placeholder="alex@fund.vc" />
+                <input type="email" id="invEmail" required placeholder="alex@seedfund.vc" />
               </div>
               <div class="field-group">
-                <label for="invOrg">Fund / Company / Channel</label>
-                <input type="text" id="invOrg" placeholder="e.g. Seed Fund / Podcast / Independent" />
+                <label for="invOrg">Fund / Company / Podcast</label>
+                <input type="text" id="invOrg" placeholder="e.g. Consumer AI Fund / Angel / Creator" />
               </div>
               <div class="field-group">
                 <label for="invRole">I am reaching out as...</label>
                 <select id="invRole">
-                  <option value="Angel / VC Investor">Angel / VC Investor</option>
-                  <option value="Potential US Co-Founder">Potential US Co-Founder</option>
+                  <option value="Pre-Seed Angel / Micro-VC">Pre-Seed Angel / Micro-VC</option>
+                  <option value="Potential US Co-Founder (Tech / Growth)">Potential US Co-Founder (Tech / Growth)</option>
                   <option value="US Creator / Podcast Partner">US Creator / Podcast Partner</option>
                   <option value="Advisor / Strategic Partner">Advisor / Strategic Partner</option>
                 </select>
               </div>
               <div class="field-group">
-                <label for="invMsg">Message *</label>
-                <textarea id="invMsg" required placeholder="Share a quick note — happy to send our 10-slide deck or hop on a 15-min call."></textarea>
+                <label for="invCheck">Typical Check Size / Focus (Optional)</label>
+                <select id="invCheck">
+                  <option value="Not applicable / Partnership">Not applicable / Partnership</option>
+                  <option value="$10K–$50K Angel Check">$10K–$50K Angel Check</option>
+                  <option value="$50K–$250K Pre-Seed">$50K–$250K Pre-Seed</option>
+                  <option value="$250K+ Lead / Institutional">$250K+ Lead / Institutional</option>
+                </select>
               </div>
-              <button type="submit" class="btn btn-primary" id="btnInvSubmit">Send Inquiry</button>
+              <div class="field-group">
+                <label for="invMsg">Message *</label>
+                <textarea id="invMsg" required placeholder="Happy to hop on a 15-minute intro call or share deeper product metrics."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" id="btnInvSubmit" style="width:100%;">Send Inquiry to Founder</button>
               <div class="status-msg" id="invStatus" role="status" aria-live="polite"></div>
             </form>
           </div>
@@ -556,12 +873,226 @@
   </main>
 
   <footer>
-    <p>© <span id="yr"></span> Not Your Church · Constantin Ziegler · <a href="index.html?lang=en">Back to Main Site (EN)</a></p>
+    <div class="container">
+      <p>© <span id="yr"></span> Not Your Church · Constantin Daniel Ziegler · <a href="index.html?lang=en">Back to Consumer Platform (EN)</a></p>
+    </div>
   </footer>
 
   <script>
     const WEB3FORMS_KEY = "4a7d9765-b8ad-450d-9c22-73559e0d88c4";
     document.getElementById("yr").textContent = String(new Date().getFullYear());
+
+    /* ================= 10-SLIDE INTERACTIVE PITCH DECK ================= */
+    const slides = [
+      {
+        kicker: "01 · THE THESIS",
+        title: "Still searching? Good. That's the whole point.",
+        lead: "75M+ US adults left institutional churches, yet loneliness and hunger for meaning are at all-time highs. We are building the honest, AI-native spiritual companion and human community built specifically for them.",
+        cards: [
+          { t: "Not Your Bible Chat", b: "24/7 taboo-free AI dialogue for honest questions about Scripture, doubt, and daily peace." },
+          { t: "Not Your Church", b: "Warm, self-ironic editorial & viral community hub dismantling institutional guilt." },
+          { t: "US Human Circles", b: "Small Zoom cohorts across EST–PST converting digital curiosity into real belonging." }
+        ]
+      },
+      {
+        kicker: "02 · THE PROBLEM",
+        title: "Stuck Between Guilt-Driven Pews and Hollow Wellness Apps.",
+        lead: "Modern Americans want depth without dogma — yet today's market forces a false binary.",
+        cards: [
+          { t: "Institutional Burnout", b: "Millions left church due to politics, rigidity, and shame around honest questions." },
+          { t: "Shallow Mindfulness", b: "Calm and Headspace help you sleep, but dodge deep existential and spiritual questions." },
+          { t: "Epidemic of Isolation", b: "Leaving a congregation often means losing community overnight — leaving seekers alone." }
+        ]
+      },
+      {
+        kicker: "03 · MARKET SIZE",
+        title: "75M+ Unaffiliated US Adults in a Proven $1B+ Consumer Category.",
+        lead: "Nearly 3 in 10 US adults now identify as religiously unaffiliated or 'Spiritual, Not Religious' — the fastest-growing spiritual demographic in North America.",
+        cards: [
+          { t: "Hallow ($100M+ Raised)", b: "Proved Americans pay recurring subscriptions for daily spiritual habits." },
+          { t: "Glorify (a16z Backed)", b: "Validated Silicon Valley venture appetite for faith-tech distribution." },
+          { t: "Our Unserved Wedge", b: "The 75M+ Americans who bounce off Hallow/Glorify but still crave depth." }
+        ]
+      },
+      {
+        kicker: "04 · THE PRODUCT ECOSYSTEM",
+        title: "Three Interlocking Loops Already Live Across 3 Languages.",
+        lead: "Built lean and shipping fast in English, German, and Romanian — ready for US-first scaling.",
+        cards: [
+          { t: "1. AI Companion (Retention)", b: "Not Your Bible Chat delivers immediate 24/7 clarity, historical context, and empathy." },
+          { t: "2. Viral Hub (Acquisition)", b: "Daily column + 1080×1350 shareable PNG certificates built for IG Stories & TikTok." },
+          { t: "3. Human Circles (Trust)", b: "Live US Zoom salons and M.A.-theologian counseling build deep brand loyalty." }
+        ]
+      },
+      {
+        kicker: "05 · WHY NOW",
+        title: "Three Cultural & Tech Tailwinds Converging in 2026.",
+        lead: "This company could not have been built five years ago.",
+        cards: [
+          { t: "Consumer AI Maturity", b: "LLMs can now hold nuanced, empathetic, historically grounded conversations at pennies per user." },
+          { t: "Mainstream Deconstruction", b: "Faith-deconstruction podcasts and SBNR TikTok communities reach tens of millions weekly." },
+          { t: "Loneliness Crisis", b: "Surgeon General spotlighted isolation — consumers actively seek low-pressure third places." }
+        ]
+      },
+      {
+        kicker: "06 · BUSINESS MODEL",
+        title: "Accessible $1–$5/mo AI Companion Pro Built for Mass Conversion.",
+        lead: "Instead of $70/year paywalls that trigger resentment, our accessible $1–$5/mo subscription unlocks mass consumer adoption with ~82% gross margin.",
+        cards: [
+          { t: "Free Community Funnel", b: "Daily column, starter AI prompts, certificate generator, and eco-candle wall stay 100% free." },
+          { t: "AI Pro ($1–$5/mo)", b: "Unlimited deep conversations, personalized daily grounding, private history, and voice mode." },
+          { t: "High Margin SaaS", b: "Low token cost per session yields strong SaaS unit economics even at accessible pricing." }
+        ]
+      },
+      {
+        kicker: "07 · DISTRIBUTION ENGINE",
+        title: "Creator-Led Organic Growth With Near-Zero Paid CAC.",
+        lead: "Self-ironic honesty travels organically on TikTok, Reels, and podcasts in a way solemn institutions cannot replicate.",
+        cards: [
+          { t: "Viral Artifacts", b: "1080×1350 'Honorary Skeptic' PNG certificates drive peer-to-peer story shares." },
+          { t: "US Creator Collabs", b: "Partnering with US exvangelical/deconstruction podcasters, authors, and progressive chaplains." },
+          { t: "Daily Short-Form", b: "Founder's sharp, witty daily notes translate directly into 45-second vertical video hooks." }
+        ]
+      },
+      {
+        kicker: "08 · COMPETITIVE MOAT",
+        title: "Authentic Tone + Theological Rigor Is Surprisingly Hard to Copy.",
+        lead: "Generic AI wrappers sound robotic; traditional churches cannot laugh at themselves.",
+        cards: [
+          { t: "M.A. Theology Backbone", b: "Grounded in real scholarship — not shallow internet clichés or rigid dogma." },
+          { t: "Category-Defining Brand", b: "'Not Your Church' instantly signals safety and wit to burned-out seekers." },
+          { t: "Human + AI Hybrid", b: "Community relationships create switching costs no standalone chatbot can match." }
+        ]
+      },
+      {
+        kicker: "09 · FOUNDER VELOCITY",
+        title: "Lived Domain Insight Meets AI-Native Execution.",
+        lead: "Constantin Daniel Ziegler combines academic theological credibility (M.A. Friedensau, PhD acceptance) with rapid solo AI-assisted product shipping.",
+        cards: [
+          { t: "Shipped Already", b: "Both Not Your Church (EN/DE/RO) and Not Your Bible Chat are live in production today." },
+          { t: "Authentic Voice", b: "Firsthand understanding of institutional burnout earns instant trust with our core audience." },
+          { t: "US-Ready", b: "Open to US relocation and actively recruiting a US technical/growth co-founder." }
+        ]
+      },
+      {
+        kicker: "10 · THE ASK",
+        title: "Partner With Us to Capture the US SBNR Category.",
+        lead: "We are connecting with US pre-seed angels, consumer-AI micro-VCs, and a US co-founder to execute our 12-month North American launch.",
+        cards: [
+          { t: "Pre-Seed Capital", b: "Fuel Stripe Pro launch, voice AI reflection mode, and US creator partnerships." },
+          { t: "US Co-Founder", b: "Product/engineering or consumer-growth partner passionate about human-first AI." },
+          { t: "Next Step", b: "Try Not Your Bible Chat live, model the numbers below, and book a 15-min founder call." }
+        ]
+      }
+    ];
+
+    let deckIdx = 0;
+    const deckPills = document.getElementById("deckPills");
+    const deckStage = document.getElementById("deckStage");
+    const deckCounter = document.getElementById("deckCounter");
+
+    function renderDeck() {
+      const s = slides[deckIdx];
+      deckCounter.textContent = `SLIDE ${String(deckIdx + 1).padStart(2, "0")} / ${slides.length}`;
+      deckPills.innerHTML = "";
+      slides.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "deck-pill" + (i === deckIdx ? " active" : "");
+        b.textContent = String(i + 1).padStart(2, "0");
+        b.addEventListener("click", () => { deckIdx = i; renderDeck(); });
+        deckPills.appendChild(b);
+      });
+
+      deckStage.innerHTML = `
+        <div>
+          <div class="deck-kicker">${s.kicker}</div>
+          <h3 class="deck-title">${s.title}</h3>
+          <p class="deck-lead">${s.lead}</p>
+        </div>
+        <div class="deck-cards">
+          ${s.cards.map((c) => `
+            <div class="deck-mini">
+              <strong>${c.t}</strong>
+              <p>${c.b}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    document.getElementById("btnDeckPrev").addEventListener("click", () => {
+      deckIdx = (deckIdx - 1 + slides.length) % slides.length;
+      renderDeck();
+    });
+    document.getElementById("btnDeckNext").addEventListener("click", () => {
+      deckIdx = (deckIdx + 1) % slides.length;
+      renderDeck();
+    });
+    document.querySelector(".deck-shell").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { deckIdx = (deckIdx + 1) % slides.length; renderDeck(); }
+      if (e.key === "ArrowLeft") { deckIdx = (deckIdx - 1 + slides.length) % slides.length; renderDeck(); }
+    });
+    renderDeck();
+
+    /* ================= LIVE ARR SIMULATOR ================= */
+    const slMau = document.getElementById("slMau");
+    const slConv = document.getElementById("slConv");
+    const slArpu = document.getElementById("slArpu");
+    const slChurn = document.getElementById("slChurn");
+
+    function fmtUsd(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+
+    function updateSim() {
+      const mau = Number(slMau.value);
+      const conv = Number(slConv.value);
+      const arpu = Number(slArpu.value);
+      const churn = Number(slChurn.value);
+
+      const subs = Math.round(mau * (conv / 100));
+      const mrr = subs * arpu;
+      const arr = mrr * 12;
+      const gross = arr * 0.82;
+      const ltv = arpu / (churn / 100);
+
+      document.getElementById("valMau").textContent = mau.toLocaleString("en-US");
+      document.getElementById("valConv").textContent = conv.toFixed(1) + "%";
+      document.getElementById("valArpu").textContent = "$" + arpu.toFixed(2) + "/mo";
+      document.getElementById("valChurn").textContent = churn.toFixed(1) + "%";
+
+      document.getElementById("outArr").textContent = fmtUsd(arr);
+      document.getElementById("outSubs").textContent = subs.toLocaleString("en-US");
+      document.getElementById("outMrr").textContent = fmtUsd(mrr);
+      document.getElementById("outMargin").textContent = fmtUsd(gross) + "/yr";
+      document.getElementById("outLtv").textContent = "$" + ltv.toFixed(2);
+    }
+
+    [slMau, slConv, slArpu, slChurn].forEach((el) => el.addEventListener("input", updateSim));
+
+    const presets = {
+      seed: { mau: 25000, conv: 5, arpu: 3.0, churn: 7 },
+      viral: { mau: 150000, conv: 6, arpu: 3.5, churn: 6 },
+      scale: { mau: 500000, conv: 7.5, arpu: 4.0, churn: 5 }
+    };
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = presets[btn.dataset.preset];
+        slMau.value = p.mau;
+        slConv.value = p.conv;
+        slArpu.value = p.arpu;
+        slChurn.value = p.churn;
+        updateSim();
+      });
+    });
+    updateSim();
+
+    /* ================= COPY BLURB & FORM ================= */
+    document.getElementById("btnCopyBlurb").addEventListener("click", async () => {
+      const txt = document.getElementById("forwardBlurb").textContent;
+      try { await navigator.clipboard.writeText(txt); } catch (_) {}
+      document.getElementById("blurbStatus").textContent = "Copied!";
+      setTimeout(() => { document.getElementById("blurbStatus").textContent = ""; }, 2000);
+    });
 
     document.getElementById("investorForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -569,6 +1100,7 @@
       const email = document.getElementById("invEmail").value.trim();
       const org = document.getElementById("invOrg").value.trim();
       const role = document.getElementById("invRole").value;
+      const checkSize = document.getElementById("invCheck").value;
       const msg = document.getElementById("invMsg").value.trim();
       const btn = document.getElementById("btnInvSubmit");
       const statusEl = document.getElementById("invStatus");
@@ -588,24 +1120,20 @@
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
             access_key: WEB3FORMS_KEY,
-            subject: `Not Your Church — Silicon Valley / Partner Inquiry (${role})`,
-            from_name: "Not Your Church Investors Page",
-            name,
-            email,
-            organization: org || "Not specified",
-            role,
-            message: msg
+            subject: `Not Your Church — US Investor / Partner Inquiry (${role})`,
+            from_name: "Not Your Church US Data Room",
+            name, email, organization: org || "Not specified", role, check_size: checkSize, message: msg
           })
         });
         const data = await res.json();
-        if (!res.ok || !data.success) throw new Error(data.message || "Failed");
+        if (!res.ok || !data.success) throw new Error("fail");
         document.getElementById("investorForm").reset();
         statusEl.textContent = "Thank you! Your inquiry was received — Constantin will follow up personally.";
       } catch (_) {
         statusEl.textContent = "Could not send right now. Please check your connection and try again.";
       } finally {
         btn.disabled = false;
-        btn.textContent = "Send Inquiry";
+        btn.textContent = "Send Inquiry to Founder";
       }
     });
   </script>
