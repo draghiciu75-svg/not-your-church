@@ -1,21 +1,537 @@
 <!doctype html>
-<html lang="ro">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Politica de confidențialitate (ciornă) — Not your church</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:700px;margin:auto;padding:16px}</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Notice — "Not Your Church"</title>
+  <meta name="description" content="How &quot;Not Your Church&quot; handles your personal information: transparent, minimal data collection, no tracking cookies, and full respect for your privacy rights." />
+  <meta name="theme-color" content="#16302a" />
+  <link rel="canonical" href="https://draghiciu75-svg.github.io/not-your-church/confidentialitate.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --surface: #ffffff;
+      --ink: #1b2622;
+      --muted: #5c6862;
+      --line: #e3ddd2;
+      --green: #16302a;
+      --green-2: #24483f;
+      --accent: #b4824a;
+      --accent-soft: #f1e6d6;
+      --radius: 14px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 17px/1.7 "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0 0 .5em; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+    h2 { font-size: 1.4rem; margin-top: 2.2em; color: var(--green); }
+    p { margin: 0 0 1em; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .lead { font-size: 1.1rem; color: var(--muted); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: .94rem; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: background .2s, color .2s, border-color .2s; font-family: inherit; }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { background: var(--green-2); }
+    .btn-ghost { border-color: var(--green); color: var(--green); background: transparent; }
+    .btn-ghost:hover { background: var(--green); color: #fff; }
+
+    /* Nav */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(247,244,238,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .logo { font-family: "Fraunces", serif; font-size: 1.3rem; font-weight: 600; text-decoration: none; color: var(--green); white-space: nowrap; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
+    .nav-links a { text-decoration: none; font-size: .94rem; color: var(--muted); font-weight: 500; white-space: nowrap; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links .btn { color: #fff; padding: 9px 18px; }
+
+    /* Language switcher */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 600 .78rem/1 "Inter", system-ui, sans-serif;
+      letter-spacing: .04em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn.active { background: var(--green); color: #fff; }
+
+    @media (max-width: 720px) {
+      .nav-links a:not(.btn) { display: none; }
+    }
+    @media (max-width: 480px) {
+      .logo { font-size: 1.1rem; }
+      .nav-links { gap: 8px; }
+      .nav-links .btn { padding: 8px 13px; font-size: .85rem; }
+      .lang-btn { padding: 5px 8px; font-size: .74rem; }
+    }
+
+    /* Main content */
+    main { padding: 72px 0 96px; }
+    .doc { max-width: 780px; }
+    .meta-line { font-size: .9rem; color: var(--muted); margin-bottom: 32px; }
+    .summary-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin: 28px 0 40px;
+    }
+    .summary-box strong {
+      display: block;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    .summary-box ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    .summary-box li { margin-bottom: 6px; }
+    .summary-box li:last-child { margin-bottom: 0; }
+
+    .policy-list { padding-left: 20px; margin: 0 0 1.2em; color: var(--muted); }
+    .policy-list li { margin-bottom: 8px; }
+    .policy-list b, .doc p b { color: var(--ink); }
+    .doc p { color: var(--muted); }
+    .doc a { color: var(--green); font-weight: 500; text-underline-offset: 3px; }
+    .doc a:hover { color: var(--accent); }
+
+    .back-bar {
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer { background: #0f211d; color: #a9b6b0; padding: 56px 0 40px; font-size: .9rem; }
+    .foot { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+    footer .logo { color: #fff; }
+    footer a { color: #d6dfda; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .disclaimer { margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); font-size: .82rem; line-height: 1.6; max-width: 860px; }
+
+    @media (max-width: 600px) {
+      main { padding: 52px 0 72px; }
+      .wrap { padding: 0 16px; }
+      .summary-box { padding: 20px; }
+    }
+  </style>
 </head>
 <body>
-<h1>Politica de confidențialitate</h1>
-<p><strong>Ciornă: completează câmpurile dintre paranteze și verifică textul cu un specialist.</strong></p>
-<h2>Operator</h2><p>[Nume legal, adresă, e-mail de contact]</p>
-<h2>Ce date colectăm</h2><p>Nume sau pseudonim, e-mail, fus orar, interese și mesajele trimise. Mesajele pot dezvălui convingeri religioase sau alte informații sensibile.</p>
-<h2>Scop și temei</h2><p>Îți răspundem și te conectăm cu comunitatea, pe baza consimțământului tău explicit (art. 6(1)(a) și art. 9(2)(a) GDPR).</p>
-<h2>Cine primește datele</h2><p>[Furnizorii folosiți: găzduire, formulare, e-mail, Zoom, Discord, statistici] și transferurile în afara SEE: [detalii și garanții].</p>
-<h2>Cât le păstrăm</h2><p>[Perioada, de exemplu 12 luni de la ultimul contact]</p>
-<h2>Publicare</h2><p>Mesajele nu sunt afișate public fără acordul tău separat.</p>
-<h2>Drepturile tale</h2><p>Acces, rectificare, ștergere, restricționare, portabilitate și retragerea oricând a consimțământului, scriind la [e-mail]. Poți depune plângere la ANSPDCP (dataprotection.ro).</p>
-<p>Ultima actualizare: [data]</p>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo">"Not Your Church"<span>.</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html" data-i18n="navHome">← Back to home</a>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="ro" aria-pressed="false">RO</button>
+        <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+      </div>
+      <a href="index.html#contact" class="btn btn-primary" data-i18n="navContact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="doc">
+      <div class="eyebrow" data-i18n="eyebrow">Privacy &amp; Data Protection</div>
+      <h1 data-i18n="title">Privacy Notice</h1>
+      <p class="meta-line" data-i18n="updated">Last updated: December 2026</p>
+      <p class="lead" data-i18n="intro">Your trust matters. This page explains in plain language what personal information is collected when you visit "Not Your Church" or reach out, why it is used, and what rights you have under European (GDPR) and applicable data protection laws.</p>
+
+      <div class="summary-box">
+        <strong data-i18n="sumTitle">In plain language</strong>
+        <ul data-i18n-list="sumList">
+          <li>We only collect what you intentionally send through the contact form.</li>
+          <li>No advertising trackers, no analytics cookies, and no selling or sharing your email with marketers.</li>
+          <li>You can ask us to edit or delete your details at any time.</li>
+        </ul>
+      </div>
+
+      <h2 data-i18n="s1Title">1. Who is responsible for your data</h2>
+      <p data-i18n-html="s1Body">This website (<b>"Not Your Church"</b>) is operated by <b>Constantin Daniel Ziegler</b> (M.A. Theology). For any privacy questions or requests to access, update, or delete your information, please reach out via the <a href="index.html#contact">contact form</a> or via direct message on <a href="https://www.instagram.com/dancos.1/" target="_blank" rel="noopener">Instagram ↗</a>.</p>
+
+      <h2 data-i18n="s2Title">2. What data we collect</h2>
+      <p data-i18n="s2Intro">When you use the contact form on this site, we collect only the details you choose to provide:</p>
+      <ul class="policy-list" data-i18n-list="s2List">
+        <li>Full name</li>
+        <li>Email address</li>
+        <li>Time zone and preferred language</li>
+        <li>Topic of interest (e.g. free intro call, Small Circle, One-on-One)</li>
+        <li>Any optional message you write</li>
+      </ul>
+      <p data-i18n="s2Note">Simply browsing this website does not require registration and does not collect your name or email. Standard technical server logs (such as IP address, browser type, and timestamp) may be processed automatically by our hosting provider for security and reliability.</p>
+
+      <h2 data-i18n="s3Title">3. Why we use your data &amp; legal basis</h2>
+      <p data-i18n="s3Body">We process your contact details strictly to respond to your inquiry, coordinate a free intro call, match you to a Small Circle, or schedule a One-on-One conversation. Under the EU General Data Protection Regulation (GDPR), the legal basis is your consent (Art. 6(1)(a)) and taking steps at your request prior to entering into a service agreement (Art. 6(1)(b)). We never send unsolicited marketing emails and never sell or rent your data.</p>
+
+      <h2 data-i18n="s4Title">4. Third-party services we rely on</h2>
+      <p data-i18n="s4Intro">To keep this site simple, fast, and reliable, a small number of reputable third-party services are used:</p>
+      <ul class="policy-list" data-i18n-html-list="s4List">
+        <li><b>GitHub Pages</b> — hosts this static website and handles standard HTTPS delivery and security logs.</li>
+        <li><b>Web3Forms</b> — securely forwards your contact form submission directly to our inbox so we can reply to you.</li>
+        <li><b>Google Fonts</b> — loads the Fraunces and Inter typefaces used on the page.</li>
+        <li><b>Zoom &amp; payment links</b> — only used if you decide after our intro call to join a Small Circle or book a One-on-One session. Payment details are processed exclusively by the payment provider; we never see or store your card number.</li>
+        <li><b>Not Your Bible Chat</b> — an external AI companion app hosted separately. Please avoid entering sensitive medical, financial, or identifying personal data into AI chats.</li>
+      </ul>
+
+      <h2 data-i18n="s5Title">5. Cookies &amp; local storage</h2>
+      <p data-i18n="s5Body">This website does not use advertising cookies, cross-site trackers, or third-party analytics. It stores only a single functional preference in your browser's local storage (nyc_preferred_lang_v2) so the site remembers whether you chose English, Romanian, or German. You can clear this anytime in your browser settings.</p>
+
+      <h2 data-i18n="s6Title">6. Confidentiality &amp; retention</h2>
+      <p data-i18n="s6Body">Conversations in one-on-one sessions and small circles are treated with pastoral discretion and respect. Contact inquiries are kept only for as long as necessary to reply to you, manage ongoing sessions or circles, or fulfill applicable legal obligations (such as basic invoicing records for paid sessions). When no longer needed — or when you ask — we delete your contact data promptly.</p>
+
+      <h2 data-i18n="s7Title">7. Your rights</h2>
+      <p data-i18n="s7Intro">Depending on your location (including under GDPR in the EU/EEA), you have the right to:</p>
+      <ul class="policy-list" data-i18n-list="s7List">
+        <li>Request access to the personal data we hold about you</li>
+        <li>Request correction of inaccurate or incomplete details</li>
+        <li>Request erasure of your data (“right to be forgotten”)</li>
+        <li>Restrict or object to processing, or withdraw consent at any time</li>
+        <li>Request a portable copy of the data you provided</li>
+        <li>Lodge a complaint with your local data protection authority (for example, ANSPDCP in Romania or your state Datenschutzbehörde in Germany)</li>
+      </ul>
+
+      <h2 data-i18n="s8Title">8. Pastoral &amp; non-medical notice</h2>
+      <p data-i18n="s8Body">"Not Your Church" offers spiritual and pastoral conversation. It is not licensed psychotherapy, counseling, or medical care and does not diagnose or treat any condition. Please avoid sending sensitive medical records via the contact form. If you are experiencing an acute crisis, please call 112 (Europe) or call/text 988 (US).</p>
+
+      <div class="back-bar">
+        <a href="index.html" class="btn btn-ghost" data-i18n="btnBackHome">← Back to "Not Your Church"</a>
+        <a href="index.html#contact" class="btn btn-primary" data-i18n="btnContact">Contact Constantin</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="index.html" class="logo">"Not Your Church"<span style="color:var(--accent)">.</span></a>
+        <p style="margin:10px 0 0;" data-i18n-html="footTagline">Honest conversations about faith and doubt.<br />Founded by Constantin Daniel Ziegler.</p>
+      </div>
+      <div class="foot-links">
+        <a href="index.html#pastor-daily" data-i18n="footDaily">Daily devotional</a>
+        <a href="index.html#faq" data-i18n="footFaq">FAQ</a>
+        <a href="https://draghiciu75-svg.github.io/not-your-bible-chat/" target="_blank" rel="noopener">Bible Chat</a>
+        <a href="investors.html" data-i18n="footInvestors">Partners &amp; investors</a>
+        <a href="confidentialitate.html" data-i18n="footPrivacy">Privacy</a>
+      </div>
+    </div>
+    <p class="disclaimer" id="footDisclaimer">"Not Your Church" offers spiritual and pastoral conversation. It is not a licensed counseling, psychotherapy or medical service and does not diagnose or treat any condition. If you are in crisis, call or text 988 (US) or 112 (EU). © <span id="year">2026</span> Constantin Daniel Ziegler.</p>
+  </div>
+</footer>
+
+<script>
+  const ALL_LANGS = ["en", "ro", "de"];
+  const STORAGE_KEY_LANG = "nyc_preferred_lang_v2";
+  const currentYear = new Date().getFullYear();
+
+  const TRANSLATIONS = {
+    en: {
+      pageTitle: "Privacy Notice — \"Not Your Church\"",
+      pageDesc: "How \"Not Your Church\" handles your personal information: transparent, minimal data collection, no tracking cookies, and full respect for your privacy rights.",
+      navHome: "← Back to home",
+      navContact: "Get in touch",
+      eyebrow: "Privacy & Data Protection",
+      title: "Privacy Notice",
+      updated: "Last updated: December 2026",
+      intro: "Your trust matters. This page explains in plain language what personal information is collected when you visit \"Not Your Church\" or reach out, why it is used, and what rights you have under European (GDPR) and applicable data protection laws.",
+      sumTitle: "In plain language",
+      sumList: [
+        "We only collect what you intentionally send through the contact form.",
+        "No advertising trackers, no analytics cookies, and no selling or sharing your email with marketers.",
+        "You can ask us to edit or delete your details at any time."
+      ],
+      s1Title: "1. Who is responsible for your data",
+      s1Body: "This website (<b>\"Not Your Church\"</b>) is operated by <b>Constantin Daniel Ziegler</b> (M.A. Theology). For any privacy questions or requests to access, update, or delete your information, please reach out via the <a href=\"index.html#contact\">contact form</a> or via direct message on <a href=\"https://www.instagram.com/dancos.1/\" target=\"_blank\" rel=\"noopener\">Instagram ↗</a>.",
+      s2Title: "2. What data we collect",
+      s2Intro: "When you use the contact form on this site, we collect only the details you choose to provide:",
+      s2List: [
+        "Full name",
+        "Email address",
+        "Time zone and preferred language",
+        "Topic of interest (e.g. free intro call, Small Circle, One-on-One)",
+        "Any optional message you write"
+      ],
+      s2Note: "Simply browsing this website does not require registration and does not collect your name or email. Standard technical server logs (such as IP address, browser type, and timestamp) may be processed automatically by our hosting provider for security and reliability.",
+      s3Title: "3. Why we use your data & legal basis",
+      s3Body: "We process your contact details strictly to respond to your inquiry, coordinate a free intro call, match you to a Small Circle, or schedule a One-on-One conversation. Under the EU General Data Protection Regulation (GDPR), the legal basis is your consent (Art. 6(1)(a)) and taking steps at your request prior to entering into a service agreement (Art. 6(1)(b)). We never send unsolicited marketing emails and never sell or rent your data.",
+      s4Title: "4. Third-party services we rely on",
+      s4Intro: "To keep this site simple, fast, and reliable, a small number of reputable third-party services are used:",
+      s4List: [
+        "<b>GitHub Pages</b> — hosts this static website and handles standard HTTPS delivery and security logs.",
+        "<b>Web3Forms</b> — securely forwards your contact form submission directly to our inbox so we can reply to you.",
+        "<b>Google Fonts</b> — loads the Fraunces and Inter typefaces used on the page.",
+        "<b>Zoom &amp; payment links</b> — only used if you decide after our intro call to join a Small Circle or book a One-on-One session. Payment details are processed exclusively by the payment provider; we never see or store your card number.",
+        "<b>Not Your Bible Chat</b> — an external AI companion app hosted separately. Please avoid entering sensitive medical, financial, or identifying personal data into AI chats."
+      ],
+      s5Title: "5. Cookies & local storage",
+      s5Body: "This website does not use advertising cookies, cross-site trackers, or third-party analytics. It stores only a single functional preference in your browser's local storage (nyc_preferred_lang_v2) so the site remembers whether you chose English, Romanian, or German. You can clear this anytime in your browser settings.",
+      s6Title: "6. Confidentiality & retention",
+      s6Body: "Conversations in one-on-one sessions and small circles are treated with pastoral discretion and respect. Contact inquiries are kept only for as long as necessary to reply to you, manage ongoing sessions or circles, or fulfill applicable legal obligations (such as basic invoicing records for paid sessions). When no longer needed — or when you ask — we delete your contact data promptly.",
+      s7Title: "7. Your rights",
+      s7Intro: "Depending on your location (including under GDPR in the EU/EEA), you have the right to:",
+      s7List: [
+        "Request access to the personal data we hold about you",
+        "Request correction of inaccurate or incomplete details",
+        "Request erasure of your data (“right to be forgotten”)",
+        "Restrict or object to processing, or withdraw consent at any time",
+        "Request a portable copy of the data you provided",
+        "Lodge a complaint with your local data protection authority (for example, ANSPDCP in Romania or your state Datenschutzbehörde in Germany)"
+      ],
+      s8Title: "8. Pastoral & non-medical notice",
+      s8Body: "\"Not Your Church\" offers spiritual and pastoral conversation. It is not licensed psychotherapy, counseling, or medical care and does not diagnose or treat any condition. Please avoid sending sensitive medical records via the contact form. If you are experiencing an acute crisis, please call 112 (Europe) or call/text 988 (US).",
+      btnBackHome: "← Back to \"Not Your Church\"",
+      btnContact: "Contact Constantin",
+      footTagline: "Honest conversations about faith and doubt.<br />Founded by Constantin Daniel Ziegler.",
+      footDaily: "Daily devotional",
+      footFaq: "FAQ",
+      footInvestors: "Partners & investors",
+      footPrivacy: "Privacy",
+      footDisclaimer: "\"Not Your Church\" offers spiritual and pastoral conversation. It is not a licensed counseling, psychotherapy or medical service and does not diagnose or treat any condition. If you are in crisis, call or text 988 (US) or 112 (EU). © {year} Constantin Daniel Ziegler."
+    },
+
+    ro: {
+      pageTitle: "Politica de confidențialitate — \"Not Your Church\"",
+      pageDesc: "Cum gestionează \"Not Your Church\" datele tale personale: colectare minimă și transparentă, fără cookie-uri de urmărire și respect deplin pentru drepturile tale GDPR.",
+      navHome: "← Înapoi acasă",
+      navContact: "Scrie-mi",
+      eyebrow: "Confidențialitate și protecția datelor",
+      title: "Politica de confidențialitate",
+      updated: "Ultima actualizare: decembrie 2026",
+      intro: "Încrederea ta contează. Această pagină explică pe înțelesul tuturor ce date personale sunt colectate atunci când vizitezi \"Not Your Church\" sau ne scrii, în ce scop sunt folosite și ce drepturi ai conform legislației europene (GDPR).",
+      sumTitle: "Pe scurt",
+      sumList: [
+        "Colectăm doar informațiile pe care alegi să ni le trimiți prin formularul de contact.",
+        "Fără trackere publicitare, fără cookie-uri de analytics și fără a vinde sau oferi adresa ta de email terților.",
+        "Ne poți cere oricând modificarea sau ștergerea datelor tale."
+      ],
+      s1Title: "1. Cine răspunde de datele tale",
+      s1Body: "Acest site (<b>\"Not Your Church\"</b>) este administrat de <b>Constantin Daniel Ziegler</b> (M.A. Teologie). Pentru orice întrebare despre confidențialitate sau pentru a solicita accesul, modificarea ori ștergerea datelor tale, ne poți scrie prin <a href=\"index.html#contact\">formularul de contact</a> sau printr-un mesaj direct pe <a href=\"https://www.instagram.com/dancos.1/\" target=\"_blank\" rel=\"noopener\">Instagram ↗</a>.",
+      s2Title: "2. Ce date colectăm",
+      s2Intro: "Atunci când completezi formularul de contact, colectăm exclusiv datele pe care le introduci voluntar:",
+      s2List: [
+        "Nume complet",
+        "Adresă de email",
+        "Fus orar și limba preferată",
+        "Opțiunea care te interesează (ex. discuție gratuită, Cerc restrâns, Unu-la-unu)",
+        "Mesajul opțional pe care alegi să ni-l scrii"
+      ],
+      s2Note: "Simpla navigare pe site nu necesită cont și nu colectează numele sau emailul tău. Furnizorul de găzduire poate înregistra automat jurnale tehnice standard (ex. adresa IP, tipul browserului, data și ora) pentru securitate și funcționare.",
+      s3Title: "3. De ce folosim datele și temeiul legal",
+      s3Body: "Folosim datele tale strict pentru a-ți răspunde la mesaj, a programa discuția introductivă gratuită, a te repartiza într-un Cerc restrâns sau a stabili o sesiune unu-la-unu. Conform Regulamentului General privind Protecția Datelor (GDPR), temeiul legal este consimțământul tău (Art. 6(1)(a)) și demersurile efectuate la cererea ta înainte de încheierea unui serviciu (Art. 6(1)(b)). Nu trimitem emailuri comerciale nesolicitate și nu vindem ori închiriem datele tale.",
+      s4Title: "4. Servicii terțe utilizate",
+      s4Intro: "Pentru a menține site-ul simplu, rapid și sigur, folosim câteva servicii terțe de încredere:",
+      s4List: [
+        "<b>GitHub Pages</b> — găzduiește acest site static și asigură livrarea securizată prin HTTPS.",
+        "<b>Web3Forms</b> — transmite în siguranță mesajul din formularul de contact direct în căsuța noastră de email, pentru a-ți putea răspunde.",
+        "<b>Google Fonts</b> — încarcă fonturile Fraunces și Inter folosite pe site.",
+        "<b>Zoom și linkuri de plată</b> — utilizate doar dacă alegi, după discuția introductivă, să intri într-un Cerc restrâns sau să programezi o sesiune unu-la-unu. Datele de plată sunt procesate exclusiv de furnizorul de plăți; noi nu vedem și nu stocăm numărul cardului tău.",
+        "<b>Not Your Bible Chat</b> — o aplicație externă AI găzduită separat. Te rugăm să nu introduci date medicale, financiare sau date personale sensibile în conversațiile cu AI."
+      ],
+      s5Title: "5. Cookie-uri și stocare locală",
+      s5Body: "Acest site nu folosește cookie-uri de publicitate, trackere cross-site sau instrumente terțe de analiză. Salvăm o singură preferință tehnică în stocarea locală a browserului tău (nyc_preferred_lang_v2), pentru ca pagina să rețină dacă ai ales Română, Engleză sau Germană. O poți șterge oricând din setările browserului.",
+      s6Title: "6. Confidențialitate și durata păstrării",
+      s6Body: "Conversațiile din sesiunile unu-la-unu și din cercurile restrânse sunt tratate cu discreție pastorală și respect. Mesajele primite sunt păstrate doar atât timp cât este necesar pentru a-ți răspunde, pentru a gestiona sesiunile ori cercurile active sau pentru a respecta obligații legale aplicabile (de exemplu, evidențe de facturare pentru sesiunile plătite). Când nu mai sunt necesare — sau la cererea ta — ștergem datele fără întârziere.",
+      s7Title: "7. Drepturile tale",
+      s7Intro: "Conform GDPR și legislației aplicabile, ai dreptul să:",
+      s7List: [
+        "Soliciți acces la datele personale pe care le deținem despre tine",
+        "Ceri rectificarea datelor inexacte sau incomplete",
+        "Soliciți ștergerea datelor tale („dreptul de a fi uitat”)",
+        "Restricționezi sau să te opui prelucrării, ori să îți retragi consimțământul oricând",
+        "Soliciți o copie portabilă a datelor furnizate",
+        "Depui o plângere la autoritatea de supraveghere (în România: ANSPDCP — dataprotection.ro)"
+      ],
+      s8Title: "8. Mențiune privind natura pastorală (non-medicală)",
+      s8Body: "\"Not Your Church\" oferă conversații spirituale și pastorale. Nu reprezintă psihoterapie, consiliere psihologică autorizată sau servicii medicale și nu diagnostichează ori tratează afecțiuni. Te rugăm să nu trimiți documente medicale sensibile prin formularul de contact. Dacă te afli într-o situație de criză, sună la 112 (Europa) sau la 988 (SUA).",
+      btnBackHome: "← Înapoi la \"Not Your Church\"",
+      btnContact: "Scrie-i lui Constantin",
+      footTagline: "Conversații oneste despre credință și îndoială.<br />Fondat de Constantin Daniel Ziegler.",
+      footDaily: "Devoțional zilnic",
+      footFaq: "Întrebări",
+      footInvestors: "Parteneri și investitori",
+      footPrivacy: "Confidențialitate",
+      footDisclaimer: "\"Not Your Church\" oferă conversații spirituale și pastorale. Nu reprezintă consiliere psihologică autorizată, psihoterapie sau servicii medicale și nu diagnostichează ori tratează afecțiuni. Dacă ești într-o situație de criză, sună la 112 (UE) sau 988 (SUA). © {year} Constantin Daniel Ziegler."
+    },
+
+    de: {
+      pageTitle: "Datenschutzhinweis — \"Not Your Church\"",
+      pageDesc: "Wie \"Not Your Church\" mit deinen personenbezogenen Daten umgeht: transparent, sparsam, ohne Tracking-Cookies und im Einklang mit der DSGVO.",
+      navHome: "← Zur Startseite",
+      navContact: "Kontakt",
+      eyebrow: "Datenschutz & Privatsphäre",
+      title: "Datenschutzhinweis",
+      updated: "Stand: Dezember 2026",
+      intro: "Dein Vertrauen ist wichtig. Auf dieser Seite erklären wir klar und verständlich, welche personenbezogenen Daten beim Besuch von \"Not Your Church\" oder bei einer Kontaktaufnahme verarbeitet werden, wofür sie genutzt werden und welche Rechte dir nach der DSGVO zustehen.",
+      sumTitle: "Kurz gesagt",
+      sumList: [
+        "Wir erheben nur die Angaben, die du selbst über das Kontaktformular sendest.",
+        "Keine Werbe-Tracker, keine Analyse-Cookies und keine Weitergabe deiner E-Mail zu Marketingzwecken.",
+        "Du kannst jederzeit Auskunft, Berichtigung oder Löschung deiner Daten verlangen."
+      ],
+      s1Title: "1. Verantwortliche Stelle",
+      s1Body: "Diese Website (<b>\"Not Your Church\"</b>) wird betrieben von <b>Constantin Daniel Ziegler</b> (M.A. Theologie). Bei Fragen zum Datenschutz oder wenn du deine Daten einsehen, ändern oder löschen lassen möchtest, melde dich bitte über das <a href=\"index.html#contact\">Kontaktformular</a> oder per Direktnachricht auf <a href=\"https://www.instagram.com/dancos.1/\" target=\"_blank\" rel=\"noopener\">Instagram ↗</a>.",
+      s2Title: "2. Welche Daten wir erheben",
+      s2Intro: "Wenn du das Kontaktformular auf dieser Website nutzt, verarbeiten wir ausschließlich die Daten, die du freiwillig angibst:",
+      s2List: [
+        "Vollständiger Name",
+        "E-Mail-Adresse",
+        "Zeitzone und bevorzugte Sprache",
+        "Gewähltes Interesse (z. B. kostenloses Kennenlerngespräch, Kleiner Kreis, Einzelgespräch)",
+        "Deine optionale Nachricht"
+      ],
+      s2Note: "Das bloße Aufrufen dieser Website erfordert keine Registrierung und erfasst weder Namen noch E-Mail-Adresse. Standardmäßige technische Server-Logs (z. B. IP-Adresse, Browsertyp und Zeitpunkt des Abrufs) können vom Hosting-Anbieter zur Sicherheit und Stabilität verarbeitet werden.",
+      s3Title: "3. Zweck der Verarbeitung & Rechtsgrundlage",
+      s3Body: "Wir verwenden deine Angaben ausschließlich, um deine Anfrage zu beantworten, ein kostenloses Kennenlerngespräch zu vereinbaren, dich einem passenden Kleinen Kreis zuzuordnen oder ein Einzelgespräch zu planen. Rechtsgrundlage nach der DSGVO ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) sowie die Durchführung vorvertraglicher Maßnahmen auf deine Anfrage hin (Art. 6 Abs. 1 lit. b DSGVO). Wir versenden keine unerwünschten Werbe-E-Mails und verkaufen deine Daten niemals.",
+      s4Title: "4. Eingesetzte Drittanbieter",
+      s4Intro: "Um diese Website einfach, schnell und zuverlässig bereitzustellen, nutzen wir wenige etablierte Dienste:",
+      s4List: [
+        "<b>GitHub Pages</b> — hostet diese statische Website und übernimmt die sichere HTTPS-Auslieferung sowie technische Sicherheits-Logs.",
+        "<b>Web3Forms</b> — leitet deine Eingaben aus dem Kontaktformular sicher an unser E-Mail-Postfach weiter, damit wir dir antworten können.",
+        "<b>Google Fonts</b> — lädt die auf dieser Website verwendeten Schriftarten Fraunces und Inter.",
+        "<b>Zoom &amp; Zahlungslinks</b> — kommen erst zum Einsatz, wenn du dich nach dem Kennenlerngespräch für einen Kleinen Kreis oder ein Einzelgespräch entscheidest. Zahlungsdaten verarbeitet ausschließlich der jeweilige Zahlungsdienstleister; wir sehen und speichern keine Kartendaten.",
+        "<b>Not Your Bible Chat</b> — eine extern gehostete KI-Begleit-App. Bitte gib in KI-Chats keine sensiblen medizinischen, finanziellen oder eindeutig identifizierenden persönlichen Daten ein."
+      ],
+      s5Title: "5. Cookies & lokaler Speicher",
+      s5Body: "Diese Website setzt keine Werbe-Cookies, keine seitenübergreifenden Tracker und keine Analyse-Tools ein. Lediglich eine einzige funktionale Einstellung wird im lokalen Speicher deines Browsers abgelegt (nyc_preferred_lang_v2), damit sich die Seite deine gewählte Sprache (Deutsch, Englisch oder Rumänisch) merkt. Du kannst dies jederzeit in den Browser-Einstellungen löschen.",
+      s6Title: "6. Vertraulichkeit & Speicherdauer",
+      s6Body: "Gespräche in Einzelterminen und kleinen Kreisen werden mit seelsorgerlicher Verschwiegenheit und Respekt behandelt. Kontaktanfragen speichern wir nur so lange, wie es zur Beantwortung, zur Durchführung laufender Gespräche bzw. Kreise oder aufgrund gesetzlicher Aufbewahrungspflichten (z. B. Rechnungsunterlagen) erforderlich ist. Danach — oder auf deinen Wunsch hin — löschen wir deine Kontaktdaten unverzüglich.",
+      s7Title: "7. Deine Rechte",
+      s7Intro: "Nach der DSGVO hast du insbesondere folgende Rechte:",
+      s7List: [
+        "Recht auf Auskunft über die zu deiner Person gespeicherten Daten (Art. 15 DSGVO)",
+        "Recht auf Berichtigung unrichtiger oder unvollständiger Daten (Art. 16 DSGVO)",
+        "Recht auf Löschung deiner Daten (Art. 17 DSGVO)",
+        "Recht auf Einschränkung der Verarbeitung, Widerspruch sowie jederzeitigen Widerruf einer Einwilligung (Art. 18, 21, 7 DSGVO)",
+        "Recht auf Datenübertragbarkeit (Art. 20 DSGVO)",
+        "Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde (z. B. der zuständigen Landesdatenschutzbehörde in Deutschland oder ANSPDCP in Rumänien)"
+      ],
+      s8Title: "8. Hinweis zu Seelsorge & Abgrenzung zur Therapie",
+      s8Body: "\"Not Your Church\" bietet spirituelle und seelsorgerliche Gespräche an. Es handelt sich nicht um Psychotherapie, psychologische Beratung oder medizinische Behandlung. Bitte sende keine sensiblen medizinischen Unterlagen über das Kontaktformular. In akuten Krisen wende dich bitte an die 112 (EU), die TelefonSeelsorge in Deutschland (0800 111 0 111) oder die 988 (USA).",
+      btnBackHome: "← Zurück zu \"Not Your Church\"",
+      btnContact: "Constantin kontaktieren",
+      footTagline: "Ehrliche Gespräche über Glaube und Zweifel.<br />Gegründet von Constantin Daniel Ziegler.",
+      footDaily: "Tägliche Impulse",
+      footFaq: "FAQ",
+      footInvestors: "Partner & Investoren",
+      footPrivacy: "Datenschutz",
+      footDisclaimer: "\"Not Your Church\" bietet spirituelle und seelsorgerliche Gespräche an. Es handelt sich nicht um zugelassene psychologische Beratung, Psychotherapie oder medizinische Behandlung und es werden keine Diagnosen oder Therapien gestellt. In einer Krise wende dich an die 112 (EU) oder 988 (USA). © {year} Constantin Daniel Ziegler."
+    }
+  };
+
+  function detectInitialLanguage() {
+    try {
+      const q = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase().trim();
+      if (ALL_LANGS.includes(q)) return q;
+    } catch (_) {}
+    try {
+      const saved = (localStorage.getItem(STORAGE_KEY_LANG) || "").toLowerCase().trim();
+      if (ALL_LANGS.includes(saved)) return saved;
+    } catch (_) {}
+    const navLang = (navigator.language || "").toLowerCase();
+    if (navLang.startsWith("ro")) return "ro";
+    if (navLang.startsWith("de")) return "de";
+    return "en";
+  }
+
+  function applyLanguage(lang) {
+    const active = ALL_LANGS.includes(lang) ? lang : "en";
+    const t = TRANSLATIONS[active];
+
+    document.documentElement.lang = active;
+    document.title = t.pageTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", t.pageDesc);
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      const isActive = btn.dataset.lang === active;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.dataset.i18nHtml;
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+
+    document.querySelectorAll("[data-i18n-list]").forEach((ul) => {
+      const items = t[ul.dataset.i18nList];
+      if (!Array.isArray(items)) return;
+      ul.innerHTML = "";
+      items.forEach((text) => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        ul.appendChild(li);
+      });
+    });
+
+    document.querySelectorAll("[data-i18n-html-list]").forEach((ul) => {
+      const items = t[ul.dataset.i18nHtmlList];
+      if (!Array.isArray(items)) return;
+      ul.innerHTML = "";
+      items.forEach((html) => {
+        const li = document.createElement("li");
+        li.innerHTML = html;
+        ul.appendChild(li);
+      });
+    });
+
+    const disclaimerEl = document.getElementById("footDisclaimer");
+    if (disclaimerEl) {
+      disclaimerEl.textContent = t.footDisclaimer.replace("{year}", String(currentYear));
+    }
+  }
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const lang = btn.dataset.lang;
+      try { localStorage.setItem(STORAGE_KEY_LANG, lang); } catch (_) {}
+      applyLanguage(lang);
+    });
+  });
+
+  applyLanguage(detectInitialLanguage());
+</script>
 </body>
 </html>
