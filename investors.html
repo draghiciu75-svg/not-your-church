@@ -300,6 +300,90 @@
     .deck-mini strong { display: block; color: var(--gold-light); font-family: var(--font-serif); font-size: 1.15rem; margin-bottom: 6px; }
     .deck-mini p { font-size: 0.88rem; color: rgba(244, 239, 230, 0.8); }
 
+    .deck-comp-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .deck-comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: left;
+      min-width: 620px;
+    }
+    .deck-comp-table th, .deck-comp-table td {
+      padding: 10px 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      color: rgba(244, 239, 230, 0.84);
+      vertical-align: top;
+    }
+    .deck-comp-table th {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(248, 212, 107, 0.88);
+      background: rgba(0, 0, 0, 0.22);
+    }
+    .deck-comp-table tr:last-child td { border-bottom: none; }
+    .deck-comp-table tr.is-ours td {
+      background: rgba(248, 212, 107, 0.14);
+      color: #fff;
+      font-weight: 700;
+    }
+    .deck-comp-table .pill-yes { color: #7ee2b8; font-weight: 800; }
+    .deck-comp-table .pill-mid { color: var(--gold-light); font-weight: 700; }
+    .deck-comp-table .pill-no { color: rgba(244, 239, 230, 0.45); }
+
+    .comp-table-wrap {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      text-align: left;
+      min-width: 720px;
+    }
+    .comp-table th, .comp-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .comp-table th {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: var(--bg);
+    }
+    .comp-table tr:last-child td { border-bottom: none; }
+    .comp-table tr.ours-row td {
+      background: linear-gradient(90deg, rgba(21, 37, 32, 0.96), rgba(35, 63, 53, 0.96));
+      color: #fff;
+      font-weight: 700;
+    }
+    .comp-table .sub-note {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .comp-table tr.ours-row .sub-note { color: var(--gold-light); }
+    .tag-yes { color: var(--sage); font-weight: 800; }
+    .comp-table tr.ours-row .tag-yes { color: #7ee2b8; }
+    .tag-mid { color: #9c6a00; font-weight: 700; }
+    .tag-no { color: #9aa5a0; }
+
     .deck-controls {
       padding: 16px 22px;
       background: rgba(0, 0, 0, 0.22);
@@ -597,54 +681,132 @@
     <section id="market-map" class="sec-alt">
       <div class="container">
         <div class="sec-head">
-          <span class="eyebrow">02 · Category White Space</span>
+          <span class="eyebrow">02 · US Competitive Landscape &amp; White Space</span>
           <h2>Too Spiritual for the Pews. Too Curious for the Wellness Apps.</h2>
-          <p>Hallow ($100M+ raised) and Glorify (a16z) proved spiritual consumer subscriptions print recurring revenue — while Calm &amp; Headspace proved secular wellness scale. Nobody owns the massive, unchurched middle.</p>
+          <p>Hallow ($100M+), Glorify (a16z), and Bible Chat ($14M Series A, True Ventures) proved spiritual &amp; AI faith subscriptions scale fast — while Waking Up, Calm, and US deconstruction communities leave a wide-open gap between dogmatic FaithTech, solo mindfulness, and AI-less peer groups.</p>
         </div>
 
         <div class="quad-wrap">
           <div class="quad-grid">
             <div class="quad-cell">
-              <span class="quad-axis">High Spiritual Depth · Institutional / Dogmatic</span>
+              <span class="quad-axis">Mainstream FaithTech &amp; AI Bible · Institutional / Dogmatic</span>
               <div>
-                <h3 style="margin-bottom:8px;">Denominational Faith &amp; Devotional Apps</h3>
-                <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">Built for practicing believers who already accept institutional doctrine. Alienates skeptics and faith-deconstructing Americans.</p>
+                <h3 style="margin-bottom:8px;">Denominational Faith &amp; Mainstream AI Bible Apps</h3>
+                <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">Built for practicing believers who already accept institutional doctrine. Strong monetization ($40–$130/yr), but alienates skeptics and faith-deconstructing Americans.</p>
                 <span class="quad-badge">Hallow ($100M+)</span>
+                <span class="quad-badge">Bible Chat ($14M Series A)</span>
                 <span class="quad-badge">Glorify (a16z)</span>
                 <span class="quad-badge">Traditional Churches</span>
               </div>
             </div>
 
             <div class="quad-cell ours">
-              <span class="quad-axis">★ WHITE SPACE WE OWN · High Honesty × Zero Dogma</span>
+              <span class="quad-axis">★ WHITE SPACE WE OWN · High Honesty × Zero Dogma × Hybrid</span>
               <div>
                 <h3 style="color:#fff;margin-bottom:8px;">Not Your Church + Not Your Bible Chat</h3>
-                <p style="font-size:0.92rem;color:rgba(255,255,255,0.84);margin-bottom:12px;">Theological depth (M.A. Theology) + 24/7 taboo-free dialogue + warm self-irony + real human Zoom circles. Built for the 75M+ unaffiliated US adults.</p>
+                <p style="font-size:0.92rem;color:rgba(255,255,255,0.84);margin-bottom:12px;">The only US-ready blend of contextual M.A. theology, 24/7 non-dogmatic AI dialogue, warm self-irony, and small US Zoom human circles — at $1–$5/mo.</p>
                 <span class="quad-badge">Not Your Bible Chat</span>
-                <span class="quad-badge">US Human Circles</span>
+                <span class="quad-badge">US Zoom Circles + 1:1</span>
                 <span class="quad-badge">$1–$5/mo Accessible</span>
               </div>
             </div>
 
             <div class="quad-cell">
-              <span class="quad-axis">Low Spiritual Depth · Institutional / Passive</span>
+              <span class="quad-axis">Deconstruction &amp; Secular Support · Community-Only / No 24/7 AI</span>
               <div>
-                <h3 style="margin-bottom:8px;">Legacy Self-Help &amp; Social Feeds</h3>
-                <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">Generic quote accounts and algorithmic feeds that spike dopamine without delivering real grounding or belonging.</p>
-                <span class="quad-badge">Algorithmic Feeds</span>
-                <span class="quad-badge">Generic Quote Apps</span>
+                <h3 style="margin-bottom:8px;">Exvangelical &amp; Post-Religion Communities</h3>
+                <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">Authentic spaces for church-hurt and secular recovery, yet fragmented: no 24/7 AI companion, often heavily academic, activist/recovery-only, or behind $12–$25/mo paywalls.</p>
+                <span class="quad-badge">Bible for Normal People ($12+/mo)</span>
+                <span class="quad-badge">Recovering from Religion</span>
+                <span class="quad-badge">Deconstruction Network</span>
+                <span class="quad-badge">NakedPastor</span>
               </div>
             </div>
 
             <div class="quad-cell">
-              <span class="quad-axis">Secular Mindfulness · Non-Institutional</span>
+              <span class="quad-axis">Secular Mindfulness &amp; Spirit-Tech · Solo / Non-Theological</span>
               <div>
-                <h3 style="margin-bottom:8px;">Secular Meditation &amp; Sleep Apps</h3>
-                <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">Great for sleep stories and breathing exercises, but intentionally avoid life's deeper existential, Scriptural, or moral questions — and charge $70+/yr.</p>
-                <span class="quad-badge">Calm ($2B Valuation)</span>
-                <span class="quad-badge">Headspace</span>
+                <h3 style="margin-bottom:8px;">Meditation, Multi-Faith AI &amp; Generic LLMs</h3>
+                <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">Useful for sleep, secular philosophy, or solo journaling, but lack contextual biblical depth, warm anti-dogma community circles, and charge $70–$150/yr.</p>
+                <span class="quad-badge">Calm ($2B)</span>
+                <span class="quad-badge">Waking Up ($130/yr)</span>
+                <span class="quad-badge">Open Altar</span>
+                <span class="quad-badge">Generic ChatGPT/Claude</span>
               </div>
             </div>
+          </div>
+
+          <div class="comp-table-wrap" aria-label="US competitive comparison table">
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th>US Player / Benchmark</th>
+                  <th>24/7 AI Companion</th>
+                  <th>Contextual Theology (Zero Dogma)</th>
+                  <th>Warm Self-Irony</th>
+                  <th>Small US Zoom Circles + 1:1</th>
+                  <th>Typical Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="ours-row">
+                  <td>Not Your Church + Bible Chat<span class="sub-note">Hybrid AI Companion + Human Circles</span></td>
+                  <td><span class="tag-yes">✓ Yes</span></td>
+                  <td><span class="tag-yes">✓ M.A. Theology</span></td>
+                  <td><span class="tag-yes">✓ Core Voice</span></td>
+                  <td><span class="tag-yes">✓ EST–PST + 1:1</span></td>
+                  <td>$0 / $1–$5/mo</td>
+                </tr>
+                <tr>
+                  <td><strong>Bible Chat</strong><span class="sub-note">$14M Series A (True Ventures)</span></td>
+                  <td><span class="tag-yes">✓ Yes</span></td>
+                  <td><span class="tag-no">✗ Mainstream / Devotional</span></td>
+                  <td><span class="tag-no">✗ No</span></td>
+                  <td><span class="tag-no">✗ Solo App</span></td>
+                  <td>~$12.99/mo · $40–$130/yr</td>
+                </tr>
+                <tr>
+                  <td><strong>Open Altar</strong><span class="sub-note">Multi-faith AI for spiritual exiles</span></td>
+                  <td><span class="tag-yes">✓ Yes</span></td>
+                  <td><span class="tag-mid">◐ Multi-faith / Devotional</span></td>
+                  <td><span class="tag-no">✗ No</span></td>
+                  <td><span class="tag-no">✗ Solo App</span></td>
+                  <td>Freemium App</td>
+                </tr>
+                <tr>
+                  <td><strong>The Bible for Normal People</strong><span class="sub-note">Society of Normal People (Pete Enns)</span></td>
+                  <td><span class="tag-no">✗ No</span></td>
+                  <td><span class="tag-yes">✓ Academic</span></td>
+                  <td><span class="tag-mid">◐ Light</span></td>
+                  <td><span class="tag-mid">◐ Forum + Live Q&amp;A</span></td>
+                  <td>$12+/mo (~$165/yr)</td>
+                </tr>
+                <tr>
+                  <td><strong>Recovering from Religion</strong><span class="sub-note">US Nonprofit Support Network</span></td>
+                  <td><span class="tag-mid">◐ Human 24/7 Helpline</span></td>
+                  <td><span class="tag-no">✗ Secular Recovery Only</span></td>
+                  <td><span class="tag-no">✗ No</span></td>
+                  <td><span class="tag-yes">✓ US Zoom Support</span></td>
+                  <td>Free (Nonprofit)</td>
+                </tr>
+                <tr>
+                  <td><strong>NakedPastor / Deconstruction Network</strong><span class="sub-note">Satire &amp; Exvangelical Peer Hubs</span></td>
+                  <td><span class="tag-no">✗ No</span></td>
+                  <td><span class="tag-mid">◐ Partial</span></td>
+                  <td><span class="tag-yes">✓ Satire (NakedPastor)</span></td>
+                  <td><span class="tag-mid">◐ Discord / Patreon</span></td>
+                  <td>Free – $25+/mo</td>
+                </tr>
+                <tr>
+                  <td><strong>Waking Up / Calm / Headspace</strong><span class="sub-note">Secular Mindfulness &amp; Philosophy</span></td>
+                  <td><span class="tag-no">✗ No</span></td>
+                  <td><span class="tag-no">✗ Non-Biblical</span></td>
+                  <td><span class="tag-no">✗ No</span></td>
+                  <td><span class="tag-no">✗ Solo App</span></td>
+                  <td>$70–$150/yr (or scholarship)</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -906,11 +1068,11 @@
       {
         kicker: "03 · MARKET SIZE",
         title: "75M+ Unaffiliated US Adults in a Proven $1B+ Consumer Category.",
-        lead: "Nearly 3 in 10 US adults now identify as religiously unaffiliated or 'Spiritual, Not Religious' — the fastest-growing spiritual demographic in North America.",
+        lead: "Nearly 3 in 10 US adults now identify as religiously unaffiliated or 'Spiritual, Not Religious' — while VC-backed FaithTech proved massive consumer willingness to pay.",
         cards: [
-          { t: "Hallow ($100M+ Raised)", b: "Proved Americans pay recurring subscriptions for daily spiritual habits." },
-          { t: "Glorify (a16z Backed)", b: "Validated Silicon Valley venture appetite for faith-tech distribution." },
-          { t: "Our Unserved Wedge", b: "The 75M+ Americans who bounce off Hallow/Glorify but still crave depth." }
+          { t: "Hallow ($100M+) & Glorify (a16z)", b: "Proved Americans pay recurring subscriptions for daily spiritual habits." },
+          { t: "Bible Chat ($14M Series A)", b: "True Ventures-backed proof that AI Bible chat reaches tens of millions of users at ~$13/mo." },
+          { t: "Our Unserved Wedge", b: "The 75M+ Americans who bounce off dogmatic apps yet still crave depth, context, and belonging." }
         ]
       },
       {
@@ -954,13 +1116,44 @@
         ]
       },
       {
-        kicker: "08 · COMPETITIVE MOAT",
-        title: "Authentic Tone + Theological Rigor Is Surprisingly Hard to Copy.",
-        lead: "Generic wellness apps feel sterile; traditional churches cannot laugh at themselves.",
+        kicker: "08 · US COMPETITION & MOAT",
+        title: "The US Market Is Split Into Three Silos. We Own the Intersection.",
+        lead: "Mainstream AI Bible apps assume dogma, deconstruction hubs lack 24/7 AI, and wellness apps stay solo. Nobody combines contextual M.A. theology, accessible AI, warm self-irony, and live US Zoom circles.",
+        matrix: [
+          {
+            name: "FaithTech AI (Bible Chat $14M, Hallow $100M+, Glorify)",
+            ai: { cls: "pill-yes", txt: "Yes" },
+            theo: { cls: "pill-no", txt: "Dogmatic" },
+            circles: { cls: "pill-no", txt: "Solo" },
+            price: "$40–$130/yr"
+          },
+          {
+            name: "Deconstruction Hubs (Bible for Normal People, RfR, NakedPastor)",
+            ai: { cls: "pill-no", txt: "No AI" },
+            theo: { cls: "pill-mid", txt: "Academic / Secular" },
+            circles: { cls: "pill-mid", txt: "Forum / Zoom" },
+            price: "$0–$25/mo"
+          },
+          {
+            name: "Secular Wellness & Spirit-Tech (Calm, Waking Up, Open Altar, ChatGPT)",
+            ai: { cls: "pill-mid", txt: "Generic / Solo" },
+            theo: { cls: "pill-no", txt: "Non-Biblical" },
+            circles: { cls: "pill-no", txt: "Solo" },
+            price: "$0–$150/yr"
+          },
+          {
+            name: "Not Your Church + Not Your Bible Chat",
+            ours: true,
+            ai: { cls: "pill-yes", txt: "24/7 Tailored" },
+            theo: { cls: "pill-yes", txt: "M.A. · Zero Dogma" },
+            circles: { cls: "pill-yes", txt: "US Zoom + 1:1" },
+            price: "$1–$5/mo"
+          }
+        ],
         cards: [
-          { t: "M.A. Theology Backbone", b: "Grounded in real scholarship — not shallow internet clichés or rigid dogma." },
-          { t: "Category-Defining Brand", b: "'Not Your Church' instantly signals safety and wit to burned-out seekers." },
-          { t: "Digital + Human Hybrid", b: "Real community relationships create switching costs no standalone app can match." }
+          { t: "Beyond Generic LLMs", b: "Curated M.A.-theology guardrails, reflection memory, and non-sycophantic historical context beat raw ChatGPT prompts." },
+          { t: "Uncloneable Brand Voice", b: "Warm self-irony + 'Not Your Church' instantly disarms burned-out seekers — a tone solemn churches and sterile apps can't copy." },
+          { t: "AI-to-Human Switching Costs", b: "24/7 digital companion funnels seekers into weekly US EST–PST Zoom circles & real counselor trust." }
         ]
       },
       {
@@ -1003,12 +1196,40 @@
         deckPills.appendChild(b);
       });
 
+      const matrixHtml = s.matrix ? `
+        <div class="deck-comp-wrap">
+          <table class="deck-comp-table" aria-label="US competitive positioning">
+            <thead>
+              <tr>
+                <th>US Segment &amp; Key Players</th>
+                <th>24/7 AI</th>
+                <th>Contextual Theology</th>
+                <th>Human Circles</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${s.matrix.map((r) => `
+                <tr class="${r.ours ? "is-ours" : ""}">
+                  <td>${r.name}</td>
+                  <td class="${r.ai.cls}">${r.ai.txt}</td>
+                  <td class="${r.theo.cls}">${r.theo.txt}</td>
+                  <td class="${r.circles.cls}">${r.circles.txt}</td>
+                  <td>${r.price}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      ` : "";
+
       deckStage.innerHTML = `
         <div>
           <div class="deck-kicker">${s.kicker}</div>
           <h3 class="deck-title">${s.title}</h3>
           <p class="deck-lead">${s.lead}</p>
         </div>
+        ${matrixHtml}
         <div class="deck-cards">
           ${s.cards.map((c) => `
             <div class="deck-mini">
