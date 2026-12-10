@@ -152,10 +152,48 @@
 
     /* Offerings */
     .alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .offer { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px 30px; display: flex; flex-direction: column; }
+    .offer { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px 30px; display: flex; flex-direction: column; }
     .offer.featured { background: var(--green); color: #f3efe7; border-color: var(--green); }
     .offer.featured .price small, .offer.featured li { color: #c9d3ce; }
     .offer.featured .btn { background: #f3efe7; color: var(--green); }
+    .offer-actions { display: flex; flex-direction: column; gap: 10px; }
+    .offer-actions .btn { justify-content: center; width: 100%; }
+    .offer-sublink { font-size: .85rem; text-align: center; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+    .offer.featured .offer-sublink { color: #d9b48a; }
+    .legal-strip { font-size: .86rem; color: var(--muted); margin-top: 14px; }
+    .legal-strip a { color: var(--green); font-weight: 600; text-underline-offset: 3px; }
+
+    /* Newsletter */
+    .newsletter-box {
+      margin-top: 40px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--green);
+      border-radius: var(--radius);
+      padding: 30px 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 820px) { .newsletter-box { grid-template-columns: 1fr; padding: 24px; gap: 18px; } }
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+    .newsletter-form input[type="email"] {
+      flex: 1 1 220px;
+      margin: 0;
+      background: var(--surface);
+    }
+    .newsletter-form button { white-space: nowrap; }
+    .newsletter-meta { font-size: .8rem; color: var(--muted); margin: 10px 0 0; }
+    .newsletter-meta a { color: var(--green); font-weight: 500; }
     .tag { align-self: flex-start; font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; background: var(--accent-soft); color: #7a5427; padding: 4px 10px; border-radius: 999px; margin-bottom: 16px; }
     .price { font-family: "Fraunces", serif; font-size: 2.2rem; margin: 6px 0 4px; }
     .price small { font-family: "Inter", sans-serif; font-size: .9rem; color: var(--muted); }
@@ -225,7 +263,9 @@
     label { display: block; font-size: .88rem; font-weight: 600; margin: 0 0 6px; }
     input, select, textarea { width: 100%; font: inherit; font-size: .97rem; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); margin-bottom: 18px; }
     input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
-    .form-status { font-size: .92rem; margin: 14px 0 0; min-height: 1.4em; }
+    .form-status { font-size: .92rem; margin: 14px 0 0; min-height: 1.4em; font-weight: 500; }
+    .form-status.success { color: var(--green); }
+    .form-status.error { color: #9f2d20; }
     .contact-points { list-style: none; padding: 0; margin: 28px 0 0; }
     .contact-points li { padding: 14px 0; border-top: 1px solid var(--line); color: var(--muted); }
     .contact-points b { color: var(--ink); display: block; }
@@ -254,6 +294,7 @@
     <a href="#top" class="logo">"Not Your Church"<span>.</span></a>
     <nav class="nav-links" aria-label="Main">
       <a href="#how" data-i18n="navHow">How it works</a>
+      <a href="#offerings" data-i18n="navOfferings">Offerings</a>
       <a href="#about" data-i18n="navAbout">About</a>
       <a href="#pastor-daily" data-i18n="navDaily">Daily</a>
       <a href="#faq" data-i18n="navFaq">FAQ</a>
@@ -277,7 +318,7 @@
         <h1 data-i18n-html="heroTitle">You outgrew the institution. <em>Not the questions.</em></h1>
         <p class="lead" data-i18n="heroLead">"Not Your Church" is a calm, judgment-free space to talk honestly about faith, doubt and meaning — in small online circles or one-on-one, with a theologian who has spent two decades listening to people.</p>
         <div class="actions">
-          <a href="#contact" class="btn btn-primary" data-select-interest="intro" data-i18n="heroCtaPrimary">Book a free intro call</a>
+          <a href="#contact" id="heroIntroCta" class="btn btn-primary" data-select-interest="intro" data-i18n="heroCtaPrimary">Book a free intro call</a>
           <a href="https://draghiciu75-svg.github.io/not-your-bible-chat/" class="btn btn-ghost" target="_blank" rel="noopener" data-i18n="heroCtaSecondary">Try Not Your Bible Chat ↗</a>
         </div>
         <div class="trust">
@@ -321,6 +362,51 @@
     </div>
   </section>
 
+  <!-- OFFERINGS, BOOKING & PAYMENTS -->
+  <section id="offerings" style="border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow" data-i18n="offEyebrow">Offerings</div>
+        <h2 data-i18n="offTitle">Simple, fair pricing.</h2>
+        <p class="lead" data-i18n="offLead">The community stays free. Paid options keep the project sustainable and pay for the time that goes into every conversation.</p>
+      </div>
+      <div class="grid-3">
+        <div class="offer">
+          <span class="tag" data-i18n="off1Tag">Free</span>
+          <h3 data-i18n="off1Title">Open Community</h3>
+          <div class="price">$0</div>
+          <ul data-i18n-list="off1List"></ul>
+          <div class="offer-actions">
+            <a href="#contact" id="ctaOffIntro" class="btn btn-ghost" data-select-interest="intro" data-i18n="off1Cta">Join for free</a>
+          </div>
+        </div>
+
+        <div class="offer featured">
+          <span class="tag" data-i18n="off2Tag">Most popular</span>
+          <h3 data-i18n="off2Title">Small Circle</h3>
+          <div class="price" data-i18n-html="off2Price">$10 <small>/ month</small></div>
+          <ul data-i18n-list="off2List"></ul>
+          <div class="offer-actions">
+            <a href="#contact" id="ctaOffCircle" class="btn" data-select-interest="circle" data-i18n="off2Cta">Reserve a spot</a>
+          </div>
+        </div>
+
+        <div class="offer">
+          <span class="tag" data-i18n="off3Tag">Personal</span>
+          <h3 data-i18n="off3Title">One-on-One</h3>
+          <div class="price" data-i18n-html="off3Price">$50 <small>/ 50 min</small></div>
+          <ul data-i18n-list="off3List"></ul>
+          <div class="offer-actions">
+            <a href="#contact" id="ctaOffOneOnOne" class="btn btn-primary" data-select-interest="oneonone" data-i18n="off3Cta">Request a session</a>
+            <a href="#contact" id="ctaOffPack" class="offer-sublink" style="display:none;" target="_blank" rel="noopener" data-i18n="offPackCta">Book 4-session pack ↗</a>
+          </div>
+        </div>
+      </div>
+      <p class="note" data-i18n-html="offNote"></p>
+      <p class="legal-strip" data-i18n-html="offLegalNote">Spiritual &amp; pastoral conversation — not psychotherapy. Payments are processed securely via Stripe or PayPal. See our <a href="termeni.html">Terms, Cancellation &amp; Refund Policy</a>.</p>
+    </div>
+  </section>
+
   <!-- ABOUT -->
   <section id="about">
     <div class="wrap about-grid">
@@ -349,7 +435,10 @@
           <h2 data-i18n="dailyTitle">Daily reflections</h2>
           <p class="lead" data-i18n="dailyLead">Short notes, honest observations, and coffee-break self-irony by Constantin Daniel Ziegler.</p>
         </div>
-        <button type="button" class="btn btn-primary admin-only" id="btnToggleComposer" data-i18n="btnNewPost">+ New post</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <a href="#" id="btnBlogExternal" class="btn btn-ghost" style="display:none;" target="_blank" rel="noopener" data-i18n="btnReadBlog">Read on Substack / Blog ↗</a>
+          <button type="button" class="btn btn-primary admin-only" id="btnToggleComposer" data-i18n="btnNewPost">+ New post</button>
+        </div>
       </div>
 
       <!-- Admin Post Composer (?admin=1) -->
@@ -377,6 +466,24 @@
       </div>
 
       <div class="daily-grid" id="dailyPostsList"></div>
+
+      <!-- NEWSLETTER SIGNUP (MailerLite / Substack / Web3Forms fallback) -->
+      <div class="newsletter-box" id="newsletter">
+        <div>
+          <div class="eyebrow" data-i18n="nlEyebrow">Newsletter</div>
+          <h3 style="font-size:1.35rem;margin-bottom:8px;" data-i18n="nlTitle">Get the reflections by email.</h3>
+          <p style="margin:0;color:var(--muted);font-size:.95rem;" data-i18n="nlLead">One honest note per week — no spam, no preaching, unsubscribe in one click.</p>
+        </div>
+        <div>
+          <form id="newsletterForm" class="newsletter-form" novalidate>
+            <input type="checkbox" name="botcheck" id="newsletterBotcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input type="email" id="newsletterEmail" name="email" autocomplete="email" required placeholder="you@example.com" />
+            <button type="submit" id="btnNewsletterSubmit" class="btn btn-primary" data-i18n="nlBtn">Subscribe</button>
+          </form>
+          <p class="form-status" id="newsletterStatus" role="status" style="margin-top:8px;"></p>
+          <p class="newsletter-meta" data-i18n-html="nlPrivacy">Zero ad trackers. See our <a href="confidentialitate.html">privacy notice</a>.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -436,6 +543,7 @@
 
   <!-- CONTACT -->
   <section id="contact" class="alt">
+    <span id="connect" aria-hidden="true"></span>
     <div class="wrap contact-grid">
       <div>
         <div class="eyebrow" data-i18n="contactEyebrow">Get in touch</div>
@@ -446,6 +554,9 @@
           <li data-i18n-html="cp2"><b>Languages</b>English, Deutsch, Română</li>
           <li data-i18n-html="cp3"><b>Time zones</b>US Eastern to Pacific, and Europe</li>
         </ul>
+        <div id="calBookingWrap" style="margin-top:20px;display:none;">
+          <a id="calBookingLink" href="#" target="_blank" rel="noopener" class="btn btn-outline">Schedule 20-min call (Cal.com) ↗</a>
+        </div>
         <div class="social">
           <a href="https://www.instagram.com/dancos.1/" target="_blank" rel="noopener">Instagram ↗</a>
           <a href="https://www.tiktok.com/@danieldraghiciu0" target="_blank" rel="noopener">TikTok ↗</a>
@@ -454,6 +565,7 @@
       </div>
 
       <form id="connectForm" novalidate>
+        <input type="checkbox" name="botcheck" id="connectBotcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <label for="connectName" data-i18n="lblName">Full name</label>
         <input id="connectName" name="name" autocomplete="name" required />
 
@@ -499,10 +611,12 @@
         <p style="margin:10px 0 0;" data-i18n-html="footTagline">Honest conversations about faith and doubt.<br />Founded by Constantin Daniel Ziegler.</p>
       </div>
       <div class="foot-links">
+        <a href="#offerings" data-i18n="footOfferings">Offerings</a>
         <a href="#pastor-daily" data-i18n="footDaily">Daily devotional</a>
         <a href="#faq" data-i18n="footFaq">FAQ</a>
         <a href="https://draghiciu75-svg.github.io/not-your-bible-chat/" target="_blank" rel="noopener">Bible Chat</a>
         <a href="investors.html" data-i18n="footInvestors">Partners &amp; investors</a>
+        <a href="termeni.html" data-i18n="footTerms">Terms &amp; Refunds</a>
         <a href="confidentialitate.html" data-i18n="footPrivacy">Privacy</a>
       </div>
     </div>
@@ -514,7 +628,24 @@
   const ALL_LANGS = ["en", "ro", "de"];
   const STORAGE_KEY_LANG = "nyc_preferred_lang_v2";
   const STORAGE_KEY_POSTS = "nyc_pastor_custom_posts_v1";
-  const WEB3FORMS_KEY = "4a7d9765-b8ad-450d-9c22-73559e0d88c4";
+
+  // ==================== CENTRAL SITE CONFIG ====================
+  // Paste your external service URLs here whenever ready.
+  // Empty URLs fall back cleanly to the working contact form (zero dead links).
+  const SITE_CONFIG = {
+    web3formsKey: "4a7d9765-b8ad-450d-9c22-73559e0d88c4",
+    formspreeEndpoint: "",   // e.g. "https://formspree.io/f/xxxxxxx"
+    bookingIntroUrl: "",     // Cal.com or Calendly link for Free 20-min Intro Call
+    bookingOneOnOneUrl: "",  // Cal.com or Calendly link for One-on-One Session
+    paymentCircleUrl: "",    // Stripe Payment Link or PayPal link for Small Circle ($10/mo)
+    paymentOneOnOneUrl: "",  // Stripe Payment Link or PayPal link for One-on-One ($50)
+    paymentPackUrl: "",      // Stripe Payment Link or PayPal link for 4-session pack ($180)
+    newsletterActionUrl: "", // Optional MailerLite / Formspree endpoint for newsletter signups
+    substackUrl: ""          // Optional Substack / external blog URL (e.g. "https://notyourchurch.substack.com")
+  };
+  const WEB3FORMS_KEY = SITE_CONFIG.web3formsKey;
+  const FORMSPREE_ENDPOINT = SITE_CONFIG.formspreeEndpoint;
+  const CAL_BOOKING_URL = SITE_CONFIG.bookingIntroUrl;
 
   const TRANSLATIONS = {
     en: {
@@ -575,6 +706,21 @@
       ],
       off3Cta: "Request a session",
       offNote: "Not Your Bible Chat is an AI companion for exploring questions about Scripture and faith. It is not a person and not a substitute for professional care. <a href=\"https://draghiciu75-svg.github.io/not-your-bible-chat/\" target=\"_blank\" rel=\"noopener\">Open the app ↗</a>",
+      offPackCta: "Book 4-session pack ($180) ↗",
+      offLegalNote: "Spiritual &amp; pastoral conversation — not psychotherapy. Payments are processed securely via Stripe or PayPal. See our <a href=\"termeni.html\">Terms, Cancellation &amp; Refund Policy</a>.",
+      btnReadBlog: "Read on Substack / Blog ↗",
+      nlEyebrow: "Newsletter",
+      nlTitle: "Get the reflections by email.",
+      nlLead: "One honest note per week — no spam, no preaching, unsubscribe in one click.",
+      nlPlaceholder: "you@example.com",
+      nlBtn: "Subscribe",
+      nlSending: "Subscribing…",
+      nlInvalid: "Please enter a valid email address.",
+      nlSuccess: "You're on the list! Watch your inbox for the next reflection.",
+      nlError: "Could not subscribe right now. Please try again.",
+      nlPrivacy: "Zero ad trackers. See our <a href=\"confidentialitate.html\">privacy notice</a>.",
+      calBtnLabel: "Schedule 20-min call directly ↗",
+      footTerms: "Terms & Refunds",
       aboutEyebrow: "About the founder",
       aboutCred1: "M.A. Theology, Friedensau",
       aboutCred2: "20+ years pastoral work",
@@ -724,6 +870,21 @@
       ],
       off3Cta: "Solicită o sesiune",
       offNote: "Not Your Bible Chat este un partener AI pentru explorarea întrebărilor despre Scriptură și credință. Nu este o persoană și nu înlocuiește ajutorul de specialitate. <a href=\"https://draghiciu75-svg.github.io/not-your-bible-chat/\" target=\"_blank\" rel=\"noopener\">Deschide aplicația ↗</a>",
+      offPackCta: "Pachet 4 sesiuni ($180) ↗",
+      offLegalNote: "Conversație spirituală și pastorală — nu este psihoterapie. Plățile se fac securizat prin Stripe sau PayPal. Vezi <a href=\"termeni.html\">Termeni, anulare și rambursare</a>.",
+      btnReadBlog: "Citește pe Substack / Blog ↗",
+      nlEyebrow: "Newsletter",
+      nlTitle: "Primește reflecțiile direct pe email.",
+      nlLead: "O notă sinceră pe săptămână — fără spam, fără predici, dezabonare cu 1 clic.",
+      nlPlaceholder: "adresa@exemplu.ro",
+      nlBtn: "Mă abonez",
+      nlSending: "Se trimite…",
+      nlInvalid: "Te rog să introduci o adresă de email validă.",
+      nlSuccess: "Ești pe listă! Vei primi următoarele reflecții direct pe email.",
+      nlError: "Nu s-a putut face abonarea acum. Te rog să încerci din nou.",
+      nlPrivacy: "Fără trackere de publicitate. Vezi <a href=\"confidentialitate.html\">politica de confidențialitate</a>.",
+      calBtnLabel: "Programează direct apelul de 20 min ↗",
+      footTerms: "Termeni și rambursare",
       aboutEyebrow: "Despre fondator",
       aboutCred1: "M.A. Teologie, Friedensau",
       aboutCred2: "20+ ani de consiliere pastorală",
@@ -873,6 +1034,21 @@
       ],
       off3Cta: "Gespräch anfragen",
       offNote: "Not Your Bible Chat ist ein KI-Begleiter, um Fragen zur Bibel und zum Glauben zu erkunden. Er ist kein Mensch und kein Ersatz für professionelle Hilfe. <a href=\"https://draghiciu75-svg.github.io/not-your-bible-chat/\" target=\"_blank\" rel=\"noopener\">App öffnen ↗</a>",
+      offPackCta: "4er-Paket buchen ($180) ↗",
+      offLegalNote: "Spirituelle &amp; seelsorgerliche Gespräche — keine Psychotherapie. Zahlungen laufen sicher über Stripe oder PayPal. Siehe <a href=\"termeni.html\">Nutzungsbedingungen, Stornierung &amp; Erstattung</a>.",
+      btnReadBlog: "Auf Substack / Blog lesen ↗",
+      nlEyebrow: "Newsletter",
+      nlTitle: "Impulse direkt per E-Mail erhalten.",
+      nlLead: "Ein ehrlicher Gedanke pro Woche — kein Spam, kein Predigen, jederzeit mit 1 Klick abmeldbar.",
+      nlPlaceholder: "du@beispiel.de",
+      nlBtn: "Abonnieren",
+      nlSending: "Wird gesendet…",
+      nlInvalid: "Bitte gib eine gültige E-Mail-Adresse ein.",
+      nlSuccess: "Du bist dabei! Der nächste Impuls kommt direkt in dein Postfach.",
+      nlError: "Anmeldung gerade nicht möglich. Bitte versuche es erneut.",
+      nlPrivacy: "Keine Werbe-Tracker. Siehe <a href=\"confidentialitate.html\">Datenschutzhinweis</a>.",
+      calBtnLabel: "20-Min-Gespräch direkt buchen ↗",
+      footTerms: "AGB & Erstattung",
       aboutEyebrow: "Über den Gründer",
       aboutCred1: "M.A. Theologie, Friedensau",
       aboutCred2: "20+ Jahre Seelsorge",
@@ -1039,7 +1215,25 @@
       disclaimerEl.textContent = t.footDisclaimer.replace("{year}", String(currentYear));
     }
 
+    const nlEmail = document.getElementById("newsletterEmail");
+    if (nlEmail && t.nlPlaceholder) nlEmail.placeholder = t.nlPlaceholder;
+    const calLink = document.getElementById("calBookingLink");
+    if (calLink && t.calBtnLabel) calLink.textContent = t.calBtnLabel;
+
     renderDailyPosts();
+  }
+
+  let sharedFilePosts = [];
+  async function loadSharedPostsFile() {
+    try {
+      const res = await fetch("./posts.json?v=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data) && data.length) {
+        sharedFilePosts = data;
+        renderDailyPosts();
+      }
+    } catch (_) {}
   }
 
   function escapeHtml(str) {
@@ -1085,15 +1279,18 @@
     if (!list) return;
     list.innerHTML = "";
 
-    const normalizedCustom = custom.map((p, idx) => ({
+    const normalizePost = (p, customIndex) => ({
       date: typeof p.date === "object" ? (p.date[currentLang] || p.date.en || p.date.ro || "") : (p.date || ""),
       title: typeof p.title === "object" ? (p.title[currentLang] || p.title.en || p.title.ro || "") : (p.title || ""),
       body: typeof p.body === "object" ? (p.body[currentLang] || p.body.en || p.body.ro || "") : (p.body || ""),
       author: t.postAuthor,
-      customIndex: idx
-    }));
+      ...(typeof customIndex === "number" ? { customIndex } : {})
+    });
 
-    const allPosts = [...normalizedCustom, ...t.defaultDailyPosts];
+    const normalizedCustom = custom.map((p, idx) => normalizePost(p, idx));
+    const normalizedShared = sharedFilePosts.map((p) => normalizePost(p));
+
+    const allPosts = [...normalizedCustom, ...normalizedShared, ...t.defaultDailyPosts];
     allPosts.forEach((post, i) => {
       const art = document.createElement("article");
       art.className = "daily-card" + (i === 0 ? " featured-post" : "");
@@ -1185,6 +1382,122 @@
 
   applyLanguage(detectInitialLanguage());
 
+  // Wire external Booking (Cal.com / Calendly), Payment (Stripe / PayPal), and Substack links from SITE_CONFIG
+  function bindExternalLink(elId, url) {
+    if (!url) return;
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.href = url;
+    el.target = "_blank";
+    el.rel = "noopener noreferrer";
+    el.removeAttribute("data-select-interest");
+    if (el.style.display === "none") el.style.display = "inline-flex";
+  }
+  bindExternalLink("heroIntroCta", SITE_CONFIG.bookingIntroUrl);
+  bindExternalLink("ctaOffIntro", SITE_CONFIG.bookingIntroUrl);
+  bindExternalLink("ctaOffCircle", SITE_CONFIG.paymentCircleUrl);
+  bindExternalLink("ctaOffOneOnOne", SITE_CONFIG.paymentOneOnOneUrl || SITE_CONFIG.bookingOneOnOneUrl);
+  bindExternalLink("ctaOffPack", SITE_CONFIG.paymentPackUrl);
+  bindExternalLink("btnBlogExternal", SITE_CONFIG.substackUrl);
+
+  if (CAL_BOOKING_URL) {
+    const calWrap = document.getElementById("calBookingWrap");
+    const calLink = document.getElementById("calBookingLink");
+    if (calWrap && calLink) {
+      calLink.href = CAL_BOOKING_URL;
+      calWrap.style.display = "block";
+    }
+  }
+
+  // Newsletter signup handler (MailerLite / Substack / Formspree / Web3Forms fallback)
+  const nlForm = document.getElementById("newsletterForm");
+  if (nlForm) {
+    nlForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const t = TRANSLATIONS[currentLang];
+      const emailInput = document.getElementById("newsletterEmail");
+      const email = (emailInput?.value || "").trim();
+      const status = document.getElementById("newsletterStatus");
+      const btn = document.getElementById("btnNewsletterSubmit");
+      const botcheck = document.getElementById("newsletterBotcheck");
+
+      status.className = "form-status";
+      if (botcheck && botcheck.checked) {
+        nlForm.reset();
+        status.classList.add("success");
+        status.textContent = t.nlSuccess;
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.classList.add("error");
+        status.textContent = t.nlInvalid;
+        return;
+      }
+
+      if (SITE_CONFIG.substackUrl && !SITE_CONFIG.newsletterActionUrl) {
+        const subUrl = SITE_CONFIG.substackUrl.replace(/\/+$/, "") + "/subscribe?email=" + encodeURIComponent(email);
+        window.open(subUrl, "_blank", "noopener,noreferrer");
+        nlForm.reset();
+        status.classList.add("success");
+        status.textContent = t.nlSuccess;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = t.nlSending;
+      status.textContent = "";
+      try {
+        const endpoint = SITE_CONFIG.newsletterActionUrl || FORMSPREE_ENDPOINT;
+        let res, data;
+        if (endpoint) {
+          res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              _subject: `"Not Your Church" — Newsletter signup (${currentLang.toUpperCase()})`,
+              email,
+              language: currentLang.toUpperCase(),
+              source: "Newsletter box",
+              page_url: location.href
+            })
+          });
+          data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || "Newsletter signup failed");
+        } else {
+          res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_KEY,
+              subject: `"Not Your Church" — New Newsletter Subscriber (${currentLang.toUpperCase()})`,
+              from_name: "\"Not Your Church\" Newsletter",
+              replyto: email,
+              botcheck: false,
+              email,
+              language: currentLang.toUpperCase(),
+              source: "Newsletter signup",
+              page_url: location.href
+            })
+          });
+          data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.success) throw new Error(data.message || "Web3Forms newsletter failed");
+        }
+        nlForm.reset();
+        status.classList.add("success");
+        status.textContent = t.nlSuccess;
+      } catch (err) {
+        console.error("[Not Your Church newsletter]", err);
+        status.classList.add("error");
+        status.textContent = t.nlError;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = TRANSLATIONS[currentLang].nlBtn;
+      }
+    });
+  }
+
+  loadSharedPostsFile();
+
   const form = document.getElementById("connectForm");
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1194,8 +1507,19 @@
     const email = $("connectEmail").value.trim();
     const status = $("connectStatus");
     const btn = $("btnConnectSubmit");
+    const botcheck = $("connectBotcheck");
+
+    status.className = "form-status";
+
+    if (botcheck && botcheck.checked) {
+      form.reset();
+      status.classList.add("success");
+      status.textContent = t.formSuccess;
+      return;
+    }
 
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      status.classList.add("error");
       status.textContent = t.formInvalid;
       return;
     }
@@ -1204,28 +1528,61 @@
     status.textContent = "";
     try {
       const interestKey = $("connectInterest").value;
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `"Not Your Church" — New inquiry (${$("connectZone").value} · ${currentLang.toUpperCase()})`,
-          from_name: "\"Not Your Church\" Website",
-          name,
-          email,
-          language: currentLang.toUpperCase(),
-          timezone: $("connectZone").value,
-          interest: TRANSLATIONS.en.interests[interestKey] || interestKey,
-          message: $("connectMessage").value.trim()
-        })
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) throw new Error("fail");
+      const interestLabel = TRANSLATIONS.en.interests[interestKey] || interestKey;
+      const timezone = $("connectZone").value;
+      const message = $("connectMessage").value.trim();
+      const subject = `"Not Your Church" — New inquiry (${timezone} · ${currentLang.toUpperCase()})`;
+
+      let res, data;
+      if (FORMSPREE_ENDPOINT) {
+        res = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: subject,
+            _replyto: email,
+            name,
+            email,
+            language: currentLang.toUpperCase(),
+            timezone,
+            interest: interestLabel,
+            message,
+            page_url: location.href
+          })
+        });
+        data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Formspree request failed");
+      } else {
+        res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject,
+            from_name: "\"Not Your Church\" Website",
+            replyto: email,
+            botcheck: false,
+            name,
+            email,
+            language: currentLang.toUpperCase(),
+            timezone,
+            interest: interestLabel,
+            message,
+            page_url: location.href
+          })
+        });
+        data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) throw new Error(data.message || "Web3Forms request failed");
+      }
+
       form.reset();
       userPickedZone = false;
       $("connectZone").value = t.defaultZone;
+      status.classList.add("success");
       status.textContent = t.formSuccess;
-    } catch (_) {
+    } catch (err) {
+      console.error("[Not Your Church contact form]", err);
+      status.classList.add("error");
       status.textContent = t.formError;
     } finally {
       btn.disabled = false;

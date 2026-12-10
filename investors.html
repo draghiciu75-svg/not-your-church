@@ -555,6 +555,7 @@
     }
     .field-group textarea { min-height: 110px; resize: vertical; }
     .status-msg { margin-top: 10px; font-size: 0.88rem; font-weight: 700; color: var(--sage); min-height: 1.3em; }
+    .status-msg.error { color: #b91c1c; }
 
     .blurb-box {
       margin-top: 18px;
@@ -990,6 +991,7 @@
           <div class="card">
             <h3 style="margin-bottom:16px;">US Investor &amp; Partner Inquiry</h3>
             <form id="investorForm" novalidate>
+              <input type="checkbox" name="botcheck" id="invBotcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <div class="field-group">
                 <label for="invName">Your Name *</label>
                 <input type="text" id="invName" required placeholder="e.g. Alex Rivera" />
@@ -1041,6 +1043,7 @@
 
   <script>
     const WEB3FORMS_KEY = "4a7d9765-b8ad-450d-9c22-73559e0d88c4";
+    const FORMSPREE_ENDPOINT = "";
     document.getElementById("yr").textContent = String(new Date().getFullYear());
 
     /* ================= 10-SLIDE INTERACTIVE PITCH DECK ================= */
@@ -1324,8 +1327,18 @@
       const msg = document.getElementById("invMsg").value.trim();
       const btn = document.getElementById("btnInvSubmit");
       const statusEl = document.getElementById("invStatus");
+      const botcheck = document.getElementById("invBotcheck");
+
+      statusEl.className = "status-msg";
+
+      if (botcheck && botcheck.checked) {
+        document.getElementById("investorForm").reset();
+        statusEl.textContent = "Thank you! Your inquiry was received — Constantin will follow up personally.";
+        return;
+      }
 
       if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !msg) {
+        statusEl.classList.add("error");
         statusEl.textContent = "Please fill in your name, a valid email, and a short message.";
         return;
       }
@@ -1335,21 +1348,41 @@
       statusEl.textContent = "";
 
       try {
-        const res = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_KEY,
-            subject: `Not Your Church — US Investor / Partner Inquiry (${role})`,
-            from_name: "Not Your Church US Data Room",
-            name, email, organization: org || "Not specified", role, check_size: checkSize, message: msg
-          })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.success) throw new Error("fail");
+        const subject = `Not Your Church — US Investor / Partner Inquiry (${role})`;
+        let res, data;
+        if (FORMSPREE_ENDPOINT) {
+          res = await fetch(FORMSPREE_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              _subject: subject,
+              _replyto: email,
+              name, email, organization: org || "Not specified", role, check_size: checkSize, message: msg, page_url: location.href
+            })
+          });
+          data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || "Formspree request failed");
+        } else {
+          res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_KEY,
+              subject,
+              from_name: "Not Your Church US Data Room",
+              replyto: email,
+              botcheck: false,
+              name, email, organization: org || "Not specified", role, check_size: checkSize, message: msg, page_url: location.href
+            })
+          });
+          data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.success) throw new Error(data.message || "Web3Forms request failed");
+        }
         document.getElementById("investorForm").reset();
         statusEl.textContent = "Thank you! Your inquiry was received — Constantin will follow up personally.";
-      } catch (_) {
+      } catch (err) {
+        console.error("[Not Your Church investor form]", err);
+        statusEl.classList.add("error");
         statusEl.textContent = "Could not send right now. Please check your connection and try again.";
       } finally {
         btn.disabled = false;
