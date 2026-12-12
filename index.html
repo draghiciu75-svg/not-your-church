@@ -212,9 +212,20 @@
       transition: color 0.18s ease, background-color 0.18s ease;
     }
 
-    .nav-links a:hover {
+    .topbar.scrolled {
+      background: rgba(255, 251, 245, 0.96);
+      box-shadow: 0 8px 26px rgba(26, 23, 20, 0.07);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
       color: var(--primary);
       background: var(--primary-soft);
+    }
+
+    .nav-links a.active {
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px rgba(217, 78, 31, 0.22);
     }
 
     .nav-right {
@@ -1482,7 +1493,23 @@
     .candle-flame.lit {
       opacity: 1;
       transform: scale(1.08);
-      box-shadow: 0 0 26px rgba(255, 165, 45, 0.9);
+      box-shadow: 0 0 28px rgba(255, 165, 45, 0.95), 0 0 54px rgba(217, 78, 31, 0.45);
+      animation: nycCandleFlicker 1.9s ease-in-out infinite;
+    }
+
+    @keyframes nycCandleFlicker {
+      0%, 100% {
+        transform: scale(1.06, 1.1) rotate(-1.5deg);
+        box-shadow: 0 0 26px rgba(255, 165, 45, 0.9), 0 0 48px rgba(217, 78, 31, 0.4);
+      }
+      35% {
+        transform: scale(1.13, 1.02) rotate(2deg);
+        box-shadow: 0 0 34px rgba(255, 185, 65, 1), 0 0 60px rgba(217, 78, 31, 0.5);
+      }
+      68% {
+        transform: scale(1.03, 1.15) rotate(-1deg);
+        box-shadow: 0 0 24px rgba(255, 155, 35, 0.85), 0 0 44px rgba(217, 78, 31, 0.35);
+      }
     }
 
     .candle-stick {
@@ -2088,6 +2115,252 @@
 
     #heroTitle.nyc-glitch-text::after {
       animation-duration: 6.2s;
+    }
+
+    /* ===== Dynamic Pro Visual Polish & Interactive Craft ===== */
+    /* Ambient Hero Dot Grid & Drifting Warm Aura */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(26, 23, 20, 0.065) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 35%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      top: -160px;
+      left: 50%;
+      margin-left: -260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 168, 0, 0.22) 0%, rgba(217, 78, 31, 0.10) 45%, transparent 72%);
+      filter: blur(26px);
+      pointer-events: none;
+      z-index: 0;
+      animation: nycHeroAura 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes nycHeroAura {
+      0% { transform: translate3d(-40px, 0px, 0) scale(1); }
+      50% { transform: translate3d(44px, 24px, 0) scale(1.1); }
+      100% { transform: translate3d(-18px, -14px, 0) scale(0.96); }
+    }
+
+    /* Primary Button Gloss Sweep + Tactile Spring */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary) 0%, #e55e24 100%);
+    }
+
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 -65%;
+      width: 48%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.55s var(--ease);
+      pointer-events: none;
+    }
+
+    .btn-primary:hover::before {
+      left: 130%;
+    }
+
+    /* Cursor-Tracking Spotlight & Top Accent Line on Cards */
+    .card,
+    .manifest-video-card,
+    .song-card,
+    .daily-post.featured {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    @media (hover: hover) {
+      .card::after,
+      .manifest-video-card::after,
+      .song-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(217, 78, 31, 0.09), transparent 65%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+
+      .card:hover::after,
+      .manifest-video-card:hover::after,
+      .song-card:hover::after {
+        opacity: 1;
+      }
+
+      .card.tilt-active:hover,
+      .manifest-video-card.tilt-active:hover,
+      .song-card.tilt-active:hover {
+        transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
+      }
+    }
+
+    /* Editorial Accents on Spotlight, Daily Featured, Accordions */
+    .pastor-quote {
+      border-left: 3.5px solid var(--primary);
+      padding-left: 16px;
+    }
+
+    .pastor-essay-toggle {
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
+    }
+
+    .pastor-essay-summary:hover .pastor-essay-toggle {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .pastor-essay-section + .pastor-essay-section {
+      padding-top: 20px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .daily-post.featured {
+      border-left: 4px solid var(--primary);
+    }
+
+    .daily-post.featured .daily-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .daily-post.featured .daily-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: nycPulse 2s ease-in-out infinite;
+    }
+
+    .belief-acc-item.open,
+    details.faq-item[open] {
+      border-left: 4px solid var(--primary);
+    }
+
+    /* Live Mini Equalizer on Song Card */
+    .song-badge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .song-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+      padding: 0 2px;
+    }
+
+    .song-eq span {
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--primary);
+      transition: height 0.2s ease;
+    }
+
+    .song-card.is-playing .song-eq span {
+      animation: nycEqBounce 0.75s ease-in-out infinite alternate;
+    }
+
+    .song-card.is-playing .song-eq span:nth-child(1) { animation-delay: 0s; }
+    .song-card.is-playing .song-eq span:nth-child(2) { animation-delay: 0.18s; animation-duration: 0.62s; }
+    .song-card.is-playing .song-eq span:nth-child(3) { animation-delay: 0.34s; animation-duration: 0.84s; }
+    .song-card.is-playing .song-eq span:nth-child(4) { animation-delay: 0.12s; animation-duration: 0.68s; }
+
+    @keyframes nycEqBounce {
+      0% { height: 4px; opacity: 0.55; }
+      100% { height: 14px; opacity: 1; }
+    }
+
+    /* Floating Back-to-Top Pill */
+    .nyc-back-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 55;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: rgba(255, 251, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease), transform 0.28s var(--ease), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nyc-back-top.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .nyc-back-top:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: var(--shadow-primary);
+    }
+
+    @media (max-width: 860px) {
+      .pastor-quote {
+        border-left: none;
+        padding-left: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero::after,
+      .candle-flame.lit,
+      .daily-post.featured .daily-badge::before,
+      .song-card.is-playing .song-eq span {
+        animation: none !important;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2783,6 +3056,12 @@
       <span id="footerTagline">Not your church • Not your faith</span>
     </div>
   </footer>
+
+  <button type="button" class="nyc-back-top" id="backToTop" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"></path>
+    </svg>
+  </button>
 
   <script>
     const WEB3FORMS_KEY = "4a7d9765-b8ad-450d-9c22-73559e0d88c4";
@@ -4040,15 +4319,26 @@
         const meta = document.createElement("div");
         meta.className = "song-meta";
 
+        const badgeGroup = document.createElement("div");
+        badgeGroup.className = "song-badge-group";
+
         const badge = document.createElement("span");
         badge.className = "song-badge";
         badge.textContent = `${t.songBadgePrefix}${idx + 1}`;
+
+        const eq = document.createElement("span");
+        eq.className = "song-eq";
+        eq.setAttribute("aria-hidden", "true");
+        eq.innerHTML = "<span></span><span></span><span></span><span></span>";
+
+        badgeGroup.appendChild(badge);
+        badgeGroup.appendChild(eq);
 
         const dateEl = document.createElement("span");
         dateEl.className = "song-date";
         dateEl.textContent = getLocalizedValue(song.date, currentLang);
 
-        meta.appendChild(badge);
+        meta.appendChild(badgeGroup);
         meta.appendChild(dateEl);
 
         const h3 = document.createElement("h3");
@@ -4069,10 +4359,13 @@
           audio.preload = "metadata";
           audio.src = song.src;
           audio.addEventListener("play", () => {
+            card.classList.add("is-playing");
             grid.querySelectorAll("audio, video").forEach((other) => {
               if (other !== audio && !other.paused) other.pause();
             });
           });
+          audio.addEventListener("pause", () => card.classList.remove("is-playing"));
+          audio.addEventListener("ended", () => card.classList.remove("is-playing"));
           playerContainer = audio;
         } else {
           const wrap = document.createElement("div");
@@ -4084,10 +4377,13 @@
           video.preload = "metadata";
           video.src = song.src;
           video.addEventListener("play", () => {
+            card.classList.add("is-playing");
             grid.querySelectorAll("audio, video").forEach((other) => {
               if (other !== video && !other.paused) other.pause();
             });
           });
+          video.addEventListener("pause", () => card.classList.remove("is-playing"));
+          video.addEventListener("ended", () => card.classList.remove("is-playing"));
           wrap.appendChild(video);
           playerContainer = wrap;
         }
@@ -4870,12 +5166,17 @@
     function updateDynamicBrandSub() {
       const t = translations[currentLang];
       const brandSubEl = byId("brandSub");
-      if (!brandSubEl) return;
-      if (activeSectionId && SECTION_NAV_MAP[activeSectionId] && t[SECTION_NAV_MAP[activeSectionId]]) {
-        brandSubEl.textContent = `• ${t[SECTION_NAV_MAP[activeSectionId]]}`;
-      } else {
-        brandSubEl.textContent = t.brandSub;
+      if (brandSubEl) {
+        if (activeSectionId && SECTION_NAV_MAP[activeSectionId] && t[SECTION_NAV_MAP[activeSectionId]]) {
+          brandSubEl.textContent = `• ${t[SECTION_NAV_MAP[activeSectionId]]}`;
+        } else {
+          brandSubEl.textContent = t.brandSub;
+        }
       }
+      const activeNavId = activeSectionId && SECTION_NAV_MAP[activeSectionId];
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.classList.toggle("active", Boolean(activeNavId && link.id === activeNavId));
+      });
     }
 
     function initDynamicBrandPresence() {
@@ -4966,14 +5267,42 @@
       }
 
       const progressBar = byId("nycProgressBar");
+      const topbarEl = document.querySelector(".topbar");
+      const backToTopBtn = byId("backToTop");
       const watermarks = Array.from(document.querySelectorAll(".nyc-bg-word"));
       let ticking = false;
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+        });
+      }
+
+      // Interactive cursor-tracking spotlight & subtle 3D tilt on desktop pointers
+      if (!prefersReduced && window.matchMedia("(hover: hover)").matches) {
+        document.addEventListener("pointermove", (ev) => {
+          const card = ev.target && ev.target.closest ? ev.target.closest(".card, .manifest-video-card, .song-card") : null;
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          const x = ev.clientX - rect.left;
+          const y = ev.clientY - rect.top;
+          const px = (x / Math.max(1, rect.width)) - 0.5;
+          const py = (y / Math.max(1, rect.height)) - 0.5;
+          card.style.setProperty("--mx", `${x.toFixed(1)}px`);
+          card.style.setProperty("--my", `${y.toFixed(1)}px`);
+          card.style.setProperty("--rx", `${(-py * 5.5).toFixed(2)}deg`);
+          card.style.setProperty("--ry", `${(px * 5.5).toFixed(2)}deg`);
+          card.classList.add("tilt-active");
+        }, { passive: true });
+      }
 
       function onScrollFrame() {
         const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
         if (progressBar) progressBar.style.width = `${pct}%`;
+        if (topbarEl) topbarEl.classList.toggle("scrolled", scrollTop > 24);
+        if (backToTopBtn) backToTopBtn.classList.toggle("visible", scrollTop > 520);
 
         if (scrollTop < 120) {
           activeSectionId = null;
