@@ -51,6 +51,12 @@
   }
   </script>
   <style>
+    @property --nyc-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
     :root {
       --bg-sunny: #fffbf5;
       --bg-cream: #fef6e8;
@@ -2363,6 +2369,320 @@
       }
     }
 
+    /* ===== Complex Keyframes: High-Impact Living Choreography ===== */
+    @keyframes nycConicSpin {
+      0% { --nyc-angle: 0deg; }
+      100% { --nyc-angle: 360deg; }
+    }
+
+    @keyframes nycBlobMorphA {
+      0%, 100% {
+        border-radius: 58% 42% 65% 35% / 44% 58% 42% 56%;
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      }
+      33% {
+        border-radius: 38% 62% 40% 60% / 64% 36% 62% 38%;
+        transform: translate3d(34px, -22px, 0) scale(1.12, 0.92) rotate(14deg);
+      }
+      66% {
+        border-radius: 68% 32% 52% 48% / 36% 64% 38% 62%;
+        transform: translate3d(-24px, 26px, 0) scale(0.94, 1.1) rotate(-10deg);
+      }
+    }
+
+    @keyframes nycBlobMorphB {
+      0%, 100% {
+        border-radius: 44% 56% 38% 62% / 58% 42% 60% 40%;
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      }
+      50% {
+        border-radius: 64% 36% 68% 32% / 38% 62% 34% 66%;
+        transform: translate3d(-38px, -28px, 0) scale(1.14, 0.9) rotate(-16deg);
+      }
+    }
+
+    @keyframes nycHeroOrbitPath {
+      0% { offset-distance: 0%; }
+      100% { offset-distance: 100%; }
+    }
+
+    @keyframes nycSpringFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg) scale(1); }
+      45% { transform: translateY(-9px) rotate(1.4deg) scale(1.04); }
+      72% { transform: translateY(2px) rotate(-0.6deg) scale(0.98); }
+    }
+
+    @keyframes nycCtaHalo {
+      0% { box-shadow: 0 0 0 0 rgba(217, 78, 31, 0.48), var(--shadow-primary); }
+      65% { box-shadow: 0 0 0 14px rgba(217, 78, 31, 0), var(--shadow-primary); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 78, 31, 0), var(--shadow-primary); }
+    }
+
+    @keyframes nycCardFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      35% { transform: translateY(-7px) rotate(0.45deg); }
+      70% { transform: translateY(2px) rotate(-0.4deg); }
+    }
+
+    @keyframes nycPolyMorph {
+      0%, 100% {
+        clip-path: polygon(30% 4%, 70% 4%, 96% 30%, 96% 70%, 70% 96%, 30% 96%, 4% 70%, 4% 30%);
+        transform: rotate(0deg) scale(1);
+      }
+      33% {
+        clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+        transform: rotate(45deg) scale(1.1);
+      }
+      66% {
+        clip-path: polygon(50% 2%, 88% 20%, 98% 55%, 78% 92%, 50% 98%, 22% 92%, 2% 55%, 12% 20%);
+        transform: rotate(-18deg) scale(0.95);
+      }
+    }
+
+    @keyframes nycEqIdle {
+      0%, 100% { height: 4px; opacity: 0.45; }
+      50% { height: 10px; opacity: 0.85; }
+    }
+
+    @keyframes nycFlameBurst {
+      0% { transform: scale(1.08); box-shadow: 0 0 28px rgba(255, 165, 45, 0.95); }
+      35% { transform: scale(1.48, 1.56); box-shadow: 0 0 56px rgba(255, 200, 60, 1), 0 0 90px rgba(217, 78, 31, 0.75); }
+      100% { transform: scale(1.08); box-shadow: 0 0 28px rgba(255, 165, 45, 0.95); }
+    }
+
+    @keyframes nycSealPulse {
+      0%, 100% { transform: translateZ(24px) rotate(-3deg) scale(1); }
+      50% { transform: translateZ(28px) rotate(-1deg) scale(1.07); }
+    }
+
+    /* Hero Kinetic Backdrop: Morphing Blobs + offset-path Orbiting Sparks */
+    .hero-kinetic-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-blob {
+      position: absolute;
+      filter: blur(2px);
+      opacity: 0.42;
+      will-change: transform, border-radius;
+    }
+
+    .hero-blob-1 {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      right: -60px;
+      background: conic-gradient(from var(--nyc-angle), rgba(242, 183, 5, 0.52), rgba(217, 78, 31, 0.36), rgba(255, 140, 66, 0.45), rgba(242, 183, 5, 0.52));
+      animation:
+        nycConicSpin 7s linear infinite,
+        nycBlobMorphA 9.5s ease-in-out infinite;
+    }
+
+    .hero-blob-2 {
+      width: 280px;
+      height: 280px;
+      bottom: -80px;
+      left: -50px;
+      background: conic-gradient(from var(--nyc-angle), rgba(217, 78, 31, 0.34), rgba(244, 114, 182, 0.28), rgba(242, 183, 5, 0.42), rgba(217, 78, 31, 0.34));
+      animation:
+        nycConicSpin 10s linear infinite reverse,
+        nycBlobMorphB 11.8s ease-in-out infinite;
+    }
+
+    .hero-blob-3 {
+      width: 210px;
+      height: 210px;
+      top: 38%;
+      right: 12%;
+      opacity: 0.28;
+      background: conic-gradient(from var(--nyc-angle), rgba(14, 165, 233, 0.28), rgba(242, 183, 5, 0.36), rgba(217, 78, 31, 0.28), rgba(14, 165, 233, 0.28));
+      animation:
+        nycConicSpin 8.4s linear infinite,
+        nycBlobMorphA 13.2s ease-in-out infinite reverse;
+    }
+
+    .hero-orbit-stage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 820px;
+      height: 360px;
+      transform: translate(-50%, -50%);
+      opacity: 0.85;
+    }
+
+    .hero-orbit-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-orbit-spark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      box-shadow: 0 0 14px rgba(217, 78, 31, 0.65);
+      offset-path: path("M 90 180 C 90 35, 340 35, 410 180 C 480 325, 730 325, 730 180 C 730 35, 480 35, 410 180 C 340 325, 90 325, 90 180 Z");
+      offset-rotate: auto;
+      animation: nycHeroOrbitPath 9.5s linear infinite;
+      animation-delay: calc(var(--spark-i, 0) * -0.45s);
+      opacity: calc(0.95 - var(--spark-i, 0) * 0.17);
+      transform: scale(calc(1.1 - var(--spark-i, 0) * 0.15));
+    }
+
+    /* Animated @property Conic Borders on Signature Elements */
+    .brand-icon {
+      background: conic-gradient(from var(--nyc-angle), var(--primary), #f59e0b, var(--gold), #e86b2a, var(--primary));
+      animation: nycConicSpin 6s linear infinite;
+    }
+
+    .satire-stamp {
+      animation: nycSpringFloat 3.6s linear(
+        0, 0.015, 0.06, 0.25 12%, 0.78 24%, 1.09 36%, 1.13 44%,
+        1.03 58%, 0.98 72%, 1.01 86%, 1
+      ) infinite !important;
+      opacity: 1 !important;
+    }
+
+    .leader-badge {
+      border: 2px solid transparent;
+      background:
+        linear-gradient(var(--badge-bg), var(--badge-bg)) padding-box,
+        conic-gradient(from var(--nyc-angle), var(--primary), var(--gold), #ff8c42, #38bdf8, var(--primary)) border-box;
+      animation: heroIn 0.75s var(--ease) 0.34s forwards, nycConicSpin 4.5s linear infinite;
+    }
+
+    #heroCtaBibleChat {
+      animation: nycCtaHalo 2.6s ease-out infinite;
+    }
+
+    /* Punchier, more frequent Glitch steps() on brand & Hero title */
+    .nyc-glitch-text::before {
+      animation-duration: 3.2s;
+    }
+
+    .nyc-glitch-text::after {
+      animation-duration: 3.2s;
+    }
+
+    #heroTitle.nyc-glitch-text::before,
+    #heroTitle.nyc-glitch-text::after {
+      animation-duration: 3.8s;
+    }
+
+    /* Animated Conic Borders on Spotlight & Daily Featured */
+    .pastor-spotlight {
+      border: 2.5px solid transparent;
+      background:
+        linear-gradient(145deg, #fff9eb 0%, #fff4d8 100%) padding-box,
+        conic-gradient(from var(--nyc-angle), rgba(217, 78, 31, 0.75), rgba(232, 168, 0, 0.85), rgba(255, 140, 66, 0.45), rgba(217, 78, 31, 0.75)) border-box;
+      animation: nycConicSpin 8s linear infinite;
+    }
+
+    .daily-post.featured {
+      border: 2px solid transparent;
+      border-left: 4.5px solid var(--primary);
+      background:
+        linear-gradient(180deg, #fffef9 0%, #fffdf6 100%) padding-box,
+        conic-gradient(from var(--nyc-angle), var(--primary), var(--gold), rgba(217, 78, 31, 0.25), var(--primary)) border-box;
+      animation: nycConicSpin 7s linear infinite;
+    }
+
+    /* Living Staggered Floating Wave on Cards */
+    .grid-3.nyc-stagger.in-view > .card {
+      animation: nycCardFloat 5.6s ease-in-out infinite;
+    }
+
+    .grid-3.nyc-stagger.in-view > .card:nth-child(2) {
+      animation-duration: 6.4s;
+      animation-delay: -2.1s;
+    }
+
+    .grid-3.nyc-stagger.in-view > .card:nth-child(3) {
+      animation-duration: 5.9s;
+      animation-delay: -3.8s;
+    }
+
+    .manifest-videos-grid.nyc-stagger.in-view > .manifest-video-card {
+      animation: nycCardFloat 6.2s ease-in-out infinite;
+    }
+
+    .manifest-videos-grid.nyc-stagger.in-view > .manifest-video-card:nth-child(2) {
+      animation-duration: 6.9s;
+      animation-delay: -2.9s;
+    }
+
+    .grid-3.nyc-stagger.in-view > .card:hover,
+    .manifest-videos-grid.nyc-stagger.in-view > .manifest-video-card:hover,
+    .manifest-videos-grid.nyc-stagger.in-view > .manifest-video-card:focus-within {
+      animation-play-state: paused;
+    }
+
+    /* Stronger, unmistakably alive 3D Orbit on Certificate & Seal */
+    .cert-preview.in-view {
+      border: 2.5px solid transparent;
+      background:
+        linear-gradient(180deg, #fffef8 0%, #fff9eb 100%) padding-box,
+        conic-gradient(from var(--nyc-angle), var(--ink), var(--primary), var(--gold), var(--ink)) border-box;
+      animation: nycOrbit3D 5.2s ease-in-out infinite, nycConicSpin 6.5s linear infinite;
+    }
+
+    .cert-preview .seal-badge {
+      animation: nycSealPulse 2.8s ease-in-out infinite;
+    }
+
+    /* Morphing Polygon Emblem in Oracle Card */
+    .oracle-morph-badge {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      background: conic-gradient(from var(--nyc-angle), var(--primary), var(--gold), #f472b6, var(--primary));
+      opacity: 0.85;
+      pointer-events: none;
+      animation: nycPolyMorph 4.4s cubic-bezier(0.45, 0, 0.25, 1) infinite, nycConicSpin 5s linear infinite;
+    }
+
+    /* Always-alive subtle idle equalizer on Songs (intensifies on Play) */
+    .song-eq span {
+      animation: nycEqIdle 1.6s ease-in-out infinite;
+    }
+    .song-eq span:nth-child(2) { animation-delay: -0.4s; }
+    .song-eq span:nth-child(3) { animation-delay: -0.9s; }
+    .song-eq span:nth-child(4) { animation-delay: -1.2s; }
+
+    .candle-flame.burst {
+      animation: nycFlameBurst 0.85s var(--ease), nycCandleFlicker 1.9s ease-in-out 0.85s infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-blob,
+      .hero-orbit-spark,
+      .brand-icon,
+      .satire-stamp,
+      .leader-badge,
+      #heroCtaBibleChat,
+      .pastor-spotlight,
+      .daily-post.featured,
+      .grid-3.nyc-stagger.in-view > .card,
+      .manifest-videos-grid.nyc-stagger.in-view > .manifest-video-card,
+      .cert-preview.in-view,
+      .cert-preview .seal-badge,
+      .oracle-morph-badge,
+      .song-eq span,
+      .candle-flame.burst {
+        animation: none !important;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .nyc-marquee-track,
       .nyc-tag-pulse,
@@ -2523,6 +2843,22 @@
 
   <!-- Hero -->
   <header class="hero" id="home">
+    <div class="hero-kinetic-bg" aria-hidden="true">
+      <div class="hero-blob hero-blob-1"></div>
+      <div class="hero-blob hero-blob-2"></div>
+      <div class="hero-blob hero-blob-3"></div>
+      <div class="hero-orbit-stage">
+        <svg class="hero-orbit-svg" viewBox="0 0 820 360" fill="none">
+          <path d="M 90 180 C 90 35, 340 35, 410 180 C 480 325, 730 325, 730 180 C 730 35, 480 35, 410 180 C 340 325, 90 325, 90 180 Z"
+            stroke="rgba(217, 78, 31, 0.14)" stroke-width="1.5" stroke-dasharray="6 8" />
+        </svg>
+        <span class="hero-orbit-spark" style="--spark-i:0"></span>
+        <span class="hero-orbit-spark" style="--spark-i:1"></span>
+        <span class="hero-orbit-spark" style="--spark-i:2"></span>
+        <span class="hero-orbit-spark" style="--spark-i:3"></span>
+        <span class="hero-orbit-spark" style="--spark-i:4"></span>
+      </div>
+    </div>
     <div class="hero-inner">
       <div class="satire-stamp" id="heroStamp">THE ONLY ONLINE CHURCH 100% APPROVED BY ITS OWN FOUNDER</div>
       <h1 id="heroTitle" class="nyc-glitch-text" data-text="A place for believers, skeptics, and everyone tired of the usual church script">A place for believers, skeptics, and everyone tired of the usual church script</h1>
@@ -2781,6 +3117,7 @@
           <p id="refSubtitle">A quick dose of self-irony and clarity without heavy moralizing.</p>
         </div>
         <div class="reflection-card">
+          <div class="oracle-morph-badge" aria-hidden="true"></div>
           <div class="reflection-quote" id="reflectionQuote">
             “If the Good Lord had the sense of humor to create us, we can certainly survive a Monday.”
           </div>
@@ -2991,7 +3328,7 @@
             <p id="candleDesc" style="margin-bottom: 16px;">
               No smoke, no wax on your sweater — valid for hope, gratitude, or simply a brighter afternoon.
             </p>
-            <div class="candle-flame" id="candleFlame" aria-hidden="true"></div>
+            <div class="candle-flame lit" id="candleFlame" aria-hidden="true"></div>
             <div class="candle-stick" aria-hidden="true"></div>
             <div class="candle-count" id="candleCount">Candles lit today: 1</div>
             <button type="button" class="btn btn-secondary" id="btnLightCandle">Light a Candle</button>
@@ -5062,7 +5399,11 @@
     // Eco Candle
     byId("btnLightCandle").addEventListener("click", () => {
       candleCount += 1;
-      byId("candleFlame").classList.add("lit");
+      const flame = byId("candleFlame");
+      flame.classList.add("lit");
+      flame.classList.remove("burst");
+      void flame.offsetWidth;
+      flame.classList.add("burst");
       renderCandleCount();
       byId("candleStatus").textContent = translations[currentLang].candleLitMsg;
     });
