@@ -1886,11 +1886,139 @@
       will-change: opacity, transform;
     }
 
+    /* ===== Preset 3: 3D Orbit Choreography + Shimmer Sweep ===== */
+    @keyframes nycOrbit3D {
+      0%, 100% {
+        transform: perspective(900px) rotateX(4.5deg) rotateY(-6deg) translateY(0px);
+      }
+      33% {
+        transform: perspective(900px) rotateX(-4.5deg) rotateY(5.5deg) translateY(-6px);
+      }
+      66% {
+        transform: perspective(900px) rotateX(5deg) rotateY(6.5deg) translateY(3px);
+      }
+    }
+
+    @keyframes nycOrbitPortrait {
+      0%, 100% {
+        transform: perspective(820px) rotateX(3.5deg) rotateY(-5deg) translateY(0px);
+      }
+      50% {
+        transform: perspective(820px) rotateX(-3.5deg) rotateY(5deg) translateY(-6px);
+      }
+    }
+
+    @keyframes nycShimmerSweep {
+      0% {
+        transform: translateX(-160%) skewX(-24deg);
+        opacity: 0;
+      }
+      30% {
+        opacity: 0.55;
+      }
+      65% {
+        transform: translateX(260%) skewX(-24deg);
+        opacity: 0;
+      }
+      100% {
+        transform: translateX(260%) skewX(-24deg);
+        opacity: 0;
+      }
+    }
+
+    /* Shimmer overlay helper */
+    .cert-preview,
+    .portrait-box,
+    .reflection-card,
+    .satire-stamp {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cert-preview::after,
+    .portrait-box::after,
+    .reflection-card::after,
+    .satire-stamp::after {
+      content: "";
+      position: absolute;
+      inset: -12px auto -12px 0;
+      width: 68px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      pointer-events: none;
+      z-index: 3;
+      animation: nycShimmerSweep 3.8s ease-in-out infinite;
+    }
+
+    .satire-stamp::after {
+      width: 44px;
+      animation-duration: 3.1s;
+    }
+
+    /* Continuous 3D Orbit with layered translateZ depth */
+    .cert-preview.in-view {
+      transform-style: preserve-3d;
+      animation: nycOrbit3D 6.2s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .cert-preview.in-view:hover,
+    .reflection-card.in-view:hover,
+    .portrait-box:hover {
+      animation-play-state: paused;
+    }
+
+    .cert-preview .cert-recipient,
+    .cert-preview .seal-badge,
+    .cert-preview .cert-code {
+      transform: translateZ(20px);
+    }
+
+    .cert-preview .seal-badge {
+      transform: translateZ(24px) rotate(-3deg);
+    }
+
+    .portrait-box {
+      transform-style: preserve-3d;
+      animation: nycOrbitPortrait 5.6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .reflection-card.in-view {
+      transform-style: preserve-3d;
+      animation: nycOrbit3D 7.4s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .reflection-card .reflection-quote {
+      transform: translateZ(14px);
+    }
+
+    /* Tactile 3D Orbit hover on cards */
+    .card,
+    .manifest-video-card,
+    .song-card {
+      transform-style: preserve-3d;
+    }
+
+    .card:hover,
+    .manifest-video-card:hover,
+    .song-card:hover {
+      transform: perspective(860px) rotateX(3deg) rotateY(-3deg) translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .nyc-marquee-track,
       .nyc-tag-pulse,
-      .topbar {
-        animation: none;
+      .topbar,
+      .cert-preview.in-view,
+      .portrait-box,
+      .reflection-card.in-view,
+      .cert-preview::after,
+      .portrait-box::after,
+      .reflection-card::after,
+      .satire-stamp::after {
+        animation: none !important;
       }
       .nyc-reveal,
       .nyc-reveal.from-left,
