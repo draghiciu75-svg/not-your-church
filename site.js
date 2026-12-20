@@ -526,11 +526,36 @@ const ALL_LANGS = ["en", "ro", "de"];
       localStorage.setItem(LEGACY_LANG_KEY, lang);
     } catch (_) {}
   }
+  function getPageLang() {
+    const attr = (document.documentElement.dataset.pageLang || "").toLowerCase();
+    if (ALL_LANGS.includes(attr)) return attr;
+    const p = location.pathname || "";
+    if (/\/ro(\/|$)/.test(p)) return "ro";
+    if (/\/de(\/|$)/.test(p)) return "de";
+    return null;
+  }
+
+  function localizedUrlFor(targetLang) {
+    if (location.protocol !== "http:" && location.protocol !== "https:") return null;
+    const baseHref = new URL("./", NYC_SCRIPT_BASE).pathname; // e.g. "/not-your-church/" or "/"
+    const curPath = location.pathname;
+    if (!curPath.startsWith(baseHref)) return null;
+    let rel = curPath.slice(baseHref.length).replace(/^(?:ro|de)\//, "");
+    if (rel === "index.html") rel = "";
+    const prefix = targetLang === "en" ? "" : `${targetLang}/`;
+    return `${baseHref}${prefix}${rel}${location.hash || ""}`;
+  }
+
   function detectInitialLanguage() {
     try {
       const q = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase().trim();
       if (ALL_LANGS.includes(q)) { saveLanguage(q); return q; }
     } catch (_) {}
+    const pageLang = getPageLang();
+    if (pageLang) {
+      saveLanguage(pageLang);
+      return pageLang;
+    }
     try {
       const saved = (localStorage.getItem(STORAGE_KEY_LANG) || localStorage.getItem(LEGACY_LANG_KEY) || "").toLowerCase().trim();
       if (ALL_LANGS.includes(saved)) return saved;
@@ -561,9 +586,16 @@ const ALL_LANGS = ["en", "ro", "de"];
       if (t[key] !== undefined) el.textContent = t[key];
     });
 
+    const inSubdir = /\/(about|how|offerings|daily|faq|contact)(\/|$)/.test(location.pathname || "");
     document.querySelectorAll("[data-i18n-html]").forEach((el) => {
       const key = el.dataset.i18nHtml;
-      if (t[key] !== undefined) el.innerHTML = t[key];
+      if (t[key] !== undefined) {
+        let htmlVal = t[key];
+        if (inSubdir) {
+          htmlVal = htmlVal.replace(/href="(confidentialitate\.html|termeni\.html)"/g, 'href="../$1"');
+        }
+        el.innerHTML = htmlVal;
+      }
     });
 
     document.querySelectorAll("[data-i18n-list]").forEach((ul) => {
@@ -751,7 +783,13 @@ const ALL_LANGS = ["en", "ro", "de"];
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const lang = btn.dataset.lang;
+      if (!ALL_LANGS.includes(lang)) return;
       saveLanguage(lang);
+      const nextUrl = localizedUrlFor(lang);
+      if (nextUrl && nextUrl !== `${location.pathname}${location.hash || ""}`) {
+        location.href = nextUrl;
+        return;
+      }
       applyLanguage(lang);
       const cs = document.getElementById("connectStatus"); if (cs) cs.textContent = "";
     });
