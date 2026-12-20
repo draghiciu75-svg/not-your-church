@@ -49,6 +49,9 @@ function updateHeadSeo(html, { lang, selfUrl, enUrl, roUrl, deUrl, title, desc, 
     html = html.replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/i, `$1${escHtml(desc)}$2`);
   }
 
+  // Remove external Google Fonts links (fonts are self-hosted in ./fonts/*.woff2 for GDPR/EU privacy)
+  html = html.replace(/\s*<link\b[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*\/?>/gi, "");
+
   // Self-referencing canonical + true / , /ro/ , /de/ hreflang
   html = html.replace(/\s*<link\s+rel="alternate"\s+hreflang="[^"]+"\s+href="[^"]+"\s*\/?>/gi, "");
   html = html.replace(
@@ -161,18 +164,13 @@ if (legalStyleMatch) {
   }
 }
 
-// ---------- 2. Add hreflang to investors.html (EN-only data room) ----------
+// ---------- 2. Keep investors.html out of search index (noindex, nofollow, excluded from sitemap) ----------
 {
   const invPath = path.join(ROOT, "investors.html");
   let invHtml = fs.readFileSync(invPath, "utf8");
-  if (!invHtml.includes("hreflang=")) {
-    const invUrl = `${BASE_URL}/investors.html`;
-    invHtml = invHtml.replace(
-      /(<link\s+rel="canonical"\s+href="[^"]+"\s*\/?>)/i,
-      `$1\n  <link rel="alternate" hreflang="en" href="${invUrl}" />\n  <link rel="alternate" hreflang="x-default" href="${invUrl}" />`
-    );
-    fs.writeFileSync(invPath, invHtml, "utf8");
-  }
+  invHtml = invHtml.replace(/\s*<link\b[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*\/?>/gi, "");
+  invHtml = invHtml.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i, '<meta name="robots" content="noindex, nofollow" />');
+  fs.writeFileSync(invPath, invHtml, "utf8");
 }
 
 // ---------- 3. Process all 7 multipage files + 2 legal pages ----------
@@ -248,14 +246,7 @@ function processPageSet(pages, getTranslations, isLegal) {
 processPageSet(MULTI_PAGES, () => siteTranslations, false);
 processPageSet(LEGAL_PAGES, (raw) => extractTranslationsFromJs(raw), true);
 
-sitemapEntries.push({
-  loc: `${BASE_URL}/investors.html`,
-  freq: "weekly",
-  prio: "0.75",
-  trilingual: false,
-});
-
-// ---------- 4. Write sitemap.xml with all 28 URLs ----------
+// ---------- 4. Write sitemap.xml with all 27 public trilingual URLs (investors.html excluded) ----------
 const xmlUrls = sitemapEntries.map((u) => {
   const alts = u.trilingual
     ? `\n    <xhtml:link rel="alternate" hreflang="en" href="${u.enUrl}"/>` +
