@@ -642,15 +642,8 @@ const ALL_LANGS = ["en", "ro", "de"];
 
   let sharedFilePosts = [];
   async function loadSharedPostsFile() {
-    try {
-      const res = await fetch(new URL("./posts.json?v=" + Date.now(), NYC_SCRIPT_BASE).href, { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (Array.isArray(data) && data.length) {
-        sharedFilePosts = data;
-        renderDailyPosts();
-      }
-    } catch (_) {}
+    // posts.json was removed when empty; keep no-op hook for compatibility without triggering 404 requests.
+    return;
   }
 
   function escapeHtml(str) {

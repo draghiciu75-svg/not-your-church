@@ -42,7 +42,7 @@ section.hero {
   z-index: 0;
   filter: saturate(0.9);
 }
-section.hero > * {
+section.hero > :not(.nyc-hero-bg) {
   position: relative;
   z-index: 1;
 }
