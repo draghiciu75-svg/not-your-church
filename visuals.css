@@ -1,0 +1,367 @@
+/* Not Your Church — Dynamic Photography & Scroll-Motion Layer (visual-only, zero editorial changes) */
+
+/* ---------- Scroll Progress Bar ---------- */
+.nyc-scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #16302a, #b4824a, #e2b874);
+  z-index: 999;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* ---------- Scroll Reveal Motion ---------- */
+.nyc-reveal {
+  opacity: 0;
+  transform: translateY(22px) scale(0.99);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.nyc-reveal.nyc-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Hero Atmosphere & 3-Photo Editorial Strip ---------- */
+section.hero {
+  position: relative;
+  overflow: hidden;
+}
+.nyc-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.09;
+  pointer-events: none;
+  z-index: 0;
+  filter: saturate(0.9);
+}
+section.hero > * {
+  position: relative;
+  z-index: 1;
+}
+.hero-photo img,
+#about .about-grid > img {
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+.hero-photo:hover img,
+#about .about-grid > img:hover {
+  transform: translateY(-4px) scale(1.018);
+  box-shadow: 0 24px 54px -20px rgba(22, 48, 42, 0.38);
+}
+
+.nyc-hero-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+  max-width: 480px;
+}
+.nyc-hero-thumb {
+  position: relative;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(22, 48, 42, 0.14);
+  box-shadow: 0 10px 26px -14px rgba(22, 48, 42, 0.34);
+  cursor: pointer;
+  background: #16302a;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+}
+.nyc-hero-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nyc-hero-thumb:hover {
+  transform: translateY(-4px) scale(1.025);
+  box-shadow: 0 18px 34px -14px rgba(22, 48, 42, 0.45);
+}
+.nyc-hero-thumb:hover img {
+  transform: scale(1.1);
+}
+
+/* ---------- Card Cover Photos (#how, #offerings, #pastor-daily) ---------- */
+#how .card,
+#offerings .offer {
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+#how .card:hover,
+#offerings .offer:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 46px -22px rgba(22, 48, 42, 0.28);
+}
+
+.nyc-card-photo {
+  position: relative;
+  margin: -28px -28px 20px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #16302a;
+  cursor: zoom-in;
+}
+.offer .nyc-card-photo {
+  margin: -30px -28px 20px;
+  aspect-ratio: 16 / 8;
+}
+.nyc-card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nyc-card-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 33, 29, 0.04) 30%, rgba(15, 33, 29, 0.34) 100%);
+  pointer-events: none;
+}
+#how .card:hover .nyc-card-photo img,
+#offerings .offer:hover .nyc-card-photo img,
+.nyc-card-photo:hover img {
+  transform: scale(1.08);
+}
+
+/* ---------- About 3-Photo Strip ---------- */
+.nyc-about-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.nyc-about-thumb {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line, #e3ddd2);
+  box-shadow: 0 10px 24px -14px rgba(22, 48, 42, 0.3);
+  cursor: zoom-in;
+  background: #16302a;
+}
+.nyc-about-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nyc-about-thumb:hover img {
+  transform: scale(1.09);
+}
+
+/* ---------- Wide Editorial Banners (#pastor-daily, #faq, #contact) ---------- */
+.nyc-wide-banner {
+  position: relative;
+  margin: 0 0 28px;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 21 / 6;
+  min-height: 130px;
+  max-height: 250px;
+  border: 1px solid var(--line, #e3ddd2);
+  box-shadow: 0 16px 38px -20px rgba(22, 48, 42, 0.34);
+  background: #16302a;
+  cursor: zoom-in;
+}
+.nyc-wide-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nyc-wide-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 33, 29, 0.04) 25%, rgba(15, 33, 29, 0.28) 100%);
+  pointer-events: none;
+}
+.nyc-wide-banner:hover img {
+  transform: scale(1.045);
+}
+
+.nyc-contact-photo {
+  position: relative;
+  margin: 18px 0 22px;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 8;
+  max-height: 210px;
+  border: 1px solid var(--line, #e3ddd2);
+  box-shadow: 0 14px 32px -18px rgba(22, 48, 42, 0.32);
+  background: #16302a;
+  cursor: zoom-in;
+}
+.nyc-contact-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nyc-contact-photo:hover img {
+  transform: scale(1.06);
+}
+
+/* ---------- Daily Reflection Card Thumbnails ---------- */
+.nyc-daily-thumb {
+  margin: -22px -22px 16px;
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 8;
+  background: #16302a;
+  cursor: zoom-in;
+}
+.nyc-daily-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nyc-daily-thumb:hover img {
+  transform: scale(1.07);
+}
+
+/* ---------- Beliefs Atmospheric Photo Backdrop + Row Thumbnails ---------- */
+section.beliefs {
+  position: relative;
+  overflow: hidden;
+}
+.nyc-beliefs-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+section.beliefs > * {
+  position: relative;
+  z-index: 1;
+}
+.belief-list > div {
+  position: relative;
+  transition: transform 0.28s ease, background 0.28s ease, border-color 0.28s ease;
+}
+.belief-list > div:hover {
+  transform: translateY(-4px);
+}
+.nyc-belief-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  margin-bottom: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.belief-list > div:hover .nyc-belief-thumb {
+  transform: scale(1.04);
+}
+
+/* ---------- FAQ Interactive Polish ---------- */
+#faq .faq details {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+#faq .faq details:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Photo Lightbox ---------- */
+dialog.nyc-lightbox {
+  max-width: min(92vw, 980px);
+  width: fit-content;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  background: #0f211d;
+  color: #fff;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+dialog.nyc-lightbox::backdrop {
+  background: rgba(10, 22, 18, 0.72);
+  backdrop-filter: blur(6px);
+}
+dialog.nyc-lightbox img {
+  display: block;
+  max-width: min(88vw, 940px);
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+.nyc-lb-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 33, 29, 0.82);
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.nyc-lb-close:hover {
+  background: #b4824a;
+  color: #fff;
+}
+
+@media (max-width: 720px) {
+  .nyc-hero-strip {
+    max-width: 100%;
+  }
+  .nyc-wide-banner {
+    aspect-ratio: 16 / 7;
+  }
+  .nyc-card-photo,
+  .offer .nyc-card-photo {
+    margin: -22px -20px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nyc-reveal,
+  .nyc-hero-thumb,
+  .nyc-hero-thumb img,
+  .nyc-card-photo img,
+  .nyc-about-thumb img,
+  .nyc-wide-banner img,
+  .nyc-contact-photo img,
+  .nyc-daily-thumb img,
+  .nyc-belief-thumb,
+  #how .card,
+  #offerings .offer,
+  .belief-list > div,
+  .hero-photo img,
+  #about .about-grid > img {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
