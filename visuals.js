@@ -245,11 +245,99 @@
     }
   }
 
-  /* 10. Staggered Scroll-Reveal Observer */
+  /* 10. Content-matched editorial photo gallery (visual-only; no copy is changed) */
+  function enhanceEditorialGallery() {
+    const main = document.querySelector("main#top");
+    if (!main || document.getElementById("nycEditorialGallery")) return;
+
+    const page = main.querySelector("section.hero") ? "home"
+      : main.querySelector("#how") ? "how"
+      : main.querySelector("#offerings") ? "offerings"
+      : main.querySelector("#about") ? "about"
+      : main.querySelector("#pastor-daily") ? "daily"
+      : main.querySelector("#faq") ? "faq"
+      : main.querySelector("#contact") ? "contact"
+      : null;
+    if (!page) return;
+
+    const lang = document.documentElement.dataset.pageLang || "en";
+    const alt = (en, ro, de) => ({ en, ro, de })[lang] || en;
+    const galleries = {
+      home: [
+        { src: PHOTOS.ocean, alt: alt("A calm horizon and space to reflect", "Un orizont liniștit și spațiu pentru reflecție", "Ein ruhiger Horizont und Raum zum Nachdenken") },
+        { src: PHOTOS.field, alt: alt("An open path through a quiet landscape", "O potecă printr-un peisaj liniștit", "Ein offener Weg durch eine ruhige Landschaft") },
+        { src: PHOTOS.mountain, alt: alt("A mountain path, one step at a time", "Un drum de munte, pas cu pas", "Ein Bergpfad, Schritt für Schritt") },
+        { src: PHOTOS.stars, alt: alt("A wide night sky for big questions", "Un cer larg pentru întrebări mari", "Ein weiter Nachthimmel für große Fragen") },
+        { src: PHOTOS.healing, alt: alt("A quiet moment of rest and renewal", "Un moment de liniște și înnoire", "Ein stiller Moment der Ruhe und Erneuerung") },
+      ],
+      how: [
+        { src: PHOTOS.journal, alt: alt("Writing down the questions that matter", "Așternerea pe hârtie a întrebărilor importante", "Die wichtigen Fragen aufschreiben") },
+        { src: PHOTOS.morning, alt: alt("A quiet moment before a conversation", "Un moment de liniște înaintea unei conversații", "Ein ruhiger Moment vor einem Gespräch") },
+        { src: PHOTOS.healing, alt: alt("Space to process difficult experiences", "Spațiu pentru a procesa experiențe dificile", "Raum, um schwierige Erfahrungen zu verarbeiten") },
+      ],
+      offerings: [
+        { src: PHOTOS.field, alt: alt("Room to explore at your own pace", "Spațiu pentru explorare în ritmul propriu", "Raum, um im eigenen Tempo zu entdecken") },
+        { src: PHOTOS.candle, alt: alt("A quiet setting for personal reflection", "Un cadru liniștit pentru reflecție personală", "Ein ruhiger Rahmen für persönliche Reflexion") },
+        { src: PHOTOS.ocean, alt: alt("A wider view and a fresh perspective", "O perspectivă mai largă și un punct de vedere nou", "Ein weiter Blick und eine neue Perspektive") },
+      ],
+      about: [
+        { src: PHOTOS.books, alt: alt("Books and the ongoing search for meaning", "Cărți și căutarea continuă a sensului", "Bücher und die fortwährende Suche nach Sinn") },
+        { src: PHOTOS.mountain, alt: alt("A journey shaped by questions", "Un drum modelat de întrebări", "Ein Weg, der von Fragen geprägt ist") },
+        { src: PHOTOS.ocean, alt: alt("Perspective, openness and room to breathe", "Perspectivă, deschidere și spațiu pentru a respira", "Perspektive, Offenheit und Raum zum Atmen") },
+      ],
+      daily: [
+        { src: PHOTOS.candle, alt: alt("A small pause in a busy day", "O mică pauză într-o zi aglomerată", "Eine kleine Pause an einem vollen Tag") },
+        { src: PHOTOS.books, alt: alt("A thought to carry into the day", "Un gând de purtat cu tine peste zi", "Ein Gedanke für den Tag") },
+        { src: PHOTOS.stars, alt: alt("A moment to look beyond the everyday", "Un moment pentru a privi dincolo de cotidian", "Ein Moment, um über den Alltag hinauszublicken") },
+      ],
+      faq: [
+        { src: PHOTOS.library, alt: alt("Learning, reading and asking better questions", "Învățare, lectură și întrebări mai bune", "Lernen, Lesen und bessere Fragen stellen") },
+        { src: PHOTOS.bible, alt: alt("Reading Scripture with curiosity", "Citirea Scripturii cu curiozitate", "Die Bibel mit Neugier lesen") },
+        { src: PHOTOS.field, alt: alt("Finding your own way forward", "Găsirea propriului drum înainte", "Den eigenen Weg nach vorn finden") },
+      ],
+      contact: [
+        { src: PHOTOS.talk, alt: alt("A thoughtful one-to-one conversation", "O conversație individuală, cu atenție", "Ein aufmerksames persönliches Gespräch") },
+        { src: PHOTOS.coffee, alt: alt("An open conversation over coffee", "O conversație deschisă la o cafea", "Ein offenes Gespräch bei einer Tasse Kaffee") },
+        { src: PHOTOS.friends, alt: alt("A welcoming small-group setting", "Un cadru primitor pentru un grup restrâns", "Eine einladende Atmosphäre für eine kleine Gruppe") },
+      ],
+    };
+
+    const items = galleries[page];
+    if (!items?.length) return;
+    const gallery = document.createElement("div");
+    gallery.id = "nycEditorialGallery";
+    gallery.className = `nyc-editorial-gallery${items.length === 3 ? " nyc-gallery-three" : ""}`;
+    gallery.setAttribute("role", "group");
+    gallery.setAttribute("aria-label", alt("Editorial photo gallery", "Galerie foto", "Redaktionelle Fotogalerie"));
+
+    items.forEach((item, index) => {
+      const figure = document.createElement("figure");
+      figure.className = "nyc-gallery-item";
+      figure.tabIndex = 0;
+      figure.setAttribute("role", "button");
+      figure.setAttribute("aria-label", item.alt);
+      const img = makeImg(item.src, item.alt);
+      img.loading = index === 0 ? "eager" : "lazy";
+      figure.append(img);
+      const open = () => openLightbox(item.src, item.alt);
+      figure.addEventListener("click", open);
+      figure.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open();
+        }
+      });
+      gallery.append(figure);
+    });
+
+    main.append(gallery);
+  }
+
+  /* 11. Staggered Scroll-Reveal Observer */
   let revObs = null;
   function wireReveals() {
     const nodes = document.querySelectorAll(
-      "#how .card, #offerings .offer, #about .about-grid, .nyc-wide-banner, .nyc-contact-photo, .belief-list > div, #faq details, #pastor-daily article"
+      "#how .card, #offerings .offer, #about .about-grid, .nyc-wide-banner, .nyc-contact-photo, .belief-list > div, #faq details, #pastor-daily article, .nyc-gallery-item"
     );
     if (!("IntersectionObserver" in window)) {
       nodes.forEach((n) => n.classList.add("nyc-in"));
@@ -286,6 +374,7 @@
     enhanceBeliefs();
     enhanceFaq();
     enhanceContact();
+    enhanceEditorialGallery();
     wireReveals();
   }
 
