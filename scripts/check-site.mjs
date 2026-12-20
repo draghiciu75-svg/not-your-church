@@ -11,6 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import vm from "node:vm";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const BASE = "https://draghiciu75-svg.github.io/not-your-church";
@@ -141,6 +142,51 @@ for (const f of ["confidentialitate.html", "ro/confidentialitate.html", "de/conf
 }
 if (fs.existsSync(path.join(ROOT, "posts.json"))) {
   fail("Unused empty posts.json should be removed");
+}
+
+// 4. Editable content: content/daily-posts.json must be valid and complete
+const LANGS = ["en", "ro", "de"];
+try {
+  const raw = fs.readFileSync(path.join(ROOT, "content", "daily-posts.json"), "utf8");
+  const data = JSON.parse(raw);
+  if (!Array.isArray(data.posts) || data.posts.length === 0) throw new Error('"posts" must be a non-empty list');
+  data.posts.forEach((p, i) => {
+    const n = `post #${i + 1}`;
+    for (const field of ["date", "title", "body"]) {
+      const v = p[field];
+      if (!v || typeof v !== "object") { fail(`daily-posts.json ${n}: "${field}" must be an object with en/ro/de`); continue; }
+      if (!v.en || (Array.isArray(v.en) && v.en.length === 0)) fail(`daily-posts.json ${n}: "${field}.en" is required (it is the fallback language)`);
+      for (const l of LANGS) {
+        const val = v[l];
+        if (val === undefined) { console.warn(`  [WARN] daily-posts.json ${n}: "${field}.${l}" missing — English will be shown`); continue; }
+        const okType = field === "body" ? (typeof val === "string" || (Array.isArray(val) && val.every((x) => typeof x === "string"))) : typeof val === "string";
+        if (!okType) fail(`daily-posts.json ${n}: "${field}.${l}" has the wrong type`);
+      }
+    }
+  });
+  pass(`daily-posts.json valid (${data.posts.length} posts)`);
+} catch (e) {
+  fail(`content/daily-posts.json is not valid: ${e.message}`);
+}
+
+// 5. Static EN text must match the EN dictionary in site.js (otherwise an edit in one place is silently overridden)
+{
+  const m = siteJs.match(/const\s+TRANSLATIONS\s*=\s*(\{[\s\S]*?\n\s*\});/);
+  const dict = m ? vm.runInNewContext(`(${m[1]})`) : null;
+  const norm = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
+  let drift = 0;
+  for (const rel of ["index.html", "about/index.html", "how/index.html", "daily/index.html", "faq/index.html", "contact/index.html"]) {
+    const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    for (const x of html.matchAll(/<([a-z0-9]+)\b[^>]*\bdata-i18n(?:-html)?="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/gi)) {
+      const key = x[2];
+      if (dict?.en?.[key] === undefined) { fail(`${rel}: data-i18n key "${key}" is not defined in site.js`); continue; }
+      if (typeof dict.en[key] === "string" && norm(x[3]) !== norm(dict.en[key])) {
+        drift++;
+        fail(`${rel}: text for "${key}" differs from site.js (EN). Change both, or only the one in site.js and the HTML fallback to match.`);
+      }
+    }
+  }
+  if (drift === 0) pass("Static EN text matches site.js dictionary");
 }
 
 if (failures === 0) {

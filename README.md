@@ -16,6 +16,8 @@ index.html, about/, how/, daily/, faq/, contact/               EN source pages
 termeni.html, confidentialitate.html                           Terms & privacy notice (EN source, trilingual)
 ro/, de/                                                       Pre-rendered static RO & DE pages (generated — do not edit by hand)
 404.html, favicon.svg                                          Not-found page and site icon
+content/daily-posts.json                                       Daily posts (EN/RO/DE) — editable without a build step
+CONTENT-GUIDE.md                                               How to add or change content (Romanian)
 site.css, legal.css, visuals.css                               Shared stylesheets (self-hosted fonts)
 site.js, visuals.js                                            i18n, booking & form wiring, visual reveals
 fonts/                                                         Self-hosted Fraunces & Plus Jakarta Sans woff2
@@ -37,6 +39,8 @@ python3 -m http.server 8080
 ```
 
 ## Editing Content
+**Step-by-step guide (Romanian): [CONTENT-GUIDE.md](./CONTENT-GUIDE.md).** Daily posts live in `content/daily-posts.json` and can be edited directly on github.com with no build step.
+
 - Edit only the EN source pages and the `TRANSLATIONS` dictionaries (in `site.js`, `termeni.html`, `confidentialitate.html`), then run `node scripts/build-i18n.mjs` to regenerate `/ro/`, `/de/` and `sitemap.xml`. CI rejects a push if the generated files are out of date.
 - The public "Offerings" section and its subpages were removed; bookings and inquiries go through Cal.com and the Formspree contact form. `investors.html` remains in the repository with `noindex, nofollow` and is not linked from public footers.
 - If the Formspree endpoint is ever changed or removed, update the privacy notice (section 4) in all three languages to name the service that actually receives form data.
