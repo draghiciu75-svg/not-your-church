@@ -52,6 +52,14 @@ function updateHeadSeo(html, { lang, selfUrl, enUrl, roUrl, deUrl, title, desc, 
   // Remove external Google Fonts links (fonts are self-hosted in ./fonts/*.woff2 for GDPR/EU privacy)
   html = html.replace(/\s*<link\b[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*\/?>/gi, "");
 
+  // Add loading="lazy" decoding="async" to below-the-fold images for faster mobile LCP
+  let imgIdx = 0;
+  html = html.replace(/<img\b([^>]*)>/gi, (full, attrs) => {
+    imgIdx++;
+    if (imgIdx <= 1 || /\bloading\s*=/.test(attrs)) return full;
+    return `<img${attrs} loading="lazy" decoding="async">`;
+  });
+
   // Self-referencing canonical + true / , /ro/ , /de/ hreflang
   html = html.replace(/\s*<link\s+rel="alternate"\s+hreflang="[^"]+"\s+href="[^"]+"\s*\/?>/gi, "");
   html = html.replace(

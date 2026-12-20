@@ -105,6 +105,14 @@ if (fs.existsSync(path.join(ROOT, "posts.json"))) {
   fail("Unused empty posts.json should be removed");
 }
 
+// 4. Warn if paid offering payment links in SITE_CONFIG are still unconfigured
+const siteJs = fs.readFileSync(path.join(ROOT, "site.js"), "utf8");
+for (const key of ["paymentCircleUrl", "paymentOneOnOneUrl", "paymentPackUrl"]) {
+  if (new RegExp(`${key}:\\s*""`).test(siteJs)) {
+    console.warn(`  [WARN] site.js: ${key} is still empty (falls back to contact/booking funnel until Stripe Payment Link is added)`);
+  }
+}
+
 if (failures === 0) {
   pass(`Checked ${htmlFiles.length} HTML pages: 0 broken links, 0 missing alt, 0 Google Fonts, 0 Unsplash, 0 bad canonicals, investors noindex OK.`);
 } else {

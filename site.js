@@ -796,12 +796,27 @@ const ALL_LANGS = ["en", "ro", "de"];
   });
 
   document.querySelectorAll("[data-select-interest]").forEach((link) => {
+    const val = link.dataset.selectInterest;
+    if (val && link.tagName === "A") {
+      const href = link.getAttribute("href") || "";
+      if (/contact\/?(index\.html)?$/i.test(href) && !href.includes("interest=")) {
+        link.setAttribute("href", `${href}?interest=${encodeURIComponent(val)}#contact`);
+      }
+    }
     link.addEventListener("click", () => {
-      const val = link.dataset.selectInterest;
       const sel = document.getElementById("connectInterest");
       if (sel && val) sel.value = val;
     });
   });
+
+  // Pre-select #connectInterest automatically when arriving via ?interest=circle|oneonone|intro
+  try {
+    const preInterest = new URLSearchParams(window.location.search).get("interest");
+    const sel = document.getElementById("connectInterest");
+    if (preInterest && sel && [...sel.options].some((o) => o.value === preInterest)) {
+      sel.value = preInterest;
+    }
+  } catch (_) {}
 
   applyLanguage(detectInitialLanguage());
 
