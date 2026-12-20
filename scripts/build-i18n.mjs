@@ -188,7 +188,6 @@ const MULTI_PAGES = [
   { file: "index.html",           slug: "",           nested: false, freq: "daily",  prio: "1.0" },
   { file: "about/index.html",     slug: "about/",     nested: true,  freq: "weekly", prio: "0.85" },
   { file: "how/index.html",       slug: "how/",       nested: true,  freq: "weekly", prio: "0.85" },
-  { file: "offerings/index.html", slug: "offerings/", nested: true,  freq: "weekly", prio: "0.9" },
   { file: "daily/index.html",     slug: "daily/",     nested: true,  freq: "daily",  prio: "0.9" },
   { file: "faq/index.html",       slug: "faq/",       nested: true,  freq: "weekly", prio: "0.8" },
   { file: "contact/index.html",   slug: "contact/",   nested: true,  freq: "weekly", prio: "0.85" },

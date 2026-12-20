@@ -97,7 +97,7 @@
       strip.className = "nyc-hero-strip";
       const items = [
         { src: PHOTOS.coffee,    alt: "Honest conversation over coffee", sel: "#how" },
-        { src: PHOTOS.friends,   alt: "Small circle community",          sel: "#offerings" },
+        { src: PHOTOS.friends,   alt: "Small circle community",          sel: "#about" },
         { src: PHOTOS.bible,     alt: "Open Scripture and curiosity",    sel: "#pastor-daily" },
       ];
       items.forEach((it) => {
@@ -252,7 +252,6 @@
 
     const page = main.querySelector("section.hero") ? "home"
       : main.querySelector("#how") ? "how"
-      : main.querySelector("#offerings") ? "offerings"
       : main.querySelector("#about") ? "about"
       : main.querySelector("#pastor-daily") ? "daily"
       : main.querySelector("#faq") ? "faq"

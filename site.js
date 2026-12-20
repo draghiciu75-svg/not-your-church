@@ -586,7 +586,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       if (t[key] !== undefined) el.textContent = t[key];
     });
 
-    const inSubdir = /\/(about|how|offerings|daily|faq|contact)(\/|$)/.test(location.pathname || "");
+    const inSubdir = /\/(about|how|daily|faq|contact)(\/|$)/.test(location.pathname || "");
     document.querySelectorAll("[data-i18n-html]").forEach((el) => {
       const key = el.dataset.i18nHtml;
       if (t[key] !== undefined) {
