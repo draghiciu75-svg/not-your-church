@@ -306,7 +306,7 @@
     if (!items?.length) return;
     const gallery = document.createElement("div");
     gallery.id = "nycEditorialGallery";
-    gallery.className = "nyc-editorial-gallery";
+    gallery.className = `nyc-editorial-gallery${items.length === 3 ? " nyc-gallery-three" : ""}`;
     gallery.setAttribute("role", "group");
     gallery.setAttribute("aria-label", alt("Editorial photo gallery", "Galerie foto", "Redaktionelle Fotogalerie"));
 
