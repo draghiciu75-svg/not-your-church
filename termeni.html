@@ -281,7 +281,7 @@
       s6Title: "6. Content, intellectual property & AI companion",
       s6Body: "All original texts, reflections, and materials on \"Not Your Church\" belong to Constantin Daniel Ziegler unless stated otherwise. You are welcome to share short quotes with attribution. The companion app \"Not Your Bible Chat\" uses AI to support reflection and study; AI outputs can be imperfect and should never be treated as professional medical, legal, or psychological advice.",
       s7Title: "7. Questions & consumer rights",
-      s7Body: "Nothing in these terms limits your mandatory statutory rights as a consumer under applicable EU/Romanian law. For any question regarding bookings, invoices, or refunds, please reach out via the <a href=\"index.html#contact\">contact form</a> or review our <a href=\"confidentialitate.html\">Privacy Notice</a>.",
+      s7Body: "Nothing in these terms limits your mandatory statutory rights as a consumer under applicable EU/Romanian law. For any question regarding bookings, invoices, or refunds, please reach out via the <a href=\"contact/\">contact form</a> or review our <a href=\"confidentialitate.html\">Privacy Notice</a>.",
       btnBack: "← Back to \"Not Your Church\"",
       btnPrivacy: "Privacy Notice",
       footTagline: "Honest conversations about faith and doubt.<br />Founded by Constantin Daniel Ziegler.",
@@ -339,7 +339,7 @@
       s6Title: "6. Conținut, drepturi de autor și aplicația AI",
       s6Body: "Textele, reflecțiile și materialele originale publicate pe \"Not Your Church\" aparțin lui Constantin Daniel Ziegler, cu excepția cazurilor menționate diferit. Poți distribui scurte citate cu menționarea sursei. Aplicația asociată \"Not Your Bible Chat\" folosește inteligență artificială pentru reflecție și studiu; răspunsurile AI pot conține erori și nu constituie niciodată sfat medical, juridic sau psihologic.",
       s7Title: "7. Întrebări și drepturile consumatorului",
-      s7Body: "Nimic din acești termeni nu limitează drepturile tale legale obligatorii ca și consumator conform legislației din România și Uniunea Europeană (inclusiv OUG nr. 34/2014 privind contractele la distanță). Pentru orice întrebare despre programări, facturi sau rambursări, scrie-ne prin <a href=\"index.html#contact\">formularul de contact</a> sau consultă <a href=\"confidentialitate.html\">Politica de confidențialitate</a>.",
+      s7Body: "Nimic din acești termeni nu limitează drepturile tale legale obligatorii ca și consumator conform legislației din România și Uniunea Europeană (inclusiv OUG nr. 34/2014 privind contractele la distanță). Pentru orice întrebare despre programări, facturi sau rambursări, scrie-ne prin <a href=\"contact/\">formularul de contact</a> sau consultă <a href=\"confidentialitate.html\">Politica de confidențialitate</a>.",
       btnBack: "← Înapoi la \"Not Your Church\"",
       btnPrivacy: "Politica de confidențialitate",
       footTagline: "Conversații oneste despre credință și îndoială.<br />Fondat de Constantin Daniel Ziegler.",
@@ -397,7 +397,7 @@
       s6Title: "6. Inhalte, Urheberrecht & KI-Begleiter",
       s6Body: "Alle eigenen Texte und Reflexionen auf \"Not Your Church\" sind urheberrechtlich geschützt (Constantin Daniel Ziegler). Kurze Zitate mit Quellenangabe sind willkommen. Die Begleit-App \"Not Your Bible Chat\" nutzt KI zur Reflexion; KI-Antworten können fehlerhaft sein und ersetzen niemals professionelle medizinische, rechtliche oder psychologische Beratung.",
       s7Title: "7. Fragen & Verbraucherrechte",
-      s7Body: "Zwingende gesetzliche Verbraucherrechte nach geltendem EU-Recht bleiben unberührt. Bei Fragen zu Buchungen, Rechnungen oder Erstattungen melde dich über das <a href=\"index.html#contact\">Kontaktformular</a> oder lies unseren <a href=\"confidentialitate.html\">Datenschutzhinweis</a>.",
+      s7Body: "Zwingende gesetzliche Verbraucherrechte nach geltendem EU-Recht bleiben unberührt. Bei Fragen zu Buchungen, Rechnungen oder Erstattungen melde dich über das <a href=\"contact/\">Kontaktformular</a> oder lies unseren <a href=\"confidentialitate.html\">Datenschutzhinweis</a>.",
       btnBack: "← Zurück zu \"Not Your Church\"",
       btnPrivacy: "Datenschutz",
       footTagline: "Ehrliche Gespräche über Glaube und Zweifel.<br />Gegründet von Constantin Daniel Ziegler.",
@@ -409,13 +409,25 @@
     }
   };
 
+  const LEGACY_LANG_KEY = "nyc_lang";
+
+  function saveLanguage(lang) {
+    try {
+      localStorage.setItem(STORAGE_KEY_LANG, lang);
+      localStorage.setItem(LEGACY_LANG_KEY, lang);
+    } catch (_) {}
+  }
+
   function detectInitialLanguage() {
     try {
       const q = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase().trim();
-      if (ALL_LANGS.includes(q)) return q;
+      if (ALL_LANGS.includes(q)) {
+        saveLanguage(q);
+        return q;
+      }
     } catch (_) {}
     try {
-      const saved = (localStorage.getItem(STORAGE_KEY_LANG) || "").toLowerCase().trim();
+      const saved = (localStorage.getItem(STORAGE_KEY_LANG) || localStorage.getItem(LEGACY_LANG_KEY) || "").toLowerCase().trim();
       if (ALL_LANGS.includes(saved)) return saved;
     } catch (_) {}
     const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
@@ -482,35 +494,13 @@
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const lang = btn.dataset.lang;
-      try { localStorage.setItem(STORAGE_KEY_LANG, lang); } catch (_) {}
+      if (!ALL_LANGS.includes(lang)) return;
+      saveLanguage(lang);
       applyLanguage(lang);
     });
   });
 
   applyLanguage(detectInitialLanguage());
-</script>
-<script>
-(function(){
-  const K="nyc_lang";
-  function go(l){
-    if(!["en","ro","de"].includes(l)) return;
-    localStorage.setItem(K,l);
-    document.documentElement.lang=l;
-    if(typeof setLanguage==="function") try{setLanguage(l);}catch(e){}
-    if(typeof applyLanguage==="function") try{applyLanguage(l);}catch(e){}
-    if(typeof setLang==="function") try{setLang(l);}catch(e){}
-    if(typeof T==="object" && T[l]){
-      document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(T[l][k]!=null)el.textContent=T[l][k];});
-      document.querySelectorAll("[data-i18n-html]").forEach(el=>{const k=el.getAttribute("data-i18n-html");if(T[l][k]!=null)el.innerHTML=T[l][k];});
-    }
-    document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.getAttribute("data-lang")===l));
-  }
-  document.addEventListener("click",e=>{
-    const b=e.target.closest("[data-lang]");
-    if(b){e.preventDefault();go(b.getAttribute("data-lang"));}
-  },true);
-  window.addEventListener("load",()=>go(localStorage.getItem(K)||"ro"));
-})();
 </script>
 </body>
 </html>
