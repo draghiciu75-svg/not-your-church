@@ -390,6 +390,9 @@ dialog.nyc-lightbox img {
   outline-offset: 4px;
   transition: transform .42s cubic-bezier(.22, 1, .36, 1), box-shadow .42s ease;
 }
+.nyc-editorial-gallery.nyc-gallery-three .nyc-gallery-item:not(:first-child) {
+  grid-column: span 2;
+}
 .nyc-gallery-item:first-child {
   grid-column: span 2;
   grid-row: span 2;
