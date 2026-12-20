@@ -6,6 +6,8 @@
 // - Verifies self-referencing canonical & og:url on every trilingual page
 // - Verifies all local href/src asset links resolve on disk
 // - Verifies investors.html has noindex and is excluded from sitemap.xml
+// - Verifies every page declares a favicon and 404.html exists
+// - Verifies the privacy notice does not claim third-party services the site no longer uses
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -82,6 +84,14 @@ for (const abs of htmlFiles) {
     }
   }
 
+  // Favicon on every page
+  if (!/<link\s+rel="icon"/i.test(html)) {
+    fail(`Missing favicon <link rel="icon"> in ${rel}`);
+  }
+
+  // 404.html is served at arbitrary URLs, so it has no self-referencing canonical
+  if (rel === "404.html") continue;
+
   // Self-referencing canonical
   const expectedSlug = rel === "index.html" ? "" : rel.endsWith("/index.html") ? rel.replace(/index\.html$/, "") : rel;
   const expectedUrl = `${BASE}/${expectedSlug}`;
@@ -101,12 +111,28 @@ const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 if (sitemap.includes("investors.html")) {
   fail("sitemap.xml must not include investors.html");
 }
+if (!fs.existsSync(path.join(ROOT, "404.html"))) {
+  fail("404.html is missing (GitHub Pages serves it for unknown URLs)");
+}
+if (!fs.existsSync(path.join(ROOT, "favicon.svg"))) {
+  fail("favicon.svg is missing");
+}
+// Privacy notice must match reality: fonts are self-hosted and the contact form uses Formspree
+for (const f of ["confidentialitate.html", "ro/confidentialitate.html", "de/confidentialitate.html"]) {
+  const priv = fs.readFileSync(path.join(ROOT, f), "utf8");
+  if (/Google Fonts|Web3Forms/i.test(priv)) {
+    fail(`${f} mentions Google Fonts/Web3Forms, which this site does not use at runtime`);
+  }
+  for (const svc of ["Formspree", "Cal.com", "Substack"]) {
+    if (!priv.includes(svc)) fail(`${f} does not list ${svc} among third-party services`);
+  }
+}
 if (fs.existsSync(path.join(ROOT, "posts.json"))) {
   fail("Unused empty posts.json should be removed");
 }
 
 if (failures === 0) {
-  pass(`Checked ${htmlFiles.length} HTML pages: 0 broken links, 0 missing alt, 0 Google Fonts, 0 Unsplash, 0 bad canonicals, investors noindex OK.`);
+  pass(`Checked ${htmlFiles.length} HTML pages: 0 broken links, 0 missing alt, 0 Google Fonts, 0 Unsplash, 0 bad canonicals, favicon + 404 present, privacy notice consistent, investors noindex OK.`);
 } else {
   console.error(`\nTotal failures: ${failures}`);
   process.exit(1);

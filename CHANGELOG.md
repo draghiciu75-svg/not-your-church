@@ -1,5 +1,15 @@
 # Changelog — Not Your Church
 
+## [2.2.0] — 2026-12-20
+### Fixed
+- Privacy notice (EN/RO/DE) no longer claims Google Fonts and Web3Forms, which the site does not use at runtime, and now lists the services actually in use: Formspree (contact form), Cal.com (booking) and Substack (newsletter/blog).
+- README no longer references the removed `offerings/` pages; URL count corrected to 24.
+
+### Added
+- `favicon.svg` and `<link rel="icon">` on every page (generated RO/DE pages get the correct relative path).
+- `404.html` (noindex, trilingual language links) for GitHub Pages.
+- CI checks for favicon, `404.html`, and privacy-notice consistency; workflow token reduced to `contents: read`.
+
 ## [2.1.0] — 2026-12-20
 ### Added
 - Automatic `?interest=circle|oneonone|intro` funnel pre-selection across offering CTAs -> `contact/`.

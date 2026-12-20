@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds static pre-rendered /ro/ and /de/ HTML pages for Not Your Church from the existing
 // TRANSLATIONS dictionaries (zero invented editorial text), fixes self-referencing canonical & og:url,
-// extracts shared legal.css, and regenerates sitemap.xml with all 28 localized URLs.
+// extracts shared legal.css, and regenerates sitemap.xml with all public localized URLs.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -145,10 +145,10 @@ function preRenderBodyTranslations(html, t, lang) {
 
 function adjustRelativeAssetPathsForSubdir(html, isNestedSubpage) {
   if (isNestedSubpage) {
-    html = html.replace(/(href|src)="\.\.\/(site\.css|site\.js|visuals\.css|visuals\.js|pastor\.jpg|investors\.html)/g, '$1="../../$2');
+    html = html.replace(/(href|src)="\.\.\/(site\.css|site\.js|visuals\.css|visuals\.js|favicon\.svg|pastor\.jpg|investors\.html)/g, '$1="../../$2');
     html = html.replace(/href="(confidentialitate\.html|termeni\.html)"/g, 'href="../$1"');
   } else {
-    html = html.replace(/(href|src)="\.\/(site\.css|site\.js|legal\.css|visuals\.css|visuals\.js)/g, '$1="../$2');
+    html = html.replace(/(href|src)="\.\/(site\.css|site\.js|legal\.css|visuals\.css|visuals\.js|favicon\.svg)/g, '$1="../$2');
     html = html.replace(/(href|src)="(pastor\.jpg|investors\.html)"/g, '$1="../$2"');
   }
   return html;
@@ -253,7 +253,7 @@ function processPageSet(pages, getTranslations, isLegal) {
 processPageSet(MULTI_PAGES, () => siteTranslations, false);
 processPageSet(LEGAL_PAGES, (raw) => extractTranslationsFromJs(raw), true);
 
-// ---------- 4. Write sitemap.xml with all 27 public trilingual URLs (investors.html excluded) ----------
+// ---------- 4. Write sitemap.xml with all public trilingual URLs (investors.html and 404.html excluded) ----------
 const xmlUrls = sitemapEntries.map((u) => {
   const alts = u.trilingual
     ? `\n    <xhtml:link rel="alternate" hreflang="en" href="${u.enUrl}"/>` +
