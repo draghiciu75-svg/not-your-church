@@ -117,7 +117,19 @@ if (!fs.existsSync(path.join(ROOT, "404.html"))) {
 if (!fs.existsSync(path.join(ROOT, "favicon.svg"))) {
   fail("favicon.svg is missing");
 }
-// Privacy notice must match reality: fonts are self-hosted and the contact form uses Formspree
+// Privacy notice must match reality: fonts are self-hosted and the contact form uses Formspree only
+const siteJs = fs.readFileSync(path.join(ROOT, "site.js"), "utf8");
+if (/web3forms/i.test(siteJs)) {
+  fail("site.js still references Web3Forms (should submit exclusively via Formspree)");
+}
+for (const abs of htmlFiles) {
+  const rel = path.relative(ROOT, abs);
+  if (rel === "investors.html") continue;
+  const html = fs.readFileSync(abs, "utf8");
+  if (/href="[^"]*investors\.html"/i.test(html)) {
+    fail(`${rel} links publicly to investors.html (should remain unlisted)`);
+  }
+}
 for (const f of ["confidentialitate.html", "ro/confidentialitate.html", "de/confidentialitate.html"]) {
   const priv = fs.readFileSync(path.join(ROOT, f), "utf8");
   if (/Google Fonts|Web3Forms/i.test(priv)) {

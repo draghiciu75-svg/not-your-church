@@ -1049,7 +1049,6 @@
   </footer>
 
   <script>
-    const WEB3FORMS_KEY = "4a7d9765-b8ad-450d-9c22-73559e0d88c4";
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/mrpkerqd";
     document.getElementById("yr").textContent = String(new Date().getFullYear());
 
@@ -1356,34 +1355,18 @@
 
       try {
         const subject = `Not Your Church — US Investor / Partner Inquiry (${role})`;
-        let res, data;
-        if (FORMSPREE_ENDPOINT) {
-          res = await fetch(FORMSPREE_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
-              _subject: subject,
-              _replyto: email,
-              name, email, organization: org || "Not specified", role, check_size: checkSize, message: msg, page_url: location.href
-            })
-          });
-          data = await res.json().catch(() => ({}));
-          if (!res.ok) throw new Error(data.error || "Formspree request failed");
-        } else {
-          res = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
-              access_key: WEB3FORMS_KEY,
-              subject,
-              from_name: "Not Your Church US Data Room",
-              replyto: email,
-              name, email, organization: org || "Not specified", role, check_size: checkSize, message: msg, page_url: location.href
-            })
-          });
-          data = await res.json().catch(() => ({}));
-          if (!res.ok || !data.success) throw new Error(data.message || "Web3Forms request failed");
-        }
+        if (!FORMSPREE_ENDPOINT) throw new Error("Formspree endpoint not configured");
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: subject,
+            _replyto: email,
+            name, email, organization: org || "Not specified", role, check_size: checkSize, message: msg, page_url: location.href
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Formspree request failed");
         document.getElementById("investorForm").reset();
         statusEl.textContent = "Thank you! Your inquiry was received — Constantin will follow up personally.";
       } catch (err) {

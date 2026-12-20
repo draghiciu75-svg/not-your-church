@@ -7,17 +7,12 @@ const ALL_LANGS = ["en", "ro", "de"];
   // Paste your external service URLs here whenever ready.
   // Empty URLs fall back cleanly to the working contact form (zero dead links).
   const SITE_CONFIG = {
-    web3formsKey: "4a7d9765-b8ad-450d-9c22-73559e0d88c4",
     formspreeEndpoint: "https://formspree.io/f/mrpkerqd",   // Active Formspree endpoint (submissions saved in dashboard + email)
     bookingIntroUrl: "https://cal.com/constantin-draghiciu-wd5dew/15min",     // Cal.com link for Free Intro Call (15 min)
     bookingOneOnOneUrl: "https://cal.com/constantin-draghiciu-wd5dew/30min",  // Cal.com link for One-on-One Session (30 min)
-    paymentCircleUrl: "",    // Stripe Payment Link or PayPal link for Small Circle ($10/mo)
-    paymentOneOnOneUrl: "",  // Stripe Payment Link or PayPal link for One-on-One ($50)
-    paymentPackUrl: "",      // Stripe Payment Link or PayPal link for 4-session pack ($180)
     newsletterActionUrl: "", // Optional MailerLite / Formspree endpoint for newsletter signups
     substackUrl: "https://dandraghiciu.substack.com"          // Substack publication URL
   };
-  const WEB3FORMS_KEY = SITE_CONFIG.web3formsKey;
   const FORMSPREE_ENDPOINT = SITE_CONFIG.formspreeEndpoint;
   const CAL_BOOKING_URL = SITE_CONFIG.bookingIntroUrl;
 
@@ -26,7 +21,6 @@ const ALL_LANGS = ["en", "ro", "de"];
       pageTitle: "\"Not Your Church\" — Honest conversations about faith and doubt",
       pageDesc: "A judgment-free space for people who outgrew rigid religion but not their questions. Small online circles and one-on-one conversations with Constantin Daniel Ziegler, M.A. Theology.",
       navHow: "How it works",
-      navOfferings: "Offerings",
       navAbout: "About",
       navDaily: "Daily",
       navFaq: "FAQ",
@@ -49,39 +43,6 @@ const ALL_LANGS = ["en", "ro", "de"];
       how2Desc: "Groups of 8–12 people meet weekly on Zoom, scheduled for US and European time zones. Honest questions, moderated with care.",
       how3Title: "Go deeper one-on-one",
       how3Desc: "Private sessions for questions you'd rather not bring to a group — deconstruction, grief, doubt, Scripture, or finding your footing again.",
-      offEyebrow: "Offerings",
-      offTitle: "Simple, fair pricing.",
-      offLead: "The community stays free. Paid options keep the project sustainable and pay for the time that goes into every conversation.",
-      off1Tag: "Free",
-      off1Title: "Open Community",
-      off1List: [
-        "Reflections and short videos on social media",
-        "Free starter questions in Not Your Bible Chat",
-        "Free 20-minute intro call"
-      ],
-      off1Cta: "Join for free",
-      off2Tag: "Most popular",
-      off2Title: "Small Circle",
-      off2Price: "$10 <small>/ month</small>",
-      off2List: [
-        "Weekly 75-minute Zoom circle (8–12 people)",
-        "Private community chat between sessions",
-        "Full access to Not Your Bible Chat",
-        "Cancel anytime"
-      ],
-      off2Cta: "Reserve a spot",
-      off3Tag: "Personal",
-      off3Title: "One-on-One",
-      off3Price: "$50 <small>/ 50 min</small>",
-      off3List: [
-        "Private video conversation with Constantin",
-        "English, German or Romanian",
-        "Package of 4 sessions: $180"
-      ],
-      off3Cta: "Request a session",
-      offNote: "Not Your Bible Chat is an AI companion for exploring questions about Scripture and faith. It is not a person and not a substitute for professional care. <a href=\"https://draghiciu75-svg.github.io/not-your-bible-chat/\" target=\"_blank\" rel=\"noopener\">Open the app ↗</a>",
-      offPackCta: "Book 4-session pack ($180) ↗",
-      offLegalNote: "Spiritual &amp; pastoral conversation — not psychotherapy. Payments are processed securely via Stripe or PayPal. See our <a href=\"termeni.html\">Terms, Cancellation &amp; Refund Policy</a>.",
       btnReadBlog: "Read on Substack / Blog ↗",
       nlEyebrow: "Newsletter",
       nlTitle: "Get the reflections by email.",
@@ -179,9 +140,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       formError: "Something went wrong. Please try again, or message me on Instagram.",
       formPrivacy: "Your details are used only to reply to you. See the <a href=\"confidentialitate.html\">privacy notice</a>.",
       footTagline: "Honest conversations about faith and doubt.<br />Founded by Constantin Daniel Ziegler.",
-      footOfferings: "Offerings",
       footFaq: "FAQ",
-      footInvestors: "Partners & investors",
       footPrivacy: "Privacy",
       footDisclaimer: "\"Not Your Church\" offers spiritual and pastoral conversation. It is not a licensed counseling, psychotherapy or medical service and does not diagnose or treat any condition. If you are in crisis, call or text 988 (US) or 112 (EU). © {year} Constantin Daniel Ziegler."
     },
@@ -190,7 +149,6 @@ const ALL_LANGS = ["en", "ro", "de"];
       pageTitle: "\"Not Your Church\" — Conversații oneste despre credință și îndoială",
       pageDesc: "Un spațiu fără judecată pentru oamenii care au depășit religia rigidă, dar nu și întrebările. Cercuri online restrânse și conversații unu-la-unu cu Constantin Daniel Ziegler, M.A. Teologie.",
       navHow: "Cum funcționează",
-      navOfferings: "Opțiuni",
       navAbout: "Despre",
       navDaily: "Devoțional",
       navFaq: "Întrebări",
@@ -213,39 +171,6 @@ const ALL_LANGS = ["en", "ro", "de"];
       how2Desc: "Grupuri de 8–12 persoane se întâlnesc săptămânal pe Zoom, programate pentru fusurile orare din Europa și SUA. Întrebări sincere, moderate cu grijă.",
       how3Title: "Mergi mai profund unu-la-unu",
       how3Desc: "Sesiuni private pentru întrebările pe care preferi să nu le aduci într-un grup — deconstrucție, durere, îndoială, Scriptură sau regăsirea echilibrului.",
-      offEyebrow: "Opțiuni",
-      offTitle: "Prețuri simple și corecte.",
-      offLead: "Comunitatea rămâne gratuită. Opțiunile plătite mențin proiectul sustenabil și răsplătesc timpul dedicat fiecărei conversații.",
-      off1Tag: "Gratuit",
-      off1Title: "Comunitate deschisă",
-      off1List: [
-        "Reflecții și videoclipuri scurte pe rețelele sociale",
-        "Întrebări gratuite de pornire în Not Your Bible Chat",
-        "Discuție introductivă gratuită de 20 de minute"
-      ],
-      off1Cta: "Alătură-te gratuit",
-      off2Tag: "Cel mai ales",
-      off2Title: "Cerc restrâns",
-      off2Price: "$10 <small>/ lună</small>",
-      off2List: [
-        "Cerc săptămânal de 75 de minute pe Zoom (8–12 persoane)",
-        "Chat privat al comunității între întâlniri",
-        "Acces complet la Not Your Bible Chat",
-        "Poți anula oricând"
-      ],
-      off2Cta: "Rezervă un loc",
-      off3Tag: "Personal",
-      off3Title: "Unu-la-unu",
-      off3Price: "$50 <small>/ 50 min</small>",
-      off3List: [
-        "Conversație video privată cu Constantin",
-        "Română, engleză sau germană",
-        "Pachet de 4 sesiuni: $180"
-      ],
-      off3Cta: "Solicită o sesiune",
-      offNote: "Not Your Bible Chat este un partener AI pentru explorarea întrebărilor despre Scriptură și credință. Nu este o persoană și nu înlocuiește ajutorul de specialitate. <a href=\"https://draghiciu75-svg.github.io/not-your-bible-chat/\" target=\"_blank\" rel=\"noopener\">Deschide aplicația ↗</a>",
-      offPackCta: "Pachet 4 sesiuni ($180) ↗",
-      offLegalNote: "Conversație spirituală și pastorală — nu este psihoterapie. Plățile se fac securizat prin Stripe sau PayPal. Vezi <a href=\"termeni.html\">Termeni, anulare și rambursare</a>.",
       btnReadBlog: "Citește pe Substack / Blog ↗",
       nlEyebrow: "Newsletter",
       nlTitle: "Primește reflecțiile direct pe email.",
@@ -343,9 +268,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       formError: "A apărut o eroare. Te rog să încerci din nou sau să îmi scrii pe Instagram.",
       formPrivacy: "Datele tale sunt folosite exclusiv pentru a-ți răspunde. Vezi <a href=\"confidentialitate.html\">politica de confidențialitate</a>.",
       footTagline: "Conversații oneste despre credință și îndoială.<br />Fondat de Constantin Daniel Ziegler.",
-      footOfferings: "Opțiuni",
       footFaq: "Întrebări",
-      footInvestors: "Parteneri și investitori",
       footPrivacy: "Confidențialitate",
       footDisclaimer: "\"Not Your Church\" oferă conversații spirituale și pastorale. Nu reprezintă consiliere psihologică autorizată, psihoterapie sau servicii medicale și nu diagnostichează ori tratează afecțiuni. Dacă ești într-o situație de criză, sună la 112 (UE) sau 988 (SUA). © {year} Constantin Daniel Ziegler."
     },
@@ -354,7 +277,6 @@ const ALL_LANGS = ["en", "ro", "de"];
       pageTitle: "\"Not Your Church\" — Ehrliche Gespräche über Glaube und Zweifel",
       pageDesc: "Ein urteilsfreier Raum für Menschen, die aus starrer Religion herausgewachsen sind – nicht aber aus ihren Fragen. Kleine Online-Kreise und Einzelgespräche mit Constantin Daniel Ziegler, M.A. Theologie.",
       navHow: "So funktioniert's",
-      navOfferings: "Angebote",
       navAbout: "Über mich",
       navDaily: "Impulse",
       navFaq: "FAQ",
@@ -377,39 +299,6 @@ const ALL_LANGS = ["en", "ro", "de"];
       how2Desc: "Gruppen von 8–12 Menschen treffen sich wöchentlich über Zoom, abgestimmt auf europäische und US-Zeitzonen. Ehrliche Fragen, achtsam moderiert.",
       how3Title: "Im Einzelgespräch tiefer gehen",
       how3Desc: "Vertrauliche Gespräche für Fragen, die du lieber nicht in einer Gruppe teilst — Dekonstruktion, Trauer, Zweifel, die Bibel oder das Wiederfinden von Halt.",
-      offEyebrow: "Angebote",
-      offTitle: "Einfache, faire Preise.",
-      offLead: "Die Community bleibt kostenlos. Bezahlte Angebote halten das Projekt tragfähig und honorieren die Zeit, die in jedes Gespräch fließt.",
-      off1Tag: "Kostenlos",
-      off1Title: "Offene Community",
-      off1List: [
-        "Impulse und kurze Videos auf Social Media",
-        "Kostenlose Einstiegsfragen in Not Your Bible Chat",
-        "Kostenloses 20-minütiges Kennenlerngespräch"
-      ],
-      off1Cta: "Kostenlos dabei sein",
-      off2Tag: "Am beliebtesten",
-      off2Title: "Kleiner Kreis",
-      off2Price: "$10 <small>/ Monat</small>",
-      off2List: [
-        "Wöchentlicher 75-Minuten-Zoom-Kreis (8–12 Personen)",
-        "Privater Community-Chat zwischen den Treffen",
-        "Voller Zugang zu Not Your Bible Chat",
-        "Jederzeit kündbar"
-      ],
-      off2Cta: "Platz reservieren",
-      off3Tag: "Persönlich",
-      off3Title: "Einzelgespräch",
-      off3Price: "$50 <small>/ 50 Min.</small>",
-      off3List: [
-        "Vertrauliches Videogespräch mit Constantin",
-        "Deutsch, Englisch oder Rumänisch",
-        "Paket mit 4 Gesprächen: $180"
-      ],
-      off3Cta: "Gespräch anfragen",
-      offNote: "Not Your Bible Chat ist ein KI-Begleiter, um Fragen zur Bibel und zum Glauben zu erkunden. Er ist kein Mensch und kein Ersatz für professionelle Hilfe. <a href=\"https://draghiciu75-svg.github.io/not-your-bible-chat/\" target=\"_blank\" rel=\"noopener\">App öffnen ↗</a>",
-      offPackCta: "4er-Paket buchen ($180) ↗",
-      offLegalNote: "Spirituelle &amp; seelsorgerliche Gespräche — keine Psychotherapie. Zahlungen laufen sicher über Stripe oder PayPal. Siehe <a href=\"termeni.html\">Nutzungsbedingungen, Stornierung &amp; Erstattung</a>.",
       btnReadBlog: "Auf Substack / Blog lesen ↗",
       nlEyebrow: "Newsletter",
       nlTitle: "Impulse direkt per E-Mail erhalten.",
@@ -507,9 +396,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       formError: "Etwas ist schiefgelaufen. Bitte versuche es erneut oder schreib mir auf Instagram.",
       formPrivacy: "Deine Angaben werden ausschließlich verwendet, um dir zu antworten. Siehe <a href=\"confidentialitate.html\">Datenschutzhinweis</a>.",
       footTagline: "Ehrliche Gespräche über Glaube und Zweifel.<br />Gegründet von Constantin Daniel Ziegler.",
-      footOfferings: "Angebote",
       footFaq: "FAQ",
-      footInvestors: "Partner & Investoren",
       footPrivacy: "Datenschutz",
       footDisclaimer: "\"Not Your Church\" bietet spirituelle und seelsorgerliche Gespräche an. Es handelt sich nicht um zugelassene psychologische Beratung, Psychotherapie oder medizinische Behandlung und es werden keine Diagnosen oder Therapien gestellt. In einer Krise wende dich an die 112 (EU) oder 988 (USA). © {year} Constantin Daniel Ziegler."
     }
@@ -813,7 +700,7 @@ const ALL_LANGS = ["en", "ro", "de"];
 
   applyLanguage(detectInitialLanguage());
 
-  // Wire external Booking (Cal.com / Calendly), Payment (Stripe / PayPal), and Substack links from SITE_CONFIG
+  // Wire external Booking (Cal.com) and Substack links from SITE_CONFIG
   function bindExternalLink(elId, url) {
     if (!url) return;
     const el = document.getElementById(elId);
@@ -825,10 +712,6 @@ const ALL_LANGS = ["en", "ro", "de"];
     if (el.style.display === "none") el.style.display = "inline-flex";
   }
   bindExternalLink("heroIntroCta", SITE_CONFIG.bookingIntroUrl);
-  bindExternalLink("ctaOffIntro", SITE_CONFIG.bookingIntroUrl);
-  bindExternalLink("ctaOffCircle", SITE_CONFIG.paymentCircleUrl);
-  bindExternalLink("ctaOffOneOnOne", SITE_CONFIG.paymentOneOnOneUrl || SITE_CONFIG.bookingOneOnOneUrl);
-  bindExternalLink("ctaOffPack", SITE_CONFIG.paymentPackUrl);
   bindExternalLink("btnBlogExternal", SITE_CONFIG.substackUrl);
 
   if (CAL_BOOKING_URL) {
@@ -840,7 +723,7 @@ const ALL_LANGS = ["en", "ro", "de"];
     }
   }
 
-  // Newsletter signup handler (MailerLite / Substack / Formspree / Web3Forms fallback)
+  // Newsletter signup handler (Substack / MailerLite / Formspree)
   const nlForm = document.getElementById("newsletterForm");
   if (nlForm) {
     nlForm.addEventListener("submit", async (e) => {
@@ -879,39 +762,20 @@ const ALL_LANGS = ["en", "ro", "de"];
       status.textContent = "";
       try {
         const endpoint = SITE_CONFIG.newsletterActionUrl || FORMSPREE_ENDPOINT;
-        let res, data;
-        if (endpoint) {
-          res = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
-              _subject: `"Not Your Church" — Newsletter signup (${currentLang.toUpperCase()})`,
-              email,
-              language: currentLang.toUpperCase(),
-              source: "Newsletter box",
-              page_url: location.href
-            })
-          });
-          data = await res.json().catch(() => ({}));
-          if (!res.ok) throw new Error(data.error || "Newsletter signup failed");
-        } else {
-          res = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
-              access_key: WEB3FORMS_KEY,
-              subject: `"Not Your Church" — New Newsletter Subscriber (${currentLang.toUpperCase()})`,
-              from_name: "\"Not Your Church\" Newsletter",
-              replyto: email,
-              email,
-              language: currentLang.toUpperCase(),
-              source: "Newsletter signup",
-              page_url: location.href
-            })
-          });
-          data = await res.json().catch(() => ({}));
-          if (!res.ok || !data.success) throw new Error(data.message || "Web3Forms newsletter failed");
-        }
+        if (!endpoint) throw new Error("Newsletter endpoint not configured");
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `"Not Your Church" — Newsletter signup (${currentLang.toUpperCase()})`,
+            email,
+            language: currentLang.toUpperCase(),
+            source: "Newsletter box",
+            page_url: location.href
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Newsletter signup failed");
         nlForm.reset();
         status.classList.add("success");
         status.textContent = t.nlSuccess;
@@ -963,46 +827,24 @@ const ALL_LANGS = ["en", "ro", "de"];
       const message = $("connectMessage").value.trim();
       const subject = `"Not Your Church" — New inquiry (${timezone} · ${currentLang.toUpperCase()})`;
 
-      let res, data;
-      if (FORMSPREE_ENDPOINT) {
-        res = await fetch(FORMSPREE_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            _subject: subject,
-            _replyto: email,
-            name,
-            email,
-            language: currentLang.toUpperCase(),
-            timezone,
-            interest: interestLabel,
-            message,
-            page_url: location.href
-          })
-        });
-        data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || "Formspree request failed");
-      } else {
-        res = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_KEY,
-            subject,
-            from_name: "\"Not Your Church\" Website",
-            replyto: email,
-            name,
-            email,
-            language: currentLang.toUpperCase(),
-            timezone,
-            interest: interestLabel,
-            message,
-            page_url: location.href
-          })
-        });
-        data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.success) throw new Error(data.message || "Web3Forms request failed");
-      }
+      if (!FORMSPREE_ENDPOINT) throw new Error("Formspree endpoint not configured");
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: subject,
+          _replyto: email,
+          name,
+          email,
+          language: currentLang.toUpperCase(),
+          timezone,
+          interest: interestLabel,
+          message,
+          page_url: location.href
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Formspree request failed");
 
       form.reset();
       userPickedZone = false;
