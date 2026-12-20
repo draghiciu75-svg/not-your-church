@@ -1,26 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://draghiciu75-svg.github.io/not-your-church/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://draghiciu75-svg.github.io/not-your-church/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://draghiciu75-svg.github.io/not-your-church/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://draghiciu75-svg.github.io/not-your-church/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://draghiciu75-svg.github.io/not-your-church/"/>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://draghiciu75-svg.github.io/not-your-church/investors.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://draghiciu75-svg.github.io/not-your-church/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://draghiciu75-svg.github.io/not-your-church/about/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://draghiciu75-svg.github.io/not-your-church/about/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://draghiciu75-svg.github.io/not-your-church/about/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://draghiciu75-svg.github.io/not-your-church/about/"/>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://draghiciu75-svg.github.io/not-your-church/how/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://draghiciu75-svg.github.io/not-your-church/how/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://draghiciu75-svg.github.io/not-your-church/how/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://draghiciu75-svg.github.io/not-your-church/how/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://draghiciu75-svg.github.io/not-your-church/how/"/>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://draghiciu75-svg.github.io/not-your-church/offerings/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://draghiciu75-svg.github.io/not-your-church/offerings/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://draghiciu75-svg.github.io/not-your-church/offerings/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://draghiciu75-svg.github.io/not-your-church/offerings/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://draghiciu75-svg.github.io/not-your-church/offerings/"/>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://draghiciu75-svg.github.io/not-your-church/daily/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://draghiciu75-svg.github.io/not-your-church/daily/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://draghiciu75-svg.github.io/not-your-church/daily/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://draghiciu75-svg.github.io/not-your-church/daily/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://draghiciu75-svg.github.io/not-your-church/daily/"/>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://draghiciu75-svg.github.io/not-your-church/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://draghiciu75-svg.github.io/not-your-church/faq/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://draghiciu75-svg.github.io/not-your-church/faq/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://draghiciu75-svg.github.io/not-your-church/faq/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://draghiciu75-svg.github.io/not-your-church/faq/"/>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://draghiciu75-svg.github.io/not-your-church/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://draghiciu75-svg.github.io/not-your-church/contact/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://draghiciu75-svg.github.io/not-your-church/contact/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://draghiciu75-svg.github.io/not-your-church/contact/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://draghiciu75-svg.github.io/not-your-church/contact/"/>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://draghiciu75-svg.github.io/not-your-church/investors.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://draghiciu75-svg.github.io/not-your-church/termeni.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://draghiciu75-svg.github.io/not-your-church/termeni.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://draghiciu75-svg.github.io/not-your-church/termeni.html?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://draghiciu75-svg.github.io/not-your-church/termeni.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://draghiciu75-svg.github.io/not-your-church/termeni.html"/>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://draghiciu75-svg.github.io/not-your-church/confidentialitate.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://draghiciu75-svg.github.io/not-your-church/confidentialitate.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://draghiciu75-svg.github.io/not-your-church/confidentialitate.html?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://draghiciu75-svg.github.io/not-your-church/confidentialitate.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://draghiciu75-svg.github.io/not-your-church/confidentialitate.html"/>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
