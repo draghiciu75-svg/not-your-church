@@ -7,11 +7,12 @@ English static website for **"Not Your Church"**, hosted by Constantin Daniel Zi
 - Old `/ro/`, `/de/` and folder URLs redirect to the current English pages.
 - The contact form on `conversations.html` sends through Formspree.
 - `node scripts/build-i18n.mjs` regenerates `sitemap.xml`; add new pages to its list.
-- `CONTENT-GUIDE.md`, `site.js`, `visuals.*`, `legal.css` and `content/` belong to the previous version and are no longer used.
+- `site.js`, `visuals.*`, `legal.css` and `content/daily-posts.json` belong to the previous version and are no longer used.
 
 ## Local Development & Verification
 ```bash
-# 1. Regenerate sitemap.xml
+# 1. Build articles and sitemap.xml
+node scripts/build-content.mjs
 node scripts/build-i18n.mjs
 
 # 2. Run automated link, SEO, font-privacy & accessibility checks
@@ -22,7 +23,7 @@ python3 -m http.server 8080
 ```
 
 ## Editing Content
-Edit the HTML pages directly. If the contact form provider changes, update `privacy.html`.
+Articles live in `content/articles/` (see `CONTENT-GUIDE.md`). Edit other HTML pages directly. If the contact form provider changes, update `privacy.html`.
 
 ## License
 MIT — see [LICENSE](./LICENSE).

@@ -2,6 +2,7 @@
 // Regenerates sitemap.xml for the English-only site.
 import fs from "node:fs";
 import path from "node:path";
+import { readArticles } from "./build-content.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const BASE_URL = "https://draghiciu75-svg.github.io/not-your-church";
@@ -9,10 +10,6 @@ const TODAY = "2026-12-21";
 
 const PAGES = [
   { file: "", freq: "weekly", prio: "1.0" },
-  { file: "losing-faith.html", freq: "monthly", prio: "0.8" },
-  { file: "guilt-after-leaving.html", freq: "monthly", prio: "0.8" },
-  { file: "meaning-without-religion.html", freq: "monthly", prio: "0.8" },
-  { file: "different-beliefs.html", freq: "monthly", prio: "0.8" },
   { file: "privacy.html", freq: "monthly", prio: "0.4" },
   { file: "terms.html", freq: "monthly", prio: "0.4" },
   { file: "spirit-without-borders.html", freq: "weekly", prio: "0.85" },
@@ -46,6 +43,9 @@ const PAGES = [
   { file: "faith-doubt-beyond-religion-can-a-spiritual-life-exist-outside-organised-religion.html", freq: "monthly", prio: "0.65" },
   { file: "faith-doubt-beyond-religion-what-if-my-beliefs-change-over-time.html", freq: "monthly", prio: "0.65" },
 ];
+PAGES.push({ file: "articles.html", freq: "weekly", prio: "0.8" });
+for (const a of readArticles()) PAGES.push({ file: a.file, freq: "monthly", prio: "0.8" });
+
 const urls = PAGES.map((p) =>
   `  <url>\n    <loc>${BASE_URL}/${p.file}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>${p.freq}</changefreq>\n    <priority>${p.prio}</priority>\n  </url>`);
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
