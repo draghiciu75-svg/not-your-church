@@ -1,5 +1,5 @@
 {
-  "_readme": "Articolele din secțiunea Daily. Primul din listă = „Nota zilei”, restul = Arhivă. Fiecare articol are date/title/body în en, ro, de. 'body' e o listă de paragrafe (fiecare element = un paragraf). Ghid: CONTENT-GUIDE.md",
+  "_readme": "Articolele din secțiunea Daily. Primul din listă = „Nota zilei”, restul = Arhivă. Fiecare articol are date/title/body în en, ro, de. 'body' e o listă de paragrafe (fiecare element = un paragraf). Ghid: CONTENT-GUIDE.md Opțional: 'image' = numele unei poze din img/editorial/ (de ex. \"stars\", \"healing\", \"morning\"); vezi CONTENT-GUIDE.md.",
   "posts": [
     {
       "date": {
@@ -12,6 +12,7 @@
         "ro": "Religia, start-up-ul paleolitic și afacerea eternă a propriului ego",
         "de": "Religion, das paläolithische Start-up und das ewige Geschäft mit dem eigenen Ego"
       },
+      "image": "books",
       "body": {
         "en": [
           "There is a box-office hit of a theory making the rounds: that religion was launched sometime in the Paleolithic as a start-up with extraordinary growth potential. The founders: two mammoth hunters and a tribal chief with the airs of a visionary entrepreneur, probably already dreaming of a funding round in animal pelts. The agenda? Short and to the point: “How do we put a leash on the human species?” It passed unanimously, the minutes were chiseled onto a boulder, and rollout began the very next morning, right after breakfast.",
@@ -98,6 +99,7 @@
         "ro": "Liniștea interioară nu se vinde",
         "de": "Innere Ruhe ist nicht käuflich"
       },
+      "image": "ocean",
       "body": {
         "en": [
           "In a world that sells you exhaustion as success, free inner peace has become the most dangerous act of sabotage against capitalism. Be careful not to mortgage the best years of your life for a bonus that will barely cover your therapy."
@@ -121,6 +123,7 @@
         "ro": "Zgomotul armelor nu se aude doar la granițe, ci și în spatele ușilor închise 🕊️",
         "de": "Der Lärm der Waffen ist nicht nur an den Grenzen zu hören, sondern auch hinter verschlossenen Türen 🕊️"
       },
+      "image": "stars",
       "body": {
         "en": [
           "It feels as though we have grown used to living in a constant state of siege: nations against nations, governments against citizens, employees against employers, neighbors who no longer speak to one another, and hearts under the same roof that have forgotten how to listen.",
@@ -156,6 +159,7 @@
         "ro": "Când oamenii te rănesc, nu-ți pedepsi propriul suflet",
         "de": "Wenn Menschen dich verletzen, bestrafe nicht deine eigene Seele"
       },
+      "image": "healing",
       "body": {
         "en": [
           "With your first love, you walk in carrying your heart on a platter — no helmet, no bulletproof vest, and not a shred of self-preservation — and, of course, in that exact moment of pure candor you take a direct hit right to the heart. It is much the same with disappointments in church: it wasn't God who stomped into your soul with muddy boots, but people who forgot to leave their ego and imperfections at the coat rack. Yet neglecting your spiritual side just because church people hurt you is like going on a hunger strike because a waiter served you poorly: the waiter sleeps soundly, the Chef is completely blameless, and the only one left suffering with a hungry soul is still you."
@@ -179,6 +183,7 @@
         "ro": "Despre liniștea de a nu avea toate răspunsurile",
         "de": "Über die Gelassenheit, nicht alle Antworten zu haben"
       },
+      "image": "field",
       "body": {
         "en": [
           "We live in a world where everyone feels pressured to hold a final verdict on the universe before their first cup of coffee. At \"Not Your Church\", saying “I don't know yet” is completely allowed."
@@ -202,6 +207,7 @@
         "ro": "De ce umorul este cel mai bun antidot împotriva fanatismului",
         "de": "Warum Humor das beste Gegenmittel gegen Dogmatismus ist"
       },
+      "image": "friends",
       "body": {
         "en": [
           "Wherever people can still laugh together kindly, rigidity melts away. We don't need identical beliefs to be good neighbors on the same planet."

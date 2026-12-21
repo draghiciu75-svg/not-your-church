@@ -519,6 +519,14 @@ const ALL_LANGS = ["en", "ro", "de"];
     renderDailyPosts();
   }
 
+  // Optional photo for a post: "image" in content/daily-posts.json is the name of a file in img/editorial/ (without .webp).
+  const POST_IMAGES = ["bible", "books", "coffee", "community", "field", "forest", "friends", "healing", "journal", "library", "morning", "mountain", "ocean", "podcast", "rain", "stars", "study", "sunrise", "talk"];
+  function postImageHtml(key) {
+    if (!POST_IMAGES.includes(key)) return "";
+    const src = new URL(`img/editorial/${key}.webp`, NYC_SCRIPT_BASE).href;
+    return `<div class="daily-thumb"><img src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" /></div>`;
+  }
+
   // A post body can be a plain string or a list of paragraphs (each list item = one paragraph).
   function joinParagraphs(v) {
     return Array.isArray(v) ? v.join("\n\n") : String(v || "");
@@ -572,6 +580,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       title: typeof p.title === "object" ? (p.title[currentLang] || p.title.en || p.title.ro || "") : (p.title || ""),
       body: typeof p.body === "object" ? joinParagraphs(p.body[currentLang] || p.body.en || p.body.ro || "") : (p.body || ""),
       author: t.postAuthor,
+      image: typeof p.image === "string" ? p.image : "",
       ...(typeof customIndex === "number" ? { customIndex } : {})
     });
 
@@ -581,9 +590,11 @@ const ALL_LANGS = ["en", "ro", "de"];
     const allPosts = [...normalizedCustom, ...normalizedShared];
     allPosts.forEach((post, i) => {
       const art = document.createElement("article");
-      art.className = "daily-card" + (i === 0 ? " featured-post" : "");
+      const thumb = postImageHtml(post.image);
+      art.className = "daily-card" + (i === 0 ? " featured-post" : "") + (thumb ? " has-thumb" : "");
       const badge = i === 0 ? t.dailyBadgeToday : t.dailyBadgeArchive;
       art.innerHTML = `
+        ${thumb}
         <div class="daily-meta">
           <span class="daily-badge">${escapeHtml(badge)}</span>
           <span>${escapeHtml(post.date)}</span>

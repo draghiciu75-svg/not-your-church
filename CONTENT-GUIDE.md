@@ -22,6 +22,7 @@ Primul articol din listă apare ca **„Nota zilei”**, celelalte în **Arhivă
 {
   "date":  { "en": "December 21, 2026", "ro": "21 decembrie 2026", "de": "21. Dezember 2026" },
   "title": { "en": "Titlu în engleză", "ro": "Titlu în română", "de": "Titel auf Deutsch" },
+  "image": "morning",
   "body": {
     "en": ["Primul paragraf.", "Al doilea paragraf."],
     "ro": ["Primul paragraf.", "Al doilea paragraf."],
@@ -29,6 +30,27 @@ Primul articol din listă apare ca **„Nota zilei”**, celelalte în **Arhivă
   }
 },
 ```
+
+**Poza articolului** (`"image"`, opțional): numele unei poze din `img/editorial/`, fără `.webp`. Alege-o după ce arată, nu după nume:
+
+| Nume | Ce arată | Se potrivește la |
+|---|---|---|
+| `bible`, `study` | Biblie deschisă | Scriptură, studiu |
+| `books`, `library` | rafturi cu cărți | învățare, întrebări, istorie |
+| `coffee` | două cafele | conversație, prietenie |
+| `friends` | trei oameni râzând la masă | grup mic, umor, online |
+| `community`, `talk` | grup de oameni împreună | comunitate, biserică |
+| `healing` | un copac singur pe apă | vindecare, durere, liniște |
+| `rain` | picături de ploaie | tristețe, perioade grele |
+| `stars` | cer înstelat | întrebări mari, Dumnezeu, speranță |
+| `morning`, `sunrise` | răsărit, vale | început nou, speranță |
+| `ocean` | plajă la apus | odihnă, pace |
+| `mountain`, `forest` | munți, pădure | perspectivă, drum |
+| `field` | drum prin deșert | călătorie, direcție |
+| `journal` | peniță pe hârtie | scris, reflecție |
+| `podcast` | microfon | podcast |
+
+Dacă `image` lipsește sau numele nu există, articolul apare fără poză (iar verificarea automată te avertizează dacă numele e greșit).
 
 Reguli:
 - Fiecare element din lista `body` este **un paragraf**. Pentru un singur paragraf, un singur element.

@@ -152,6 +152,11 @@ try {
   if (!Array.isArray(data.posts) || data.posts.length === 0) throw new Error('"posts" must be a non-empty list');
   data.posts.forEach((p, i) => {
     const n = `post #${i + 1}`;
+    if (p.image !== undefined) {
+      if (typeof p.image !== "string" || !fs.existsSync(path.join(ROOT, "img", "editorial", `${p.image}.webp`))) {
+        fail(`daily-posts.json ${n}: "image" must be the name of a file in img/editorial/ (without .webp), got ${JSON.stringify(p.image)}`);
+      }
+    }
     for (const field of ["date", "title", "body"]) {
       const v = p[field];
       if (!v || typeof v !== "object") { fail(`daily-posts.json ${n}: "${field}" must be an object with en/ro/de`); continue; }

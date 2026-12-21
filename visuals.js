@@ -17,12 +17,16 @@
     ocean:     localPhoto("ocean"),
     talk:      localPhoto("talk"),
     mountain:  localPhoto("mountain"),
-    candle:    localPhoto("candle"),
     friends:   localPhoto("friends"),
+    study:     localPhoto("study"),
+    rain:      localPhoto("rain"),
     field:     localPhoto("field"),
     stars:     localPhoto("stars"),
     books:     localPhoto("books"),
   };
+
+  const PAGE_LANG = document.documentElement.dataset.pageLang || "en";
+  const tr = (en, ro, de) => ({ en, ro, de })[PAGE_LANG] || en;
 
   function openLightbox(src, alt) {
     let dlg = document.getElementById("nycPhotoLightbox");
@@ -119,30 +123,11 @@
   function enhanceHowCards() {
     const cards = document.querySelectorAll("#how .grid-3 .card");
     const imgs = [
-      { src: PHOTOS.coffee,  alt: "Start with an honest conversation" },
-      { src: PHOTOS.friends, alt: "Small circle gathering" },
-      { src: PHOTOS.talk,    alt: "Personal one-on-one conversation" },
+      { src: PHOTOS.coffee,  alt: tr("Start with an honest conversation", "Începe cu o conversație sinceră", "Mit einem ehrlichen Gespräch beginnen") },
+      { src: PHOTOS.friends, alt: tr("A small circle meeting online", "Un cerc restrâns care se întâlnește online", "Ein kleiner Kreis trifft sich online") },
+      { src: PHOTOS.healing, alt: tr("A quiet place for private questions", "Un loc liniștit pentru întrebările private", "Ein ruhiger Ort für persönliche Fragen") },
     ];
     cards.forEach((card, i) => {
-      if (card.querySelector(".nyc-card-photo")) return;
-      const it = imgs[i % imgs.length];
-      const box = document.createElement("div");
-      box.className = "nyc-card-photo";
-      box.append(makeImg(it.src, it.alt));
-      box.addEventListener("click", () => openLightbox(it.src, it.alt));
-      card.prepend(box);
-    });
-  }
-
-  /* 4. Offerings 3 cards */
-  function enhanceOfferCards() {
-    const offers = document.querySelectorAll("#offerings .grid-3 .offer");
-    const imgs = [
-      { src: PHOTOS.community, alt: "Open community" },
-      { src: PHOTOS.forest,    alt: "Walking together in a small circle" },
-      { src: PHOTOS.morning,   alt: "Quiet one-on-one clarity" },
-    ];
-    offers.forEach((card, i) => {
       if (card.querySelector(".nyc-card-photo")) return;
       const it = imgs[i % imgs.length];
       const box = document.createElement("div");
@@ -239,8 +224,9 @@
       const fig = document.createElement("figure");
       fig.id = "nycContactPhoto";
       fig.className = "nyc-contact-photo";
-      fig.append(makeImg(PHOTOS.candle, "Warm quiet conversation space"));
-      fig.addEventListener("click", () => openLightbox(PHOTOS.candle, "Warm quiet conversation space"));
+      const cAlt = tr("An open conversation over coffee", "O conversație deschisă la o cafea", "Ein offenes Gespräch bei einer Tasse Kaffee");
+      fig.append(makeImg(PHOTOS.coffee, cAlt));
+      fig.addEventListener("click", () => openLightbox(PHOTOS.coffee, cAlt));
       lead.insertAdjacentElement("afterend", fig);
     }
   }
@@ -274,18 +260,13 @@
         { src: PHOTOS.morning, alt: alt("A quiet moment before a conversation", "Un moment de liniște înaintea unei conversații", "Ein ruhiger Moment vor einem Gespräch") },
         { src: PHOTOS.healing, alt: alt("Space to process difficult experiences", "Spațiu pentru a procesa experiențe dificile", "Raum, um schwierige Erfahrungen zu verarbeiten") },
       ],
-      offerings: [
-        { src: PHOTOS.field, alt: alt("Room to explore at your own pace", "Spațiu pentru explorare în ritmul propriu", "Raum, um im eigenen Tempo zu entdecken") },
-        { src: PHOTOS.candle, alt: alt("A quiet setting for personal reflection", "Un cadru liniștit pentru reflecție personală", "Ein ruhiger Rahmen für persönliche Reflexion") },
-        { src: PHOTOS.ocean, alt: alt("A wider view and a fresh perspective", "O perspectivă mai largă și un punct de vedere nou", "Ein weiter Blick und eine neue Perspektive") },
-      ],
       about: [
         { src: PHOTOS.books, alt: alt("Books and the ongoing search for meaning", "Cărți și căutarea continuă a sensului", "Bücher und die fortwährende Suche nach Sinn") },
         { src: PHOTOS.mountain, alt: alt("A journey shaped by questions", "Un drum modelat de întrebări", "Ein Weg, der von Fragen geprägt ist") },
         { src: PHOTOS.ocean, alt: alt("Perspective, openness and room to breathe", "Perspectivă, deschidere și spațiu pentru a respira", "Perspektive, Offenheit und Raum zum Atmen") },
       ],
       daily: [
-        { src: PHOTOS.candle, alt: alt("A small pause in a busy day", "O mică pauză într-o zi aglomerată", "Eine kleine Pause an einem vollen Tag") },
+        { src: PHOTOS.morning, alt: alt("A small pause in a busy day", "O mică pauză într-o zi aglomerată", "Eine kleine Pause an einem vollen Tag") },
         { src: PHOTOS.books, alt: alt("A thought to carry into the day", "Un gând de purtat cu tine peste zi", "Ein Gedanke für den Tag") },
         { src: PHOTOS.stars, alt: alt("A moment to look beyond the everyday", "Un moment pentru a privi dincolo de cotidian", "Ein Moment, um über den Alltag hinauszublicken") },
       ],
@@ -295,9 +276,9 @@
         { src: PHOTOS.field, alt: alt("Finding your own way forward", "Găsirea propriului drum înainte", "Den eigenen Weg nach vorn finden") },
       ],
       contact: [
-        { src: PHOTOS.talk, alt: alt("A thoughtful one-to-one conversation", "O conversație individuală, cu atenție", "Ein aufmerksames persönliches Gespräch") },
-        { src: PHOTOS.coffee, alt: alt("An open conversation over coffee", "O conversație deschisă la o cafea", "Ein offenes Gespräch bei einer Tasse Kaffee") },
+        { src: PHOTOS.coffee, alt: alt("A thoughtful one-to-one conversation over coffee", "O conversație individuală, cu atenție, la o cafea", "Ein aufmerksames Gespräch zu zweit bei einem Kaffee") },
         { src: PHOTOS.friends, alt: alt("A welcoming small-group setting", "Un cadru primitor pentru un grup restrâns", "Eine einladende Atmosphäre für eine kleine Gruppe") },
+        { src: PHOTOS.talk, alt: alt("People who belong together", "Oameni care aparțin unii altora", "Menschen, die zusammengehören") },
       ],
     };
 
@@ -336,7 +317,7 @@
   let revObs = null;
   function wireReveals() {
     const nodes = document.querySelectorAll(
-      "#how .card, #offerings .offer, #about .about-grid, .nyc-wide-banner, .nyc-contact-photo, .belief-list > div, #faq details, #pastor-daily article, .nyc-gallery-item"
+      "#how .card, #about .about-grid, .nyc-wide-banner, .nyc-contact-photo, .belief-list > div, #faq details, #pastor-daily article, .nyc-gallery-item"
     );
     if (!("IntersectionObserver" in window)) {
       nodes.forEach((n) => n.classList.add("nyc-in"));
@@ -363,18 +344,97 @@
     });
   }
 
+
+  /* 12. Photo interludes between sections (home only, decorative — carries no text) */
+  function injectPhotoBands() {
+    if (!document.querySelector("section.hero")) return;
+    const bands = [
+      { after: "#how",   photo: PHOTOS.morning },
+      { after: "#faq",   photo: PHOTOS.forest },
+    ];
+    bands.forEach((b, i) => {
+      const sec = document.querySelector(b.after);
+      const id = `nycBand${i + 1}`;
+      if (!sec || document.getElementById(id)) return;
+      const band = document.createElement("div");
+      band.id = id;
+      band.className = "nyc-band";
+      band.setAttribute("aria-hidden", "true");
+      band.append(makeImg(b.photo, ""));
+      sec.insertAdjacentElement("afterend", band);
+    });
+  }
+
+  /* 13. Gentle scroll parallax: shifts the visible window of cover-images (no layout shift, no transforms) */
+  const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let parScan = null;
+  function initParallax() {
+    if (REDUCED || !("IntersectionObserver" in window)) return null;
+    const sel = ".nyc-hero-bg, .nyc-beliefs-bg, .nyc-wide-banner img, .nyc-band img";
+    const live = new Set();
+    let ticking = false;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? live.add(e.target) : live.delete(e.target)));
+      update();
+    }, { rootMargin: "15% 0px" });
+    const seen = new WeakSet();
+    function update() {
+      ticking = false;
+      const vh = window.innerHeight;
+      live.forEach((el) => {
+        const box = (el.parentElement || el).getBoundingClientRect();
+        const p = Math.max(-1, Math.min(1, (box.top + box.height / 2 - vh / 2) / (vh / 2 + box.height / 2)));
+        el.style.setProperty("--nyc-par", `${(50 + p * 30).toFixed(1)}%`);
+      });
+    }
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
+    return function scan() {
+      document.querySelectorAll(sel).forEach((el) => { if (!seen.has(el)) { seen.add(el); io.observe(el); } });
+    };
+  }
+
+  /* 14. Soft 3D tilt on the founder portrait (mouse only) + header shadow once the page scrolls */
+  function initTiltAndHeader() {
+    const hp = document.querySelector(".hero-photo");
+    if (hp && !hp.dataset.nycTilt && !REDUCED && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      hp.dataset.nycTilt = "1";
+      hp.addEventListener("pointermove", (e) => {
+        const r = hp.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        hp.style.setProperty("--nyc-tx", `${(x * 8).toFixed(2)}deg`);
+        hp.style.setProperty("--nyc-ty", `${(-y * 8).toFixed(2)}deg`);
+      });
+      hp.addEventListener("pointerleave", () => {
+        hp.style.setProperty("--nyc-tx", "0deg");
+        hp.style.setProperty("--nyc-ty", "0deg");
+      });
+    }
+    const header = document.querySelector("body > header");
+    if (header && !header.dataset.nycScroll) {
+      header.dataset.nycScroll = "1";
+      const upd = () => header.classList.toggle("nyc-scrolled", window.scrollY > 8);
+      window.addEventListener("scroll", upd, { passive: true });
+      upd();
+    }
+  }
+
   function run() {
     initScrollBar();
     enhanceHero();
     enhanceHowCards();
-    enhanceOfferCards();
     enhanceAbout();
     enhanceDaily();
     enhanceBeliefs();
     enhanceFaq();
     enhanceContact();
     enhanceEditorialGallery();
+    injectPhotoBands();
     wireReveals();
+    initTiltAndHeader();
+    if (!parScan) parScan = initParallax();
+    if (parScan) parScan();
   }
 
   let raf = false;
