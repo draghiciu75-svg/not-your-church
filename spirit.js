@@ -37,7 +37,7 @@
       if (form.querySelector('[name="_gotcha"]').value) return;
       submit.disabled = true;
       submit.textContent = "Sending…";
-      status.textContent = "Sending your message securely…";
+      status.textContent = "Sending your message…";
       try {
         const response = await fetch(form.action, {
           method: "POST",
@@ -48,7 +48,7 @@
         form.reset();
         status.textContent = "Thank you. Your message has been sent. I’ll get back to you personally.";
       } catch (error) {
-        status.textContent = "Your message could not be sent right now. Please try again or contact me through the linked newsletter page.";
+        status.textContent = "Your message could not be sent right now. Please try again later or use one of the social links in the footer.";
       } finally {
         submit.disabled = false;
         submit.innerHTML = 'Send your message <span>→</span>';
