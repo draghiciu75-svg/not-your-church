@@ -82,3 +82,20 @@
 .related-card span{font:600 1.15rem/1.3 var(--serif);color:var(--green)}
 .related-card small{margin-top:18px;color:#987448;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:700px){.article-visual{padding:18px 0 0}.article-visual figure{width:calc(100% - 36px)}.article-visual img{height:250px}.article-full{padding:25px 20px}.article-full p{font-size:.96rem}.related-grid{grid-template-columns:1fr}.related-reading{padding:48px 0}}
+
+/* Perspectives editorial hub */
+.perspective-editor{display:grid;grid-template-columns:1.05fr .95fr;gap:8%;align-items:center;margin:68px 0 90px;padding:42px;background:#f0ede5;border:1px solid var(--line)}
+.perspective-editor-copy h2,.perspective-subheading h2,.perspective-voices h2{font:600 clamp(2rem,3.8vw,3.1rem)/1.13 var(--serif);letter-spacing:-.025em;color:var(--green);margin:8px 0 18px}
+.perspective-editor-copy>p:not(.eyebrow){color:var(--muted);line-height:1.8}
+.perspective-editor>img{width:100%;height:100%;min-height:320px;max-height:430px;object-fit:cover}
+.perspective-subheading{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:32px}
+.perspective-subheading h2{margin-bottom:0}
+.perspective-subheading>p{max-width:350px;color:var(--muted);margin:0 0 5px}
+.perspective-essays{padding-bottom:80px}
+.perspective-voices{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:48px;background:var(--green);color:white}
+.perspective-voices h2{color:white;max-width:620px}
+.perspective-voices>div>p:not(.eyebrow){max-width:690px;color:#ffffffc7;line-height:1.8}
+.perspective-voices .eyebrow{color:#d8b98d}
+.perspective-voices .button{flex-shrink:0;border-color:#ffffff8c;color:white}
+.perspective-voices .button:hover{background:white;color:var(--green)}
+@media(max-width:700px){.perspective-editor{grid-template-columns:1fr;padding:24px;margin:42px 0 65px;gap:25px}.perspective-editor>img{min-height:0;aspect-ratio:16/10}.perspective-subheading{display:block}.perspective-subheading>p{margin-top:15px}.perspective-essays{padding-bottom:55px}.perspective-voices{display:block;padding:30px 24px}.perspective-voices .button{margin-top:15px;justify-content:center}}
