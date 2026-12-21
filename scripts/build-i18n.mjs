@@ -253,6 +253,11 @@ function processPageSet(pages, getTranslations, isLegal) {
 processPageSet(MULTI_PAGES, () => siteTranslations, false);
 processPageSet(LEGAL_PAGES, (raw) => extractTranslationsFromJs(raw), true);
 
+// English-only launch legal pages (not part of the legacy translation generator).
+for (const file of ["privacy.html", "terms.html"]) {
+  sitemapEntries.push({ loc: `${BASE_URL}/${file}`, freq: "monthly", prio: "0.4", trilingual: false });
+}
+
 // ---------- 4. Write sitemap.xml with all public trilingual URLs (investors.html and 404.html excluded) ----------
 const xmlUrls = sitemapEntries.map((u) => {
   const alts = u.trilingual
