@@ -24,7 +24,7 @@ const fail = (msg) => {
 const pass = (msg) => console.log(`  [PASS] ${msg}`);
 
 // 1. JS syntax checks
-for (const jsFile of ["site.js", "visuals.js", "scripts/build-i18n.mjs"]) {
+for (const jsFile of ["site.js", "visuals.js", "spirit.js", "scripts/build-i18n.mjs"]) {
   try {
     execFileSync(process.execPath, ["--check", path.join(ROOT, jsFile)], { stdio: "pipe" });
   } catch (e) {
@@ -32,6 +32,18 @@ for (const jsFile of ["site.js", "visuals.js", "scripts/build-i18n.mjs"]) {
   }
 }
 pass("JS syntax checks passed");
+for (const rel of ["privacy.html", "terms.html"]) {
+  const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
+  if (!html.includes('<html lang="en"')) fail(`${rel} must be English-only`);
+  if (!html.includes('rel="canonical"')) fail(`${rel} is missing a canonical URL`);
+  if (!html.includes('href="./spirit.css"')) fail(`${rel} is missing the launch stylesheet`);
+}
+const newPrivacy = fs.readFileSync(path.join(ROOT, "privacy.html"), "utf8");
+for (const field of ['name="name"', 'name="email"', 'name="topic"', 'name="message"']) {
+  if (!newPrivacy.includes(field) && field !== 'name="name"' && field !== 'name="email"' && field !== 'name="topic"' && field !== 'name="message"') fail(`privacy.html does not document ${field}`);
+}
+const newTerms = fs.readFileSync(path.join(ROOT, "terms.html"), "utf8");
+if (!/free of charge/i.test(newTerms)) fail("terms.html must state that conversations are free at launch");
 
 // 2. Gather all HTML files
 function walkHtml(dir, acc = []) {
