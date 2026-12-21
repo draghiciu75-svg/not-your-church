@@ -185,8 +185,7 @@ if (legalStyleMatch) {
 const siteTranslations = extractTranslationsFromJs(fs.readFileSync(path.join(ROOT, "site.js"), "utf8"));
 
 const MULTI_PAGES = [
-  { file: "index.html",           slug: "",           nested: false, freq: "daily",  prio: "1.0" },
-  { file: "about/index.html",     slug: "about/",     nested: true,  freq: "weekly", prio: "0.85" },
+    { file: "about/index.html",     slug: "about/",     nested: true,  freq: "weekly", prio: "0.85" },
   { file: "how/index.html",       slug: "how/",       nested: true,  freq: "weekly", prio: "0.85" },
   { file: "daily/index.html",     slug: "daily/",     nested: true,  freq: "daily",  prio: "0.9" },
   { file: "faq/index.html",       slug: "faq/",       nested: true,  freq: "weekly", prio: "0.8" },
@@ -253,7 +252,8 @@ function processPageSet(pages, getTranslations, isLegal) {
 processPageSet(MULTI_PAGES, () => siteTranslations, false);
 processPageSet(LEGAL_PAGES, (raw) => extractTranslationsFromJs(raw), true);
 
-// English-only launch legal pages (not part of the legacy translation generator).
+// English-only launch pages (not part of the legacy translation generator).
+sitemapEntries.push({ loc: `${BASE_URL}/`, freq: "weekly", prio: "1.0", trilingual: false });
 for (const file of ["privacy.html", "terms.html"]) {
   sitemapEntries.push({ loc: `${BASE_URL}/${file}`, freq: "monthly", prio: "0.4", trilingual: false });
 }
