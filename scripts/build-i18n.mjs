@@ -254,8 +254,18 @@ processPageSet(LEGAL_PAGES, (raw) => extractTranslationsFromJs(raw), true);
 
 // English-only launch pages (not part of the legacy translation generator).
 sitemapEntries.push({ loc: `${BASE_URL}/`, freq: "weekly", prio: "1.0", trilingual: false });
-for (const file of ["privacy.html", "terms.html", "spirit-without-borders.html", "explore.html", "perspectives.html", "about.html", "conversations.html", "faq.html"]) {
-  sitemapEntries.push({ loc: `${BASE_URL}/${file}`, freq: "monthly", prio: "0.4", trilingual: false });
+const ENGLISH_ONLY_PAGES = [
+  { file: "privacy.html", freq: "monthly", prio: "0.4" },
+  { file: "terms.html", freq: "monthly", prio: "0.4" },
+  { file: "spirit-without-borders.html", freq: "weekly", prio: "0.85" },
+  { file: "explore.html", freq: "weekly", prio: "0.85" },
+  { file: "perspectives.html", freq: "weekly", prio: "0.8" },
+  { file: "about.html", freq: "monthly", prio: "0.7" },
+  { file: "conversations.html", freq: "monthly", prio: "0.7" },
+  { file: "faq.html", freq: "monthly", prio: "0.6" },
+];
+for (const page of ENGLISH_ONLY_PAGES) {
+  sitemapEntries.push({ loc: `${BASE_URL}/${page.file}`, freq: page.freq, prio: page.prio, trilingual: false });
 }
 
 // ---------- 4. Write sitemap.xml with all public trilingual URLs (investors.html and 404.html excluded) ----------
