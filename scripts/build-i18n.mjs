@@ -8,7 +8,7 @@ import vm from "node:vm";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const BASE_URL = "https://draghiciu75-svg.github.io/not-your-church";
-const TODAY = "2026-12-20";
+const TODAY = new Date().toISOString().slice(0, 10);
 
 function escHtml(s) {
   return String(s)
