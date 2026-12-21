@@ -152,3 +152,17 @@
 .conversation-after h2 em{font-weight:400;color:var(--gold)}
 .conversation-after-inner>p:last-child{max-width:700px;margin:0 auto;color:#ffffffc7;line-height:1.85}
 @media(max-width:700px){.conversation-layout{grid-template-columns:1fr;gap:38px}.conversation-copy h2{font-size:3rem}.conversation-form{padding:26px 21px}.conversation-after{padding:62px 0}.conversation-after h2{font-size:2.8rem}}
+
+/* Launch fixes: tablet menu, current page, home grid, small phones */
+.primary-nav a:not(.nav-cta)[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.primary-nav a,.brand{white-space:nowrap}
+@media(min-width:701px){#main>.section-pad .topic-grid:not(.explore-topic-grid)>.topic-card:nth-child(5):last-child{grid-column:span 2}}
+@media(min-width:701px) and (max-width:960px){
+.nav-wrap{height:66px}.menu-toggle{display:block}
+.primary-nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--paper);padding:18px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+.primary-nav.open{display:flex}.primary-nav a{padding:12px 0;font-size:.9rem}.primary-nav .nav-cta{text-align:center;margin-top:8px;padding:12px}
+#main>.section-pad .topic-grid:not(.explore-topic-grid)>.topic-card:nth-child(5):last-child{grid-column:span 2}
+}
+@media(max-width:390px){.topic-grid,.explore-topic-grid{grid-auto-rows:220px}}
+.category-end .button-dark,.about-human-inner .button-dark,.perspective-voices .button-dark{width:auto}
+@media(min-width:701px){.newsletter-layout .button{white-space:nowrap}}
