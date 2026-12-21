@@ -209,3 +209,11 @@
 .values-row p{margin:0;font-size:.92rem}
 @media(max-width:700px){.dilemma-grid,.values-row{grid-template-columns:1fr}.dilemma-card{padding:25px 22px}.values-row{gap:24px}}
 @media(prefers-reduced-motion:reduce){.dilemma-card:hover{transform:none}}
+
+/* The fine print */
+.fine-print{background:#efeae0}
+.fine-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.fine-list li{padding:22px 0;border-top:1px solid #142d2726;color:#4e5b54}
+.fine-list strong{display:block;margin-bottom:4px;font:600 1.3rem/1.35 var(--serif);color:var(--green)}
+.fine-more{margin:30px 0 0;font-size:.9rem}
+@media(max-width:700px){.fine-list{grid-template-columns:1fr}}

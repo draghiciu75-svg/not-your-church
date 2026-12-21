@@ -67,7 +67,7 @@
 
   if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const items = document.querySelectorAll(
-    ".dilemma-card, .values-row > div, .section-heading, .topic-card, .quote-inner, .newsletter-layout, .article-visual figure, .article-full, .related-card, .about-photo-wrap, .about-copy, .about-story-grid > div, .about-principle-grid article, .about-human-inner, .perspective-card, .perspective-editor, .conversation-copy, .conversation-form, .explore-bottom"
+    ".fine-list li, .dilemma-card, .values-row > div, .section-heading, .topic-card, .quote-inner, .newsletter-layout, .article-visual figure, .article-full, .related-card, .about-photo-wrap, .about-copy, .about-story-grid > div, .about-principle-grid article, .about-human-inner, .perspective-card, .perspective-editor, .conversation-copy, .conversation-form, .explore-bottom"
   );
   const observer = new IntersectionObserver(entries => {
     let order = 0;
