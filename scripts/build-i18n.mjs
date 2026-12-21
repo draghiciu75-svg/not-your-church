@@ -9,6 +9,10 @@ const TODAY = "2026-12-21";
 
 const PAGES = [
   { file: "", freq: "weekly", prio: "1.0" },
+  { file: "losing-faith.html", freq: "monthly", prio: "0.8" },
+  { file: "guilt-after-leaving.html", freq: "monthly", prio: "0.8" },
+  { file: "meaning-without-religion.html", freq: "monthly", prio: "0.8" },
+  { file: "different-beliefs.html", freq: "monthly", prio: "0.8" },
   { file: "privacy.html", freq: "monthly", prio: "0.4" },
   { file: "terms.html", freq: "monthly", prio: "0.4" },
   { file: "spirit-without-borders.html", freq: "weekly", prio: "0.85" },
