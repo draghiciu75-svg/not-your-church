@@ -8,7 +8,7 @@ import vm from "node:vm";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const BASE_URL = "https://draghiciu75-svg.github.io/not-your-church";
-const TODAY = "2026-12-20";
+const TODAY = new Date().toISOString().slice(0, 10);
 
 function escHtml(s) {
   return String(s)
@@ -185,8 +185,7 @@ if (legalStyleMatch) {
 const siteTranslations = extractTranslationsFromJs(fs.readFileSync(path.join(ROOT, "site.js"), "utf8"));
 
 const MULTI_PAGES = [
-  { file: "index.html",           slug: "",           nested: false, freq: "daily",  prio: "1.0" },
-  { file: "about/index.html",     slug: "about/",     nested: true,  freq: "weekly", prio: "0.85" },
+    { file: "about/index.html",     slug: "about/",     nested: true,  freq: "weekly", prio: "0.85" },
   { file: "how/index.html",       slug: "how/",       nested: true,  freq: "weekly", prio: "0.85" },
   { file: "daily/index.html",     slug: "daily/",     nested: true,  freq: "daily",  prio: "0.9" },
   { file: "faq/index.html",       slug: "faq/",       nested: true,  freq: "weekly", prio: "0.8" },
@@ -252,6 +251,46 @@ function processPageSet(pages, getTranslations, isLegal) {
 
 processPageSet(MULTI_PAGES, () => siteTranslations, false);
 processPageSet(LEGAL_PAGES, (raw) => extractTranslationsFromJs(raw), true);
+
+// English-only launch pages (not part of the legacy translation generator).
+sitemapEntries.push({ loc: `${BASE_URL}/`, freq: "weekly", prio: "1.0", trilingual: false });
+const ENGLISH_ONLY_PAGES = [
+  { file: "privacy.html", freq: "monthly", prio: "0.4" },
+  { file: "terms.html", freq: "monthly", prio: "0.4" },
+  { file: "spirit-without-borders.html", freq: "weekly", prio: "0.85" },
+  { file: "explore.html", freq: "weekly", prio: "0.85" },
+  { file: "perspectives.html", freq: "weekly", prio: "0.8" },
+  { file: "about.html", freq: "monthly", prio: "0.7" },
+  { file: "conversations.html", freq: "monthly", prio: "0.7" },
+  { file: "faq.html", freq: "monthly", prio: "0.6" },
+  { file: "christianity-bible.html", freq: "weekly", prio: "0.75" },
+  { file: "world-religions.html", freq: "weekly", prio: "0.75" },
+  { file: "philosophy-meaning.html", freq: "weekly", prio: "0.75" },
+  { file: "spirituality-reflection.html", freq: "weekly", prio: "0.75" },
+  { file: "nature-humanity.html", freq: "weekly", prio: "0.75" },
+  { file: "faith-doubt-beyond-religion.html", freq: "weekly", prio: "0.75" },
+  { file: "christianity-bible-reading-the-bible-without-switching-off-your-questions.html", freq: "monthly", prio: "0.65" },
+  { file: "christianity-bible-one-bible-many-christian-traditions.html", freq: "monthly", prio: "0.65" },
+  { file: "christianity-bible-what-happens-when-faith-meets-doubt.html", freq: "monthly", prio: "0.65" },
+  { file: "world-religions-how-should-we-begin-learning-about-a-religion.html", freq: "monthly", prio: "0.65" },
+  { file: "world-religions-what-happens-when-religious-traditions-meet.html", freq: "monthly", prio: "0.65" },
+  { file: "world-religions-can-one-person-represent-an-entire-religion.html", freq: "monthly", prio: "0.65" },
+  { file: "philosophy-meaning-does-life-need-one-great-purpose-to-be-meaningful.html", freq: "monthly", prio: "0.65" },
+  { file: "philosophy-meaning-how-free-are-our-choices.html", freq: "monthly", prio: "0.65" },
+  { file: "philosophy-meaning-can-we-disagree-without-losing-respect.html", freq: "monthly", prio: "0.65" },
+  { file: "spirituality-reflection-what-can-silence-reveal-and-what-can-it-not.html", freq: "monthly", prio: "0.65" },
+  { file: "spirituality-reflection-prayer-meditation-and-reflection-what-makes-them-different.html", freq: "monthly", prio: "0.65" },
+  { file: "spirituality-reflection-can-an-ordinary-day-become-a-practice-of-attention.html", freq: "monthly", prio: "0.65" },
+  { file: "nature-humanity-why-does-nature-inspire-wonder.html", freq: "monthly", prio: "0.65" },
+  { file: "nature-humanity-is-compassion-a-feeling-a-belief-or-a-practice.html", freq: "monthly", prio: "0.65" },
+  { file: "nature-humanity-what-does-it-mean-to-belong-to-the-living-world.html", freq: "monthly", prio: "0.65" },
+  { file: "faith-doubt-beyond-religion-is-doubt-a-failure-of-faith.html", freq: "monthly", prio: "0.65" },
+  { file: "faith-doubt-beyond-religion-can-a-spiritual-life-exist-outside-organised-religion.html", freq: "monthly", prio: "0.65" },
+  { file: "faith-doubt-beyond-religion-what-if-my-beliefs-change-over-time.html", freq: "monthly", prio: "0.65" },
+];
+for (const page of ENGLISH_ONLY_PAGES) {
+  sitemapEntries.push({ loc: `${BASE_URL}/${page.file}`, freq: page.freq, prio: page.prio, trilingual: false });
+}
 
 // ---------- 4. Write sitemap.xml with all public trilingual URLs (investors.html and 404.html excluded) ----------
 const xmlUrls = sitemapEntries.map((u) => {
