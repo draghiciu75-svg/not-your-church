@@ -254,7 +254,7 @@ processPageSet(LEGAL_PAGES, (raw) => extractTranslationsFromJs(raw), true);
 
 // English-only launch pages (not part of the legacy translation generator).
 sitemapEntries.push({ loc: `${BASE_URL}/`, freq: "weekly", prio: "1.0", trilingual: false });
-for (const file of ["privacy.html", "terms.html"]) {
+for (const file of ["privacy.html", "terms.html", "spirit-without-borders.html", "explore.html", "perspectives.html", "about.html", "conversations.html", "faq.html"]) {
   sitemapEntries.push({ loc: `${BASE_URL}/${file}`, freq: "monthly", prio: "0.4", trilingual: false });
 }
 
