@@ -263,6 +263,12 @@ const ENGLISH_ONLY_PAGES = [
   { file: "about.html", freq: "monthly", prio: "0.7" },
   { file: "conversations.html", freq: "monthly", prio: "0.7" },
   { file: "faq.html", freq: "monthly", prio: "0.6" },
+  { file: "christianity-bible.html", freq: "weekly", prio: "0.75" },
+  { file: "world-religions.html", freq: "weekly", prio: "0.75" },
+  { file: "philosophy-meaning.html", freq: "weekly", prio: "0.75" },
+  { file: "spirituality-reflection.html", freq: "weekly", prio: "0.75" },
+  { file: "nature-humanity.html", freq: "weekly", prio: "0.75" },
+  { file: "faith-doubt-beyond-religion.html", freq: "weekly", prio: "0.75" },
 ];
 for (const page of ENGLISH_ONLY_PAGES) {
   sitemapEntries.push({ loc: `${BASE_URL}/${page.file}`, freq: page.freq, prio: page.prio, trilingual: false });
