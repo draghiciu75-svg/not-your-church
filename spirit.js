@@ -56,3 +56,38 @@
     });
   }
 })();
+// Motion: header state and gentle reveal on scroll. Content stays visible without JS.
+(() => {
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 12);
+    window.addEventListener("scroll", onScroll, {passive:true});
+    onScroll();
+  }
+
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const items = document.querySelectorAll(
+    ".section-heading, .topic-card, .quote-inner, .newsletter-layout, .article-visual figure, .article-full, .related-card, .about-photo-wrap, .about-copy, .about-story-grid > div, .about-principle-grid article, .about-human-inner, .perspective-card, .perspective-editor, .conversation-copy, .conversation-form, .explore-bottom"
+  );
+  const observer = new IntersectionObserver(entries => {
+    let order = 0;
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.style.animationDelay = Math.min(order++ * 90, 360) + "ms";
+      el.classList.add("reveal-in");
+      el.classList.remove("reveal");
+      el.addEventListener("animationend", event => {
+        if (event.target !== el) return;
+        el.classList.remove("reveal-in");
+        el.style.animationDelay = "";
+      });
+      observer.unobserve(el);
+    });
+  }, {rootMargin: "0px 0px -40px 0px"});
+  items.forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add("reveal");
+    observer.observe(el);
+  });
+})();
