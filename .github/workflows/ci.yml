@@ -2,7 +2,7 @@ name: Verify Not Your Church i18n & Links
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "spirit-without-borders"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
