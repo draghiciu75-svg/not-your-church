@@ -44,7 +44,7 @@ for (const field of ['name="name"', 'name="email"', 'name="topic"', 'name="messa
 }
 const newTerms = fs.readFileSync(path.join(ROOT, "terms.html"), "utf8");
 if (!/free of charge/i.test(newTerms)) fail("terms.html must state that conversations are free at launch");
-if (/Cal\\.com|Zoom|refund|payment link/i.test(newTerms)) fail("terms.html contains obsolete paid-booking language");
+if (/Cal\.com|Zoom|refund|payment link/i.test(newTerms)) fail("terms.html contains obsolete paid-booking language");
 
 // 2. Gather all HTML files
 function walkHtml(dir, acc = []) {
