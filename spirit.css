@@ -120,3 +120,35 @@
 .about-human-inner>p:not(.eyebrow){max-width:730px;margin:12px auto;color:#ffffffc7;line-height:1.85}
 .about-human-inner .button{margin-top:25px}
 @media(max-width:700px){.about-story-grid{grid-template-columns:1fr;gap:25px}.about-story-grid h2{font-size:2.8rem}.about-principle-grid{grid-template-columns:1fr;margin-top:30px}.about-principle-grid article{padding:27px 24px;min-height:0}.about-human-inner h2{font-size:2.8rem}}
+
+
+/* Conversations page: personal contact and clear expectations */
+.conversation-section{background:#f1eee7}
+.conversation-layout{grid-template-columns:1fr .9fr;gap:9%;align-items:start}
+.conversation-copy{padding-top:12px}
+.conversation-copy h2{font-size:clamp(2.8rem,4.8vw,4.5rem)}
+.conversation-copy .conversation-lead{font:500 1.35rem/1.6 var(--serif);color:var(--ink)}
+.conversation-points{gap:0;margin:30px 0;border-top:1px solid var(--line)}
+.conversation-points span{display:flex;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.87rem}
+.conversation-points b{font:600 .8rem var(--serif);color:var(--gold)}
+.conversation-email{display:flex;flex-direction:column;gap:3px;margin-top:26px}
+.conversation-email span{font-size:.72rem;color:var(--muted)}
+.conversation-email a{width:max-content;color:var(--green);font-weight:700;text-decoration-color:var(--gold);text-underline-offset:4px}
+.conversation-form{padding:clamp(25px,4vw,42px);border:1px solid #e6e1d7;box-shadow:0 20px 60px #142d2710}
+.conversation-form .form-kicker{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:#a27c50;margin:0 0 10px}
+.conversation-form h3{font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.15}
+.conversation-form .form-intro{margin:9px 0 26px;line-height:1.65}
+.conversation-form label{margin:18px 0 7px}
+.conversation-form input,.conversation-form select,.conversation-form textarea{padding:14px 15px;border-radius:3px}
+.conversation-form textarea{min-height:155px}
+.conversation-form .button{width:100%;margin-top:22px}
+.conversation-form .form-status{min-height:2.5em;line-height:1.55}
+.conversation-form .form-privacy{font-size:.68rem;line-height:1.7}
+.conversation-form .form-privacy a{color:var(--green);text-decoration-color:var(--gold);text-underline-offset:3px}
+.conversation-form button:disabled{opacity:.65;cursor:wait}
+.conversation-after{background:var(--green);color:white;padding:76px 0}
+.conversation-after-inner{max-width:820px;text-align:center}
+.conversation-after h2{font:600 clamp(2.5rem,5vw,4.2rem)/1.12 var(--serif);letter-spacing:-.035em;margin:8px 0 20px}
+.conversation-after h2 em{font-weight:400;color:var(--gold)}
+.conversation-after-inner>p:last-child{max-width:700px;margin:0 auto;color:#ffffffc7;line-height:1.85}
+@media(max-width:700px){.conversation-layout{grid-template-columns:1fr;gap:38px}.conversation-copy h2{font-size:3rem}.conversation-form{padding:26px 21px}.conversation-after{padding:62px 0}.conversation-after h2{font-size:2.8rem}}
