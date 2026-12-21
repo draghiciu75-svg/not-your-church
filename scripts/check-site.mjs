@@ -39,8 +39,9 @@ for (const rel of ["privacy.html", "terms.html"]) {
   if (!html.includes('href="./spirit.css"')) fail(`${rel} is missing the launch stylesheet`);
 }
 const landing = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const conversationsPage = fs.readFileSync(path.join(ROOT, "conversations.html"), "utf8");
 for (const field of ['name="name"', 'name="email"', 'name="topic"', 'name="message"']) {
-  if (!landing.includes(field)) fail(`index.html conversation form is missing ${field}`);
+  if (!conversationsPage.includes(field)) fail(`conversations.html form is missing ${field}`);
 }
 const newTerms = fs.readFileSync(path.join(ROOT, "terms.html"), "utf8");
 if (!/free of charge/i.test(newTerms)) fail("terms.html must state that conversations are free at launch");
