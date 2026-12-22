@@ -73,6 +73,9 @@
         <textarea id="visitorMessage" name="message" rows="7" required placeholder="There is no right way to begin..."></textarea>
         <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="_subject" value="New Not Your Church conversation">
+        <input type="hidden" name="utm_source" id="utmSource">
+        <input type="hidden" name="utm_medium" id="utmMedium">
+        <input type="hidden" name="utm_campaign" id="utmCampaign">
         <button class="button button-dark" type="submit" id="sendMessage">Send your message <span>→</span></button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite">Your message will be sent securely through our form provider so I can read and respond.</p>
         <small class="form-privacy">Your details are used to respond to your message. Please don't include passwords, financial details, medical information or anything you would not want to share by email. Read our <a href="./privacy.html">Privacy Notice</a>.</small>
@@ -87,4 +90,14 @@
       <p>Certain, unsure, religious, not at all or just passing through: all I ask is that we start with respect.</p>
     </div>
   </section>
-</main><footer class="site-footer"><div class="shell footer-main"><div><a class="brand brand-footer" href="./index.html">NOT YOUR CHURCH<span>.</span></a><p>Humanity. Spirituality. Freedom.</p><p class="footer-tagline">Many paths. One humanity.</p></div><div class="footer-links"><a href="./spirit-without-borders.html">Spirit Without Borders</a><a href="./explore.html">Explore</a><a href="./perspectives.html">Perspectives</a><a href="./about.html">About</a><a href="./articles.html">Articles</a><a href="./conversations.html">Conversations</a></div><div class="footer-links"><a href="https://dandraghiciu.substack.com/" target="_blank" rel="noopener noreferrer">Substack <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/dancos.1/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a><a href="https://x.com/danielc93591801" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./faq.html">FAQ</a><a href="mailto:11constantindan@gmail.com">Email</a></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> Not Your Church. All rights reserved.</span><span>Independent. Human-led. Open to honest questions — and the occasional excellent coffee.</span></div></footer></body></html>
+</main><footer class="site-footer"><div class="shell footer-main"><div><a class="brand brand-footer" href="./index.html">NOT YOUR CHURCH<span>.</span></a><p>Humanity. Spirituality. Freedom.</p><p class="footer-tagline">Many paths. One humanity.</p></div><div class="footer-links"><a href="./spirit-without-borders.html">Spirit Without Borders</a><a href="./explore.html">Explore</a><a href="./perspectives.html">Perspectives</a><a href="./about.html">About</a><a href="./articles.html">Articles</a><a href="./conversations.html">Conversations</a></div><div class="footer-links"><a href="https://dandraghiciu.substack.com/" target="_blank" rel="noopener noreferrer">Substack <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/dancos.1/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a><a href="https://x.com/danielc93591801" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./faq.html">FAQ</a><a href="mailto:11constantindan@gmail.com">Email</a></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> Not Your Church. All rights reserved.</span><span>Independent. Human-led. Open to honest questions — and the occasional excellent coffee.</span></div></footer><script>
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  [["utm_source","utmSource"],["utm_medium","utmMedium"],["utm_campaign","utmCampaign"]].forEach(function(pair){
+    var field = document.getElementById(pair[1]);
+    var value = params.get(pair[0]);
+    if (field && value) field.value = value.slice(0, 120);
+  });
+})();
+</script>
+</body></html>
