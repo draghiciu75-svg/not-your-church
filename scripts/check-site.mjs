@@ -39,6 +39,10 @@ for (const rel of ["privacy.html", "terms.html"]) {
 }
 const landing = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const conversationsPage = fs.readFileSync(path.join(ROOT, "conversations.html"), "utf8");
+const appPage = fs.readFileSync(path.join(ROOT, "app.html"), "utf8");
+for (const required of ['href="./manifest.webmanifest"', 'href="./spirit.css"', 'src="./spirit.js"', 'class="skip-link"', 'id="menuToggle"', 'id="installAppButton"']) {
+  if (!appPage.includes(required)) fail(`app.html is missing install/accessibility requirement: ${required}`);
+}
 for (const field of ['name="name"', 'name="email"', 'name="topic"', 'name="message"']) {
   if (!conversationsPage.includes(field)) fail(`conversations.html form is missing ${field}`);
 }
