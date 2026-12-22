@@ -21,8 +21,43 @@
 <link rel="stylesheet" href="./site.css">
 <link rel="stylesheet" href="./spirit.css">
 <script defer src="./spirit.js"></script>
+
+<style>
+/* Spirit Without Borders — page-specific editorial art direction */
+.spirit-page .page-intro{position:relative;overflow:hidden;padding:clamp(4.5rem,10vw,8rem) 0;background:radial-gradient(ellipse at 82% 18%,rgba(211,174,112,.22),transparent 34%),linear-gradient(135deg,#102b25 0%,#1d4037 56%,#315347 100%);color:#fff}
+.spirit-page .page-intro:after{content:"";position:absolute;width:clamp(220px,38vw,510px);height:clamp(220px,38vw,510px);right:-8%;bottom:-48%;border:1px solid rgba(255,255,255,.22);border-radius:50%;box-shadow:0 0 0 34px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025);pointer-events:none}
+.spirit-page .page-intro .shell{position:relative;z-index:1;max-width:1120px}
+.spirit-page .page-intro .eyebrow{color:#e4c99c;letter-spacing:.18em;text-transform:uppercase}
+.spirit-page .page-intro h1{max-width:850px;font-size:clamp(3.2rem,8vw,7.2rem);line-height:.98;letter-spacing:-.055em;margin:.35em 0}
+.spirit-page .page-intro p:last-child{max-width:650px;font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.65;color:rgba(255,255,255,.82)}
+.spirit-page .intro-section{padding-top:clamp(4rem,8vw,7rem);padding-bottom:clamp(4rem,8vw,7rem)}
+.spirit-page .intro-grid{gap:clamp(2rem,7vw,7rem)}
+.spirit-page .intro-grid h2{letter-spacing:-.045em}
+.spirit-page .intro-large{line-height:1.45}
+.spirit-page .coffee-aside{margin:2rem 0;padding:1.25rem 1.5rem;border-left:3px solid #c7a36c;background:rgba(199,163,108,.10);border-radius:0 12px 12px 0;font-size:1.05rem;color:var(--ink)}
+.spirit-page .coffee-aside strong{color:inherit}
+.spirit-page .values-band{padding:2.2rem 0;background:#f1eee7;color:var(--ink)}
+.spirit-page .values-band .values-grid>div{display:block;padding:1.15rem 1rem;border:1px solid rgba(35,55,46,.12);border-radius:14px;background:rgba(255,255,255,.65);min-height:130px}
+.spirit-page .values-band .values-grid span{display:block;color:var(--gold-ink,#7d5729);font-size:.78rem;letter-spacing:.12em;margin-bottom:.8rem}
+.spirit-page .values-band .values-grid strong{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:.35rem}
+.spirit-page .values-band .values-grid small{display:block;color:var(--muted,#5a6660);line-height:1.5}
+.spirit-page .tolerance-panel{padding:clamp(1.5rem,4vw,3rem);background:#19372f;color:#fff;border-radius:20px;position:relative;overflow:hidden}
+.spirit-page .tolerance-panel:after{content:"“";position:absolute;right:1.5rem;top:-2.2rem;font-family:Georgia,serif;font-size:13rem;line-height:1;color:rgba(255,255,255,.07);pointer-events:none}
+.spirit-page .tolerance-panel h2,.spirit-page .tolerance-panel p{position:relative;z-index:1}
+.spirit-page .tolerance-panel .eyebrow{color:#e4c99c}
+.spirit-page .tolerance-panel .intro-copy{color:rgba(255,255,255,.86)}
+.spirit-page .tolerance-panel .intro-large{color:#fff}
+.spirit-page .tolerance-panel .micro-line{color:rgba(255,255,255,.82);opacity:1}
+.spirit-page .tolerance-panel :focus-visible{outline-color:#e5c69c}
+.spirit-page .invitation-panel{background:linear-gradient(135deg,#eee7da,#f8f5ef);border-radius:22px;padding:clamp(1.5rem,4vw,3rem)}
+.spirit-page .invitation-panel .underlined-link{font-weight:700}
+.spirit-page .micro-line{font-size:.92rem;opacity:.78}
+@media(max-width:700px){.spirit-page .page-intro{padding:4rem 0 4.5rem}.spirit-page .values-grid{gap:.7rem}.spirit-page .values-band .values-grid>div{min-height:0}.spirit-page .tolerance-panel{border-radius:14px}}
+@media(prefers-reduced-motion:no-preference){.spirit-page .values-band .values-grid>div{transition:transform .2s ease,box-shadow .2s ease}.spirit-page .values-band .values-grid>div:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(25,55,47,.09)}}
+</style>
+
 </head>
-<body><a class="skip-link" href="#main">Skip to content</a><div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="./index.html" aria-label="Not Your Church home">NOT YOUR CHURCH<span>.</span></a><button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button><nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a href="./index.html">Home</a><a aria-current="page" href="./spirit-without-borders.html">Spirit Without Borders</a><a href="./explore.html">Explore</a><a href="./perspectives.html">Perspectives</a><a href="./about.html">About</a><a class="nav-cta" href="./conversations.html">Let's talk</a></nav></div></header><main id="main" tabindex="-1"><div class="page-intro"><div class="shell"><p class="eyebrow">Not Your Church</p><h1>Spirit Without Borders</h1><p>A broad, human-centered approach to spirituality, meaning, traditions, questions and the freedom to explore.</p></div></div><section class="intro-section section-pad" id="spirit">
+<body class="spirit-page"><a class="skip-link" href="#main">Skip to content</a><div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="./index.html" aria-label="Not Your Church home">NOT YOUR CHURCH<span>.</span></a><button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button><nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a href="./index.html">Home</a><a aria-current="page" href="./spirit-without-borders.html">Spirit Without Borders</a><a href="./explore.html">Explore</a><a href="./perspectives.html">Perspectives</a><a href="./about.html">About</a><a class="nav-cta" href="./conversations.html">Let's talk</a></nav></div></header><main id="main" tabindex="-1"><div class="page-intro"><div class="shell"><p class="eyebrow">Not Your Church</p><h1>Spirit Without Borders</h1><p>A little less certainty. A little more wonder. And room for more than one way of being human.</p></div></div><section class="intro-section section-pad" id="spirit">
       <div class="shell intro-grid">
         <div>
           <p class="eyebrow">Spirit Without Borders</p>
@@ -32,7 +67,7 @@
           <p class="intro-large">Spirituality has no single language, no single tradition and no single doorway.</p>
           <p>It can be found within religions and beyond them — in philosophy, contemplation, nature, art, relationships, service, wonder, doubt and the search for meaning. No one tradition can speak for everyone, and no one person has all the answers.</p>
           <p>Here, I share my own perspective openly. You are free to question it, challenge it or take a different path. The point is not to agree. The point is to meet one another with curiosity, honesty and respect.</p>
-          <p>Nobody here has a monopoly on enlightenment. Some of us are still working on basic enlightenment before the second coffee.</p>
+          <aside class="coffee-aside"><strong>A modest disclaimer:</strong> Nobody here has a monopoly on enlightenment. Some of us are still trying to achieve basic enlightenment before the second coffee. Results may vary; coffee helps.</aside>
           <a class="underlined-link" href="./conversations.html">Bring your perspective into the conversation <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -44,25 +79,25 @@
         <div><span>04</span><strong>Curiosity</strong><small>Keep exploring.</small></div>
       </div>
     </section><section class="intro-section section-pad" id="tolerance" aria-labelledby="tolerance-heading">
-      <div class="shell intro-grid">
+      <div class="shell tolerance-panel"><div class="intro-grid">
         <div>
           <h2 id="tolerance-heading">Tolerance</h2>
         </div>
         <div class="intro-copy">
-          <p class="intro-large">You can be religious, agnostic or atheist. None of those labels automatically makes you open-minded. Certainty can become a prison in any worldview. Stand against intolerance — just don’t become an example of it yourself.</p>
+          <p class="eyebrow">A useful reminder</p><p class="intro-large">You can be religious, agnostic or atheist. None of those labels automatically makes you open-minded. Certainty can become a prison in any worldview. Stand against intolerance — just don’t become an example of it yourself.</p><p class="micro-line">In other words: disagree freely. Just try not to turn disagreement into an Olympic sport.</p>
         </div>
-      </div>
+      </div></div>
     </section>
     <section class="intro-section section-pad" id="your-perspective" aria-labelledby="your-perspective-heading">
-      <div class="shell intro-grid">
+      <div class="shell invitation-panel"><div class="intro-grid">
         <div>
           <p class="eyebrow">An open invitation</p>
           <h2 id="your-perspective-heading">Your perspective belongs here.</h2>
         </div>
         <div class="intro-copy">
           <p class="intro-large">You don’t need the right vocabulary, the right background or a finished philosophy of life.</p>
-          <p>Bring your questions, your experiences, your disagreements and your curiosity. Nobody gets extra points for sounding enlightened.</p>
+          <p>Bring your questions, your experiences, your disagreements and your curiosity. Nobody gets extra points for sounding enlightened. There is no entrance exam, no secret handshake and absolutely no need to pretend you understood a philosopher on the first read.</p>
           <a class="underlined-link" href="./conversations.html">Start a conversation <span aria-hidden="true">↗</span></a>
         </div>
-      </div>
+      </div></div>
     </section></main><footer class="site-footer"><div class="shell footer-main"><div><a class="brand brand-footer" href="./index.html">NOT YOUR CHURCH<span>.</span></a><p>Humanity. Spirituality. Freedom.</p><p class="footer-tagline">Many paths. One humanity.</p></div><div class="footer-links"><a href="./spirit-without-borders.html">Spirit Without Borders</a><a href="./explore.html">Explore</a><a href="./perspectives.html">Perspectives</a><a href="./about.html">About</a><a href="./articles.html">Articles</a><a href="./conversations.html">Conversations</a></div><div class="footer-links"><a href="https://dandraghiciu.substack.com/" target="_blank" rel="noopener noreferrer">Substack <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/dancos.1/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a><a href="https://x.com/danielc93591801" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./faq.html">FAQ</a><a href="mailto:11constantindan@gmail.com">Email</a></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> Not Your Church. All rights reserved.</span><span>Independent. Human-led. Open to every honest question.</span></div></footer></body></html>
