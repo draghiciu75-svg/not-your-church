@@ -1,4 +1,4 @@
-const CACHE_NAME = "not-your-church-pwa-v9";
+const CACHE_NAME = "not-your-church-pwa-v10";
 const APP_SHELL = ["./", "./index.html", "./app.html", "./site.css", "./spirit.css", "./spirit.js", "./favicon.svg", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-512-maskable.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", event => {
@@ -19,7 +19,9 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
   const isLiveContent = url.pathname.endsWith("/content/articles.json") ||
-                        url.pathname.endsWith("/article-library.js");
+                        url.pathname.endsWith("/article-library.js") ||
+                        url.pathname.endsWith("/content/thoughts.json") ||
+                        url.pathname.endsWith("/thoughts.js");
 
   // Always check the network first for CMS content, so newly published articles appear.
   if (isLiveContent) {

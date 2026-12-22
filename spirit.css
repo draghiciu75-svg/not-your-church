@@ -447,3 +447,13 @@ main .editorial-gallery-section,main .editorial-gallery-card,main .topic-card,ma
 
 /* Small heading above the gallery: readable on the dark green */
 main .editorial-gallery-section .eyebrow{color:#e2c59d}
+
+/* Thought of the day */
+.thought-section{background:#fffefa}
+.thought-shell{max-width:760px}
+.thought-date{display:block;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.thought h2,.thought h3{font:500 clamp(2rem,4.5vw,3.2rem)/1.15 var(--serif);letter-spacing:-.025em;color:var(--green);margin:0 0 20px}
+.thought p{font-size:1.12rem;line-height:1.9;margin:0 0 1em;white-space:pre-line}
+#thoughtList .thought+.thought{border-top:1px solid var(--line);margin-top:48px;padding-top:48px}
+.thought-more{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:30px 0 0;color:var(--muted);font-size:.9rem}
+.thought-more .button-dark{width:auto}

@@ -67,6 +67,24 @@ content:
         label: The Official Programme
         type: file
         path: official-programme.html
+  - name: thoughts
+    label: Thought of the day
+    type: file
+    path: content/thoughts.json
+    list: true
+    fields:
+      - name: date
+        label: Date (appears on this day)
+        type: date
+        required: true
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: text
+        label: Text (empty line between paragraphs)
+        type: text
+        required: true
   - name: article-library
     label: Write and add articles
     type: file
