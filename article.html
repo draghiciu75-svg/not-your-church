@@ -30,7 +30,7 @@
  const slug=new URLSearchParams(location.search).get("slug");
  const title=document.getElementById("articleTitle"), body=document.getElementById("articleBody");
  function inline(parent,value){
-  const re=/(\\*\\*[^*]+\\*\\*|\\*[^*\\n]+\\*)/g; let last=0;
+  const re=/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g; let last=0;
   for(const m of value.matchAll(re)){
    if(m.index>last) parent.append(document.createTextNode(value.slice(last,m.index)));
    const strong=m[0].startsWith("**"), node=document.createElement(strong?"strong":"em");
@@ -44,7 +44,11 @@
    const line=lines[i].trim(); if(!line){i++;continue;}
    if(/^---+$|^\*\*\*+$/.test(line)){body.append(document.createElement("hr"));i++;continue;}
    const heading=line.match(/^(#{1,3})\s+(.+)$/);
-   if(heading){\n    const headingText=heading[2].trim();\n    if(heading[1].length===1 && headingText.toLowerCase()===title.textContent.trim().toLowerCase()){i++;continue;}\n    const el=document.createElement(heading[1].length===3?"h3":"h2");inline(el,headingText);body.append(el);i++;continue;\n   }
+   if(heading){
+    const headingText=heading[2].trim();
+    if(heading[1].length===1 && headingText.toLowerCase()===title.textContent.trim().toLowerCase()){i++;continue;}
+    const el=document.createElement(heading[1].length===3?"h3":"h2");inline(el,headingText);body.append(el);i++;continue;
+   }
    if(/^>\s?/.test(line)){const q=document.createElement("blockquote");while(i<lines.length&&/^>\s?/.test(lines[i].trim())){const p=document.createElement("p");inline(p,lines[i].trim().replace(/^>\s?/,""));q.append(p);i++;}body.append(q);continue;}
    if(/^[-*+]\s+/.test(line)||/^\d+[.)]\s+/.test(line)){
     const ordered=/^\d+[.)]\s+/.test(line),list=document.createElement(ordered?"ol":"ul");
