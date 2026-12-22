@@ -129,9 +129,19 @@ for (const abs of htmlFiles) {
 
 // 3. Required files, sitemap and privacy notice
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+const cmsArticles = JSON.parse(fs.readFileSync(path.join(ROOT, "content/articles.json"), "utf8"));
+const cmsSlugs = new Set(cmsArticles.map(article => article.slug));
 for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-  const file = m[1].slice(BASE.length + 1) || "index.html";
-  if (!fs.existsSync(path.join(ROOT, file))) fail(`sitemap.xml lists a missing page: ${file}`);
+  const relative = m[1].slice(BASE.length + 1) || "index.html";
+  const [file, query = ""] = relative.split("?", 2);
+  if (!fs.existsSync(path.join(ROOT, file))) {
+    fail(`sitemap.xml lists a missing page: ${file}`);
+    continue;
+  }
+  if (file === "article.html") {
+    const slug = new URLSearchParams(query).get("slug");
+    if (!slug || !cmsSlugs.has(slug)) fail(`sitemap.xml lists an unknown CMS article: ${relative}`);
+  }
 }
 for (const f of ["404.html", "favicon.svg"]) {
   if (!fs.existsSync(path.join(ROOT, f))) fail(`${f} is missing`);
