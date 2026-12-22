@@ -18,7 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Build articles and sitemap
-        run: node scripts/build-content.mjs && node scripts/build-i18n.mjs
+      # The live Articles library is managed through Pages CMS and content/articles.json.
+      # Do not run the legacy Markdown page generator here: it tries to overwrite
+      # the hand-maintained articles.html library page.
       - name: Run link, SEO, font privacy & accessibility checks
         run: node scripts/check-site.mjs
