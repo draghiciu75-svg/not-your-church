@@ -1,0 +1,19 @@
+{
+  "name": "Not Your Church — Food for your soul",
+  "short_name": "Not Your Church",
+  "description": "Spiritual exploration, thoughtful conversations and human comedy.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f4ee",
+  "theme_color": "#142d27",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
