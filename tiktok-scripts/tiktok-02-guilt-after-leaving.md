@@ -12,4 +12,4 @@ A good life does not need to be run by fear.
 
 Not Your Church. No sermons. Just room to think.
 
-Read more: https://draghiciu75-svg.github.io/not-your-church/guilt-after-leaving.html
+Find the full reflection on Not Your Church.
