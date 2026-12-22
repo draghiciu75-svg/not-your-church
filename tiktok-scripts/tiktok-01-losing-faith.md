@@ -10,4 +10,4 @@ Your dignity does not depend on the answer you reach.
 
 Not Your Church. Honest questions. Human respect.
 
-Read more: https://draghiciu75-svg.github.io/not-your-church/losing-faith.html
+Find the full reflection on Not Your Church.
