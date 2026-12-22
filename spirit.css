@@ -411,3 +411,5 @@ body.has-tiktok-bar{padding-bottom:76px}
  .tiktok-secondary-cta{width:100%}
  .tiktok-footer{flex-direction:column;gap:8px;text-align:center;padding:26px 18px}
 }
+
+.hero-trust-note{margin:12px 0 0;color:rgba(255,255,255,.72);font-size:.78rem;line-height:1.55;max-width:520px}
