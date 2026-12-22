@@ -1,0 +1,48 @@
+name: Optimise founder portrait
+
+on:
+  push:
+    paths:
+      - "scripts/optimise-founder-portrait.trigger"
+
+permissions:
+  contents: write
+
+jobs:
+  optimise:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Optimise portrait as WebP
+        run: |
+          npm install --no-save sharp
+          SOURCE="$(git ls-files '*pastor.jpg' | head -n 1)"
+          if [ -z "$SOURCE" ]; then
+            echo "Could not find tracked pastor.jpg" >&2
+            exit 1
+          fi
+          DEST="${SOURCE%.jpg}.webp"
+          node -e 'const sharp=require("sharp"); sharp(process.argv[1]).rotate().resize({width:1200,height:1200,fit:"inside",withoutEnlargement:true}).webp({quality:78,effort:6}).toFile(process.argv[2]).then(x=>console.log(JSON.stringify(x))).catch(e=>{console.error(e);process.exit(1)})' "$SOURCE" "$DEST"
+          echo "SOURCE=$SOURCE" >> "$GITHUB_ENV"
+          echo "DEST=$DEST" >> "$GITHUB_ENV"
+
+      - name: Update image references and commit
+        run: |
+          git grep -Il 'pastor.jpg' -- '*.html' '*.css' '*.js' '*.json' | xargs -r sed -i 's/pastor\.jpg/pastor.webp/g'
+          rm scripts/optimise-founder-portrait.trigger
+          git add "$DEST" scripts/optimise-founder-portrait.trigger
+          git add -u
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Optimise founder portrait as WebP"
+          git push origin HEAD:main
