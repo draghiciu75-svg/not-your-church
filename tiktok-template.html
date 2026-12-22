@@ -35,7 +35,7 @@ body{display:grid;place-items:center;overflow:hidden}
 }
 .scene--1{animation-delay:0s}.scene--2{animation-delay:4s}
 .scene--3{animation-delay:8s}.scene--4{animation-delay:12s}
-.scene--5{animation-delay:16s}
+.scene--5{animation-delay:16s}.scene--6{animation-delay:20s}
 @keyframes sceneCycle{
   0%{opacity:0}20%{opacity:1}80%{opacity:1}100%{opacity:0}
 }
@@ -50,7 +50,7 @@ body{display:grid;place-items:center;overflow:hidden}
   letter-spacing:4px;text-transform:uppercase;color:#d4af37;margin-bottom:40px;
 }
 .scene .brand{
-  position:absolute;bottom:0;left:0;right:0;
+  position:absolute;bottom:280px;left:0;right:0;
   font-family:system-ui,sans-serif;font-size:clamp(13px,2.4vw,26px);
   letter-spacing:4px;color:#d9e3dc;
 }
@@ -100,8 +100,14 @@ body{display:grid;place-items:center;overflow:hidden}
 <section class="scene scene--5">
 <p class="kicker">From the video</p>
 <h1>Start here.<br><em>Link in bio.</em></h1>
-<p style="margin-top:40px;font-size:clamp(20px,3.3vw,36px)">Free newsletter.<br>No sermons. No spam.</p>
+<p style="margin-top:40px;font-size:clamp(20px,3.3vw,36px)">Get the free newsletter.<br>No sermons. No spam.<br><strong style="color:#d4af37">Link in bio.</strong></p>
 <p class="brand">NOT YOUR CHURCH<span>.</span></p>
+</section>
+
+<section class="scene scene--6">
+<p class="kicker">Not Your Church</p>
+<h1 style="font-size:clamp(80px,14vw,160px);line-height:.95">NOT<br>YOUR<br><em>CHURCH.</em></h1>
+<p style="margin-top:40px;font-size:clamp(20px,3.3vw,36px)">Food for your soul.</p>
 </section>
 </main>
 </body>
