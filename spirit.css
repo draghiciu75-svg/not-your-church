@@ -218,15 +218,6 @@
 .fine-more{margin:30px 0 0;font-size:.9rem}
 @media(max-width:700px){.fine-list{grid-template-columns:1fr}}
 
-/* Satirical programme */
-.manifesto{background:#c99a62;color:#142d27;padding:88px 0;text-align:center}
-.manifesto .eyebrow{color:#142d27}
-.manifesto h2{margin:12px 0 30px;font:600 clamp(2.4rem,6vw,4.6rem)/1.08 var(--serif)}
-.manifesto-slogans{list-style:none;padding:0;margin:0 auto 34px;max-width:720px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.9rem}
-.manifesto-slogans li{padding:15px 0;border-top:2px solid #142d27}
-.manifesto-slogans li:last-child{border-bottom:2px solid #142d27}
-.manifesto small{display:block;margin-top:20px;font-weight:600}
-.manifesto .button{margin:0 6px 10px}
 
 
 /* Editorial refinement — December 2026 */
@@ -240,14 +231,6 @@
 .fine-list li{counter-increment:fine;position:relative;padding:22px 24px 22px 68px;border-top:1px solid var(--line);font-size:.94rem;color:var(--muted)}
 .fine-list li:before{content:"0" counter(fine);position:absolute;left:8px;top:22px;color:var(--gold);font:600 .9rem var(--serif)}
 .fine-list li strong{color:var(--ink);font:600 1.18rem var(--serif);margin-right:5px}
-.manifesto{background:#e8e2d7;color:var(--ink);padding:94px 0}
-.manifesto .manifesto-inner{max-width:900px;text-align:center}
-.manifesto h2{font:500 clamp(2.5rem,5vw,4.4rem)/1.12 var(--serif);letter-spacing:-.035em;margin:0 auto 28px}
-.manifesto h2 em{font-weight:400;color:#9b7549}
-.manifesto-slogans{max-width:680px;margin:0 auto 30px;padding:0;list-style:none;text-align:left}
-.manifesto-slogans li{padding:13px 18px;border-top:1px solid #cfc7b8;font:500 1.08rem/1.5 var(--serif)}
-.manifesto .button-light{background:var(--green);color:white;margin:5px}
-.manifesto-inner>small{display:block;color:var(--muted);font-size:.72rem;margin-top:18px}
 .newsletter-section{background:#142d27}
 .newsletter-layout>div{max-width:660px}
 .newsletter-layout>div>p:last-child{max-width:570px;line-height:1.8}
@@ -256,7 +239,39 @@
  .hero-lead{font-size:.98rem}
  .fine-list li{padding:20px 8px 20px 48px}
  .fine-list li:before{left:3px;top:21px}
- .manifesto{padding:72px 0}
- .manifesto-slogans li{font-size:1rem}
  .newsletter-layout{align-items:flex-start;flex-direction:column}
 }
+
+/* Editorial notebook */
+.notebook{background:#e8e2d7;border-block:1px solid #142d271a}
+.notebook-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:start}
+.notebook h2{margin:10px 0 22px;font:500 clamp(2.3rem,4.2vw,3.7rem)/1.12 var(--serif);letter-spacing:-.03em}
+.notebook h2 em{font-weight:400;color:#8a6436}
+.notebook-intro p:not(.eyebrow){margin:0 0 28px;max-width:46ch}
+.notebook-notes{counter-reset:note}
+.notebook-notes article{counter-increment:note;position:relative;padding:24px 0 24px 62px;border-top:1px solid #142d2733}
+.notebook-notes article::before{content:counter(note,upper-roman);position:absolute;left:0;top:27px;font:italic 500 1.1rem var(--serif);color:#8a6436}
+.notebook-notes h3{margin:0 0 6px;font:600 1.4rem/1.3 var(--serif)}
+.notebook-notes article p{margin:0;color:#4e5b54}
+.notebook-aside{margin:0;padding-top:22px;border-top:1px solid #142d2733;font-size:.82rem;color:#4e5b54}
+.hero h1,.notebook h2,.section-heading h2{text-wrap:balance}
+@media(max-width:860px){.notebook-layout{grid-template-columns:1fr;gap:44px}}
+/* Small screens */
+@media(max-width:700px){
+ .section-pad{padding:60px 0}
+ .hero-layout{padding-top:48px;padding-bottom:52px;gap:34px}
+ .hero h1{font-size:clamp(2.5rem,12vw,3.6rem)}
+ .hero-actions{display:grid;gap:18px;justify-items:start}
+ .hero-actions .button{width:100%;justify-content:center}
+ .hero-founder-card{display:flex;align-items:center;gap:16px;max-width:none;width:100%;margin:0;padding:12px;justify-self:stretch;background:#fffefa;border-radius:8px}
+ .hero-founder-card img{width:84px;height:84px;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:50%;box-shadow:none}
+ .founder-caption{position:static;min-width:0;padding:0;box-shadow:none;background:none}
+ .dilemma-grid{gap:12px}
+ .dilemma-card{gap:10px;padding:22px 20px}
+ .dilemma-card strong{font-size:1.35rem}
+ .values-band{padding:40px 0}
+ .notebook-notes article{padding-left:42px}
+ .fine-list li{font-size:.95rem}
+ .newsletter-layout .button{white-space:normal}
+}
+@media(max-width:700px){.hero-image{background:linear-gradient(180deg,rgba(13,34,29,.9),rgba(13,34,29,.82)),url("./img/editorial/sunrise.webp") center/cover no-repeat}}
