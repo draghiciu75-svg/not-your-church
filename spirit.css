@@ -318,3 +318,22 @@ main:focus{outline:none}
 .values-band .values-grid span{color:#e2c59d}
 .values-band :focus-visible{outline-color:#e5c69c}
 @media(min-width:701px){.notebook-intro .button-dark{width:auto}}
+
+
+/* Progressive enhancement: navigation remains available when JavaScript is disabled. */
+@media (min-width: 961px) {
+  .menu-toggle { display: none !important; }
+  .primary-nav { display: flex !important; position: static !important; flex-direction: row !important; }
+}
+@media (max-width: 960px) {
+  html:not(.js) .menu-toggle { display: none !important; }
+  html:not(.js) .nav-wrap { height: auto; min-height: 66px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+  html:not(.js) .primary-nav {
+    display: flex !important; position: static !important; flex: 1 0 100%;
+    flex-direction: column; align-items: stretch; gap: 0; padding: 12px 0 0;
+    background: transparent; border: 0;
+  }
+  html.js .menu-toggle { display: block; }
+  html.js .primary-nav { display: none; position: absolute; top: 66px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; }
+  html.js .primary-nav.open { display: flex; }
+}
