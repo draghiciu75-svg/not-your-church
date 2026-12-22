@@ -12,4 +12,4 @@ You do not owe anyone a finished explanation of your inner life.
 
 Not Your Church. Doubt out loud. Stay human.
 
-Start here: https://draghiciu75-svg.github.io/not-your-church/losing-faith.html
+Find the full reflection on Not Your Church.
