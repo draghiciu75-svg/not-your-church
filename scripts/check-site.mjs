@@ -23,7 +23,7 @@ const fail = (msg) => {
 const pass = (msg) => console.log(`  [PASS] ${msg}`);
 
 // 1. JS syntax checks
-for (const jsFile of ["spirit.js", "scripts/build-content.mjs", "scripts/build-i18n.mjs"]) {
+for (const jsFile of ["spirit.js", "article-library.js", "service-worker.js", "scripts/build-content.mjs", "scripts/build-i18n.mjs"]) {
   try {
     execFileSync(process.execPath, ["--check", path.join(ROOT, jsFile)], { stdio: "pipe" });
   } catch (e) {
@@ -131,6 +131,24 @@ for (const abs of htmlFiles) {
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 const cmsArticles = JSON.parse(fs.readFileSync(path.join(ROOT, "content/articles.json"), "utf8"));
 const cmsSlugs = new Set(cmsArticles.map(article => article.slug));
+const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+if (new Set(sitemapLocations).size !== sitemapLocations.length) fail("sitemap.xml contains duplicate URLs");
+const listedCmsSlugs = new Set(sitemapLocations
+  .filter(url => url.includes("/article.html?"))
+  .map(url => new URL(url).searchParams.get("slug"))
+  .filter(Boolean));
+for (const slug of cmsSlugs) {
+  if (!listedCmsSlugs.has(slug)) fail(`sitemap.xml is missing CMS article: ${slug}`);
+}
+for (const icon of ["icons/icon-192.png", "icons/icon-512.png", "icons/icon-512-maskable.png", "icons/apple-touch-icon.png"]) {
+  if (!fs.existsSync(path.join(ROOT, icon))) fail(`PWA icon is missing: ${icon}`);
+}
+const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8"));
+for (const icon of manifest.icons || []) {
+  if (!fs.existsSync(path.join(ROOT, icon.src.replace(/^\.\//, "")))) fail(`Manifest icon does not exist: ${icon.src}`);
+}
+if (landing.includes('href="./pro.html"')) fail("Paused monetisation page must not be promoted from the homepage");
+if (fs.readFileSync(path.join(ROOT, "service-worker.js"), "utf8").includes('"./pro.html"')) fail("Paused monetisation page must not be precached in the app shell");
 for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const relative = m[1].slice(BASE.length + 1) || "index.html";
   const [file, query = ""] = relative.split("?", 2);
