@@ -1,0 +1,69 @@
+media:
+  - name: site-images
+    label: Site images
+    input: img/uploads
+    output: /img/uploads
+    categories: [image]
+    rename: safe
+
+content:
+  - name: core-pages
+    label: Main website pages
+    type: group
+    items:
+      - name: homepage
+        label: Home page (advanced)
+        type: file
+        path: index.html
+      - name: spirit-page
+        label: Spirit Without Borders (advanced)
+        type: file
+        path: spirit-without-borders.html
+      - name: explore-page
+        label: Explore (advanced)
+        type: file
+        path: explore.html
+      - name: perspectives-page
+        label: Perspectives (advanced)
+        type: file
+        path: perspectives.html
+      - name: about-page
+        label: About (advanced)
+        type: file
+        path: about.html
+      - name: app-page
+        label: Get the app (advanced)
+        type: file
+        path: app.html
+      - name: articles-page
+        label: Articles index (advanced)
+        type: file
+        path: articles.html
+  - name: editorial-pages
+    label: Editorial articles (advanced)
+    type: group
+    items:
+      - name: losing-faith
+        label: Losing your faith
+        type: file
+        path: losing-faith.html
+      - name: guilt-after-leaving
+        label: Guilt after leaving
+        type: file
+        path: guilt-after-leaving.html
+      - name: meaning-without-religion
+        label: Meaning without religion
+        type: file
+        path: meaning-without-religion.html
+      - name: different-beliefs
+        label: Different beliefs
+        type: file
+        path: different-beliefs.html
+      - name: comedy-gazette
+        label: The Unholy Gazette
+        type: file
+        path: the-unholy-gazette.html
+      - name: official-programme
+        label: The Official Programme
+        type: file
+        path: official-programme.html
