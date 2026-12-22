@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#142d27"><meta name="robots" content="index,follow">
 <title>Article | Not Your Church</title><meta name="description" content="A reflection from Not Your Church.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Not Your Church"><meta property="og:title" content="Article | Not Your Church"><meta property="og:description" content="A reflection from Not Your Church."><meta property="og:url" content="https://draghiciu75-svg.github.io/not-your-church/article.html">
 <link rel="canonical" href="https://draghiciu75-svg.github.io/not-your-church/article.html">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./spirit.css">
@@ -66,6 +67,27 @@
   const response=await fetch("./content/articles.json",{cache:"no-store"});if(!response.ok)throw new Error("not found");
   const items=await response.json(),item=Array.isArray(items)?items.find(entry=>entry.slug===slug):null;if(!item)throw new Error("not found");
   document.title=item.title+" | Not Your Church";title.textContent=item.title;
+  const canonicalUrl=new URL("./article.html?slug="+encodeURIComponent(item.slug),location.href).href;
+  const canonical=document.querySelector('link[rel="canonical"]');
+  if(canonical)canonical.href=canonicalUrl;
+  const description=String(item.excerpt||item.title).replace(/\s+/g," ").trim().slice(0,300);
+  const descriptionMeta=document.querySelector('meta[name="description"]');
+  if(descriptionMeta)descriptionMeta.content=description;
+  const setMeta=(selector,content)=>{const node=document.querySelector(selector);if(node)node.content=content;};
+  setMeta('meta[property="og:title"]',item.title+" | Not Your Church");
+  setMeta('meta[property="og:description"]',description);
+  setMeta('meta[property="og:url"]',canonicalUrl);
+  const structured=document.createElement("script");
+  structured.type="application/ld+json";
+  structured.textContent=JSON.stringify({
+   "@context":"https://schema.org","@type":"BlogPosting",
+   "headline":item.title,"description":description,
+   "datePublished":item.date||undefined,"dateModified":item.date||undefined,
+   "articleSection":item.category||undefined,"mainEntityOfPage":canonicalUrl,
+   "author":{"@type":"Person","name":"Constantin Daniel Ziegler"},
+   "publisher":{"@type":"Organization","name":"Not Your Church","url":"https://draghiciu75-svg.github.io/not-your-church/"}
+  });
+  document.head.append(structured);
   document.getElementById("articleMeta").textContent=[item.category,item.date].filter(Boolean).join(" · ");
   document.getElementById("articleExcerpt").textContent=item.excerpt||"";render(item.body);
  }catch(error){title.textContent="We couldn't find that article.";document.getElementById("articleExcerpt").textContent="It may have been moved or unpublished.";} })();
