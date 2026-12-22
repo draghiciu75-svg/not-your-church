@@ -106,6 +106,15 @@
   }
 })();
 
+// Progressive Web App: make the site installable on Android and iPhone.
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(error => {
+      console.warn("Not Your Church offline support could not be registered:", error);
+    });
+  });
+}
+
 // Motion: header state and gentle reveal on scroll. Content stays visible without JS.
 (() => {
   const header = document.querySelector(".site-header");
