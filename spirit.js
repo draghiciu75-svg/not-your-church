@@ -1,3 +1,5 @@
+document.documentElement.classList.add("js");
+
 (() => {
   const menuButton = document.getElementById("menuToggle");
   const nav = document.getElementById("primaryNav");
