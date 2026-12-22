@@ -413,3 +413,18 @@ body.has-tiktok-bar{padding-bottom:76px}
 }
 
 .hero-trust-note{margin:12px 0 0;color:rgba(255,255,255,.72);font-size:.78rem;line-height:1.55;max-width:520px}
+
+/* ---- Professional polish ---- */
+/* Language note shares the left edge of the other sections */
+.language-principle-inner{max-width:1180px}
+/* Disclaimers line up with their heading */
+.fine-list{max-width:none;margin:0}
+/* Cards fade on hover instead of snapping */
+.dilemma-card{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,color .25s ease}
+/* Calmer line breaks */
+p,li{text-wrap:pretty}
+h2,h3,blockquote{text-wrap:balance}
+@media(prefers-reduced-motion:reduce){.dilemma-card{transition:none}}
+
+/* Founder portrait: keep the 4:5 frame although the img tag carries width and height */
+@media(min-width:701px){.hero-founder-card>img{height:auto}}
