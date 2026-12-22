@@ -381,7 +381,7 @@ body.has-tiktok-bar{padding-bottom:76px}
 .tiktok-arrow{font-size:1.1rem;color:var(--gold)}
 .tiktok-founder{padding:78px 24px;background:#eeeae1}
 .tiktok-founder-inner{width:min(850px,100%);margin:auto;display:grid;grid-template-columns:minmax(180px,270px) 1fr;align-items:center;gap:42px}
-.tiktok-founder-inner img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 35%;border-radius:3px}
+.tiktok-founder-inner img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:3px}
 .tiktok-founder h2{margin-bottom:16px}
 .tiktok-founder-inner>div>p:not(.eyebrow){color:#4f5c55;line-height:1.75}
 .tiktok-founder-signoff{font:italic 1rem var(--serif);color:#8b6842!important}
@@ -405,7 +405,7 @@ body.has-tiktok-bar{padding-bottom:76px}
  .tiktok-question-list small{font-size:.78rem}
  .tiktok-founder{padding:62px 22px}
  .tiktok-founder-inner{grid-template-columns:1fr;gap:25px;max-width:460px}
- .tiktok-founder-inner img{width:min(210px,65%);aspect-ratio:1/1;border-radius:50%;margin:auto}
+ .tiktok-founder-inner img{width:min(100%,340px);height:auto;aspect-ratio:auto;object-fit:contain;border-radius:3px;margin:0 auto}
  .tiktok-final-cta{padding:70px 22px}
  .tiktok-final-actions{flex-direction:column;align-items:stretch}
  .tiktok-secondary-cta{width:100%}
