@@ -152,6 +152,9 @@ for (const icon of manifest.icons || []) {
   if (!fs.existsSync(path.join(ROOT, icon.src.replace(/^\.\//, "")))) fail(`Manifest icon does not exist: ${icon.src}`);
 }
 if (landing.includes('href="./pro.html"')) fail("Paused monetisation page must not be promoted from the homepage");
+const proPage = fs.readFileSync(path.join(ROOT, "pro.html"), "utf8");
+if (!proPage.includes('<meta name="robots" content="noindex, nofollow">')) fail("Paused monetisation page must be excluded from search indexing");
+if (sitemapLocations.some(url => url.endsWith("/pro.html"))) fail("Paused monetisation page must not appear in sitemap.xml");
 if (fs.readFileSync(path.join(ROOT, "service-worker.js"), "utf8").includes('"./pro.html"')) fail("Paused monetisation page must not be precached in the app shell");
 for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const relative = m[1].slice(BASE.length + 1) || "index.html";
