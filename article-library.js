@@ -1,31 +1,21 @@
 (() => {
-  const root = document.getElementById("managedArticles");
-  if (!root) return;
-  const source = "./content/articles.json";
-  const safe = value => String(value ?? "");
-  fetch(source, { cache: "no-store" })
-    .then(response => { if (!response.ok) throw new Error("Article library unavailable"); return response.json(); })
-    .then(items => {
-      const articles = Array.isArray(items) ? items.filter(item => item && item.title && item.slug) : [];
-      if (!articles.length) {
-        root.innerHTML = '<p class="article-library-empty">The next article is taking shape. Check back soon.</p>';
-        return;
-      }
-      root.replaceChildren();
-      articles.sort((a,b) => String(b.date || "").localeCompare(String(a.date || "")));
-      articles.forEach(item => {
-        const card = document.createElement("a");
-        card.className = "related-card";
-        card.href = "./article.html?slug=" + encodeURIComponent(item.slug);
-        const title = document.createElement("span");
-        title.textContent = safe(item.title);
-        const meta = document.createElement("small");
-        meta.textContent = [item.category, item.date].filter(Boolean).join(" · ") || "From the notebook";
-        const excerpt = document.createElement("p");
-        excerpt.textContent = safe(item.excerpt);
-        card.append(title, meta, excerpt);
-        root.append(card);
-      });
-    })
-    .catch(() => { root.textContent = "The article library is temporarily unavailable. Please try again later."; });
+ const root=document.getElementById("managedArticles"),search=document.getElementById("articleSearch"),sort=document.getElementById("articleSort"),categories=document.getElementById("articleCategories"),count=document.getElementById("articleCount");
+ if(!root||!search||!sort||!categories||!count)return;
+ let articles=[],activeCategory="all";
+ const clean=v=>String(v??"").trim(),norm=v=>clean(v).toLocaleLowerCase();
+ const dateLabel=v=>{if(!v)return "";const d=new Date(v+"T12:00:00");return Number.isNaN(d.getTime())?clean(v):new Intl.DateTimeFormat("en",{day:"numeric",month:"short",year:"numeric"}).format(d)};
+ function buildCategories(){
+  const names=[...new Set(articles.map(a=>clean(a.category)).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  categories.replaceChildren();
+  [["all","All articles"],...names.map(n=>[n,n])].forEach(([value,label])=>{const b=document.createElement("button");b.type="button";b.className="category-chip"+(activeCategory===value?" is-active":"");b.dataset.category=value;b.setAttribute("aria-pressed",String(activeCategory===value));b.textContent=label;categories.append(b)});
+ }
+ function render(){
+  const term=norm(search.value),list=articles.filter(a=>(activeCategory==="all"||clean(a.category)===activeCategory)&&(!term||[a.title,a.category,a.excerpt,a.body].map(norm).join(" ").includes(term)));
+  list.sort((a,b)=>sort.value==="az"?clean(a.title).localeCompare(clean(b.title)):sort.value==="oldest"?clean(a.date).localeCompare(clean(b.date)):clean(b.date).localeCompare(clean(a.date)));
+  count.textContent=list.length+(list.length===1?" article":" articles");root.replaceChildren();root.setAttribute("aria-busy","false");
+  if(!list.length){const box=document.createElement("div");box.className="library-empty";const h=document.createElement("strong");h.textContent="Nothing on this shelf. Yet.";const p=document.createElement("p");p.textContent="Try another search or choose a different category. The right thought may be just one click away.";const b=document.createElement("button");b.type="button";b.textContent="Show all articles";b.addEventListener("click",()=>{search.value="";activeCategory="all";buildCategories();render()});box.append(h,p,b);root.append(box);return}
+  list.forEach(a=>{const card=document.createElement("a");card.className="library-card";card.href="./article.html?slug="+encodeURIComponent(clean(a.slug));const meta=document.createElement("div");meta.className="library-card-meta";const cat=document.createElement("span");cat.className="library-card-category";cat.textContent=clean(a.category)||"From the notebook";meta.append(cat);const time=document.createElement("time");time.className="library-card-date";time.textContent=dateLabel(a.date);if(a.date)time.dateTime=clean(a.date);meta.append(time);const title=document.createElement("h3");title.textContent=clean(a.title);const excerpt=document.createElement("p");excerpt.className="library-card-excerpt";excerpt.textContent=clean(a.excerpt)||"An invitation to pause, think, and see things from another angle.";const foot=document.createElement("span");foot.className="library-card-read";const label=document.createElement("span");label.textContent="Read the article";const arrow=document.createElement("span");arrow.className="library-card-arrow";arrow.setAttribute("aria-hidden","true");arrow.textContent="→";foot.append(label,arrow);card.append(meta,title,excerpt,foot);root.append(card)});
+ }
+ categories.addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(!b)return;activeCategory=b.dataset.category;buildCategories();render()});search.addEventListener("input",render);sort.addEventListener("change",render);
+ fetch("./content/articles.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Library unavailable");return r.json()}).then(data=>{articles=Array.isArray(data)?data.filter(a=>a&&clean(a.title)&&clean(a.slug)):[];buildCategories();render()}).catch(()=>{root.setAttribute("aria-busy","false");root.innerHTML='<div class="library-empty"><strong>The reading room is taking a short break.</strong><p>The article list could not be loaded. Please refresh in a moment.</p></div>';count.textContent="Library unavailable"});
 })();
