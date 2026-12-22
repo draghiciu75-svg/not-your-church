@@ -12,4 +12,4 @@ Conscience and kindness are human work.
 
 Not Your Church. Humanity first.
 
-Explore: https://draghiciu75-svg.github.io/not-your-church/meaning-without-religion.html
+Find the full reflection on Not Your Church.
