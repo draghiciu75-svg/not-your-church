@@ -12,4 +12,4 @@ Respect does not require agreement. And where there is intimidation or harm, you
 
 Not Your Church. Many paths. One humanity.
 
-Read more: https://draghiciu75-svg.github.io/not-your-church/different-beliefs.html
+Find the full reflection on Not Your Church.
