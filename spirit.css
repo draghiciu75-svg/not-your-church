@@ -428,3 +428,19 @@ h2,h3,blockquote{text-wrap:balance}
 
 /* Founder portrait: keep the 4:5 frame although the img tag carries width and height */
 @media(min-width:701px){.hero-founder-card>img{height:auto}}
+
+/* ---- Moving pictures: drift while scrolling, respects reduced motion ---- */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+/* clip instead of hidden, otherwise view() measures against the card and nothing moves */
+main .editorial-gallery-section,main .editorial-gallery-card,main .topic-card,main .quote-section{overflow:clip}
+.editorial-gallery-card img,.topic-card>img{scale:1.16;animation:drift linear both;animation-timeline:view()}
+.editorial-gallery-card:nth-child(even) img,.topic-card:nth-child(even)>img{animation-direction:reverse}
+.quote-bg{scale:1.16;animation:drift linear both;animation-timeline:view()}
+.hero-image{animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both,hero-drift linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 100vh}
+}}
+@keyframes drift{from{translate:0 -6%}to{translate:0 6%}}
+@keyframes hero-drift{from{translate:0 0}to{translate:0 5%;scale:1.12}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.editorial-gallery-card{transition:translate .35s ease,box-shadow .35s ease}
+.editorial-gallery-card:hover{translate:0 -6px;box-shadow:0 22px 40px #0006}
+}
