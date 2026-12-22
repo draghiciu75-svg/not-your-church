@@ -12,4 +12,4 @@ The answers may take time. Give yourself room to think.
 
 Not Your Church. Honest questions, no judgement.
 
-Read more: https://draghiciu75-svg.github.io/not-your-church/guilt-after-leaving.html
+Find the full reflection on Not Your Church.
