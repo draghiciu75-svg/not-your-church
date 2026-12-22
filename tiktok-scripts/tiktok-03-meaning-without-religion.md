@@ -12,4 +12,4 @@ You do not need a new rulebook to live with care.
 
 Not Your Church. Keep the wonder.
 
-Read more: https://draghiciu75-svg.github.io/not-your-church/meaning-without-religion.html
+Find the full reflection on Not Your Church.
