@@ -23,7 +23,7 @@ const fail = (msg) => {
 const pass = (msg) => console.log(`  [PASS] ${msg}`);
 
 // 1. JS syntax checks
-for (const jsFile of ["spirit.js", "scripts/build-i18n.mjs"]) {
+for (const jsFile of ["spirit.js", "scripts/build-content.mjs", "scripts/build-i18n.mjs"]) {
   try {
     execFileSync(process.execPath, ["--check", path.join(ROOT, jsFile)], { stdio: "pipe" });
   } catch (e) {
@@ -108,6 +108,14 @@ for (const abs of htmlFiles) {
 
   // Redirect stubs point their canonical at the new page
   if (/http-equiv="refresh"/i.test(html)) continue;
+
+  // Spirit layout pages must have exactly one <main> and one <footer>
+  if (html.includes('href="./spirit.css"')) {
+    const mainCount = (html.match(/<main\b/gi) || []).length;
+    const footerCount = (html.match(/<footer\b/gi) || []).length;
+    if (mainCount !== 1) fail(`Expected 1 <main> in ${rel}, found ${mainCount}`);
+    if (footerCount !== 1) fail(`Expected 1 <footer> in ${rel}, found ${footerCount}`);
+  }
 
   // Self-referencing canonical
   const expectedSlug = rel === "index.html" ? "" : rel.endsWith("/index.html") ? rel.replace(/index\.html$/, "") : rel;

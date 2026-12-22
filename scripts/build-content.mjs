@@ -49,9 +49,15 @@ export function readArticles() {
 function build() {
   const articles = readArticles();
   const template = fs.readFileSync(path.join(ROOT, "about.html"), "utf8");
-  const header = template.slice(template.indexOf("<body>"), template.indexOf('<main id="main">'))
+  const bodyStart = template.indexOf("<body>");
+  const mainOpen = template.search(/<main\b[^>]*>/);
+  const mainClose = template.indexOf("</main>");
+  if (bodyStart < 0 || mainOpen < 0 || mainClose < 0) {
+    throw new Error("about.html template is missing <body>, <main>, or </main>");
+  }
+  const header = template.slice(bodyStart, mainOpen)
     .replace(/ class="nav-cta" aria-current="page" href="\.\/about\.html"| aria-current="page"/g, (m) => (m.includes("about") ? ' href="./about.html"' : ""));
-  const footer = template.slice(template.indexOf("</main>"));
+  const footer = template.slice(mainClose);
   const page = (file, title, description, main) => `<!doctype html>
 <html lang="en">
 <head>
@@ -68,17 +74,20 @@ ${MARK}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${BASE}${file}">
 <meta property="og:image" content="${BASE}pastor.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="715">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css">
 <link rel="stylesheet" href="./spirit.css">
 <script defer src="./spirit.js"></script>
 </head>
-${header}<main id="main">
+${header}<main id="main" tabindex="-1">
 ${main}
 ${footer}`;
   const intro = (eyebrow, title, lead) => `<div class="page-intro"><div class="shell"><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(title)}</h1><p>${esc(lead)}</p></div></div>`;
-  const related = (a) => `<a class="related-card" href="./${a.file}"><span>${esc(a.title)}</span><small>Read more →</small></a>`;
+  const related = (a) => `<a class="related-card" href="./${a.file}"><span>${esc(a.title)}</span><small>Read more <span aria-hidden="true">→</span></small></a>`;
   const write = (file, html) => {
     const target = path.join(ROOT, file);
     if (fs.existsSync(target) && !fs.readFileSync(target, "utf8").includes(MARK)) throw new Error(`${file} already exists as a hand-made page: rename your article`);
@@ -96,7 +105,7 @@ ${footer}`;
     write(a.file, page(a.file, a.title, a.summary, `${intro(a.category, a.title, a.summary)}
 <section class="category-reading section-pad"><div class="shell article-page-shell">
 <article class="category-article article-full">${markdown(a.body)}${a.question ? `<p class="article-close">A question to take with you: ${inline(a.question)}</p>` : ""}</article>
-<div class="category-end"><a class="button button-outline" href="./articles.html">← All articles</a><a class="button button-dark" href="./conversations.html">Talk to me about it →</a></div>
+<div class="category-end"><a class="button button-outline" href="./articles.html"><span aria-hidden="true">←</span> All articles</a><a class="button button-dark" href="./conversations.html">Talk to me about it <span aria-hidden="true">→</span></a></div>
 </div></section>
 ${others ? `<section class="related-reading"><div class="shell"><p class="eyebrow">You may also be asking</p><h2>Keep exploring</h2><div class="related-grid">${others}</div></div></section>` : ""}`));
   }
@@ -106,7 +115,7 @@ ${others ? `<section class="related-reading"><div class="shell"><p class="eyebro
 
   const index = path.join(ROOT, "index.html");
   const cards = articles.filter((a) => a.card).sort((a, b) => a.slug.localeCompare(b.slug) * 0 || Number(a.order || 99) - Number(b.order || 99))
-    .map((a, i) => `<a class="dilemma-card" href="./${a.file}"><small>${String(i + 1).padStart(2, "0")} · ${esc(a.category)}</small><strong>“${esc(a.card)}”</strong><span>${esc(a.title)} →</span></a>`).join("");
+    .map((a, i) => `<a class="dilemma-card" href="./${a.file}"><small>${String(i + 1).padStart(2, "0")} · ${esc(a.category)}</small><strong>“${esc(a.card)}”</strong><span>${esc(a.title)} <span aria-hidden="true">→</span></span></a>`).join("");
   const home = fs.readFileSync(index, "utf8");
   if (!home.includes("<!-- cards -->")) throw new Error("index.html lost its <!-- cards --> markers");
   fs.writeFileSync(index, home.replace(/<!-- cards -->[\s\S]*?<!-- \/cards -->/, () => `<!-- cards -->${cards}<!-- /cards -->`));

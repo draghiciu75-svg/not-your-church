@@ -298,7 +298,7 @@
 .footer-links a{display:block;padding:7px 0}
 .primary-nav a:hover{color:var(--gold-ink)}
 .primary-nav .nav-cta:hover{color:#fff;background:var(--green2)}
-.primary-nav a[aria-current="page"]:not(.nav-cta){color:var(--green);text-decoration:underline;text-decoration-color:var(--gold-ink);text-decoration-thickness:2px;text-underline-offset:6px}
+.primary-nav a[aria-current="page"]:not(.nav-cta){color:var(--green);background:none;text-decoration:underline;text-decoration-color:var(--gold-ink);text-decoration-thickness:2px;text-underline-offset:6px}
 :focus-visible{outline:3px solid var(--gold-ink);outline-offset:3px}
 main:focus{outline:none}
 .hero :focus-visible,.quote-section :focus-visible,.newsletter-section :focus-visible,.page-intro :focus-visible,.perspective-voices :focus-visible,.about-human :focus-visible,.conversation-after :focus-visible,.site-footer :focus-visible{outline-color:#e5c69c}
@@ -314,4 +314,7 @@ main:focus{outline:none}
 @media(min-width:701px) and (max-width:960px){.primary-nav{top:66px}}
 .notebook .eyebrow,.dilemma-card small{color:var(--gold-ink)}
 .dilemma-card:hover small,.dilemma-card:focus-visible small{color:#e2c59d}
+.values-band .values-grid small{color:rgba(255,254,250,.84)}
+.values-band .values-grid span{color:#e2c59d}
+.values-band :focus-visible{outline-color:#e5c69c}
 @media(min-width:701px){.notebook-intro .button-dark{width:auto}}
