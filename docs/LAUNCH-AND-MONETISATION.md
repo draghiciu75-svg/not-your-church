@@ -6,6 +6,7 @@ Updated: 22 December 2026
 - GitHub Pages deployment for commit 39775c413ea4269dc2d1d16aad29df548d90f1ee completed successfully.
 - The founder portrait is now served as `pastor.webp`; `pastor.jpg` remains in the repository as the original.
 - The website is a static GitHub Pages site with a CMS-powered article library.
+- Dedicated 192px, 512px, maskable and Apple home-screen PNG icons have now been generated and committed.
 - A Progressive Web App foundation exists (`manifest.webmanifest`, `service-worker.js`, `app.html`). This is not yet a native Play Store or App Store release.
 - The site currently has no payment processor or analytics tracker enabled.
 
