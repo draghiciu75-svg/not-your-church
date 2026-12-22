@@ -18,7 +18,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Build articles and sitemap
-        run: node scripts/build-content.mjs && node scripts/build-i18n.mjs
+      - name: Rebuild static /ro/ & /de/ pages and verify up-to-date
+        run: |
+          node scripts/build-i18n.mjs
+          if ! git diff --exit-code; then
+            echo "::error::Paginile generate (ro/, de/, sitemap.xml) sunt neactualizate. Ruleaza 'node scripts/build-i18n.mjs' si fa commit cu fisierele modificate."
+            exit 1
+          fi
       - name: Run link, SEO, font privacy & accessibility checks
         run: node scripts/check-site.mjs
