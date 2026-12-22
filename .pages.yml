@@ -67,3 +67,29 @@ content:
         label: The Official Programme
         type: file
         path: official-programme.html
+  - name: article-library
+    label: Write and add articles
+    type: file
+    path: content/articles.json
+    list: true
+    fields:
+      - name: title
+        label: Article title
+        type: string
+        required: true
+      - name: slug
+        label: Web address (short-name)
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: string
+      - name: date
+        label: Publication date
+        type: date
+      - name: excerpt
+        label: Short introduction
+        type: text
+      - name: body
+        label: Article text
+        type: text
