@@ -444,3 +444,6 @@ main .editorial-gallery-section,main .editorial-gallery-card,main .topic-card,ma
 .editorial-gallery-card{transition:translate .35s ease,box-shadow .35s ease}
 .editorial-gallery-card:hover{translate:0 -6px;box-shadow:0 22px 40px #0006}
 }
+
+/* Small heading above the gallery: readable on the dark green */
+main .editorial-gallery-section .eyebrow{color:#e2c59d}
