@@ -12,4 +12,4 @@ Curiosity is allowed to breathe.
 
 Not Your Church. Leave the dogma. Keep the wonder.
 
-Explore: https://draghiciu75-svg.github.io/not-your-church/meaning-without-religion.html
+Find the full reflection on Not Your Church.
