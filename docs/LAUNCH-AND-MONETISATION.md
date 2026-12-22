@@ -17,14 +17,8 @@ Before every public launch:
 - Check keyboard navigation, reduced motion, image loading, offline fallback and current CMS article data.
 - Run the GitHub Actions checks and verify the Pages deployment after each release.
 
-## 2. Monetisation — AI Companion Pro
-The only planned paid product is AI Companion Pro. Keep the existing free articles and human-led Conversations free as currently promised.
-- Public preview: `pro.html`.
-- Indicative price range for testing: €1–€5/month. No final price is set.
-- Do not accept payments until the product, privacy policy, cancellation/refund terms, tax/VAT handling and support process are ready.
-- Stripe is the preferred payment provider candidate. GitHub Pages cannot safely store a Stripe secret key or create secure Checkout sessions on its own. A server-side endpoint (for example, Cloudflare Worker) is required.
-- Before enabling checkout: create the Stripe product and recurring price in the merchant's account; configure server-side secrets; implement signed webhook verification; store subscription status securely; implement customer portal/cancellation; test successful, failed, cancelled and refunded payments.
-- Never put secret keys in HTML, JavaScript, GitHub Pages files or public Git history.
+## 2. Money
+Nothing is sold on the site and no payment is requested. Articles, thoughts and Conversations are free. Readers can subscribe on Substack. Revisit later if wanted.
 
 ## 3. Android and Apple
 - The current deliverable is an installable PWA. It is not a native application and has not been submitted to either store.
@@ -42,7 +36,6 @@ The only planned paid product is AI Companion Pro. Keep the existing free articl
 
 ## 5. Accounts and secrets still needed
 These are intentionally not embedded in the repository:
-- Stripe merchant account and verified business/payout details.
 - Server-side hosting account for the Checkout endpoint and webhook secrets.
 - Google Search Console ownership verification and GA4 measurement ID (only if analytics is wanted).
 - Google Play Console and Apple Developer accounts if native store publication is pursued.

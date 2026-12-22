@@ -80,7 +80,7 @@ Track only after the owner connects the relevant accounts and the privacy notice
 - Search Console: indexed pages, search queries, impressions, clicks and CTR.
 - GA4 or a privacy-friendly alternative: engaged sessions, article completion proxies and newsletter outbound clicks.
 - Substack: subscriber growth and email engagement.
-- Business metrics: early-access interest for AI Companion Pro and, after launch, paid conversion and cancellations.
+- Reader metrics: Substack subscribers and returning readers.
 
 ## Editorial guardrails
 - Do not caricature religious people or communities.
