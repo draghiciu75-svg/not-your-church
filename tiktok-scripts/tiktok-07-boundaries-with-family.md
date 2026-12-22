@@ -10,4 +10,4 @@ Respect means allowing another person to be sincere and different — and expect
 
 Not Your Church. Mutual respect, without pretending.
 
-Read more: https://draghiciu75-svg.github.io/not-your-church/different-beliefs.html
+Find the full reflection on Not Your Church.
