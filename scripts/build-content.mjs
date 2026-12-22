@@ -74,8 +74,8 @@ ${MARK}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${BASE}${file}">
 <meta property="og:image" content="${BASE}pastor.jpg">
-<meta property="og:image:width" content="960">
-<meta property="og:image:height" content="715">
+<meta property="og:image:width" content="1452">
+<meta property="og:image:height" content="1083">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
