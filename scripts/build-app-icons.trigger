@@ -1,1 +1,1 @@
-Generate Android, PWA and Apple home-screen icons.
+Regenerate app icons and rebase before pushing generated assets.
