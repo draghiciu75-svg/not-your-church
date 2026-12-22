@@ -1,0 +1,41 @@
+name: Build installable app icons
+
+on:
+  push:
+    paths:
+      - "scripts/build-app-icons.trigger"
+
+permissions:
+  contents: write
+
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Render app icons
+        run: |
+          npm install --no-save sharp
+          mkdir -p icons
+          node <<'NODE'
+          const sharp = require("sharp");
+          const input = "app-icon.svg";
+          (async () => {
+            await sharp(input).resize(192,192).png().toFile("icons/icon-192.png");
+            await sharp(input).resize(512,512).png().toFile("icons/icon-512.png");
+            await sharp(input).resize(512,512).png().toFile("icons/icon-512-maskable.png");
+            await sharp(input).resize(180,180).png().toFile("icons/apple-touch-icon.png");
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+          rm scripts/build-app-icons.trigger
+          git add icons app-icon.svg manifest.webmanifest scripts/build-app-icons.trigger
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add installable app icons"
+          git push origin HEAD:main
