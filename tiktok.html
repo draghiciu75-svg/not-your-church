@@ -112,14 +112,20 @@
       Array.prototype.slice.call(node.childNodes).forEach(function(child){
         if(child.nodeType===3){
           var fragment=document.createDocumentFragment();
-          Array.from(child.nodeValue).forEach(function(char){
-            if(/\s/.test(char)){fragment.appendChild(document.createTextNode(char));return;}
-            var letter=document.createElement('span');
-            letter.className='tk-letter';
-            letter.setAttribute('aria-hidden','true');
-            letter.textContent=char;
-            letter.style.setProperty('--letter-index',index++);
-            fragment.appendChild(letter);
+          child.nodeValue.split(/(\\s+)/).forEach(function(part){
+            if(!part)return;
+            if(/^\\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return;}
+            var word=document.createElement('span');
+            word.className='tk-word';
+            word.setAttribute('aria-hidden','true');
+            Array.from(part).forEach(function(char){
+              var letter=document.createElement('span');
+              letter.className='tk-letter';
+              letter.textContent=char;
+              letter.style.setProperty('--letter-index',index++);
+              word.appendChild(letter);
+            });
+            fragment.appendChild(word);
           });
           node.replaceChild(fragment,child);
         }else if(child.nodeType===1 && child.tagName!=='BR'){
