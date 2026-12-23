@@ -469,3 +469,26 @@ main .editorial-gallery-section .eyebrow{color:#e2c59d}
 @media(max-width:860px){
   .page-intro-grid{grid-template-columns:1fr;gap:24px}
 }
+
+/* ---- Design polish ---- */
+.nowrap{white-space:nowrap}
+/* Essay cards: equal picture frames (width/height attributes stretched them) */
+@media(min-width:701px){.perspective-card{display:flex;flex-direction:column}.perspective-card>img{height:auto}.perspective-body{flex:1}}
+/* Notebook: breathing room between button and text link */
+.notebook-intro .text-link{display:inline-block;margin:14px 0 0 22px}
+/* Three TikTok cards in one row, no orphan */
+@media(min-width:961px){.tiktok-hook .dilemma-grid{grid-template-columns:repeat(3,1fr)}}
+/* The two essay-style notes: heading left, text right, matching the other section headings */
+@media(min-width:961px){
+main>.language-principle .language-principle-inner{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:8%;align-content:start;align-items:start;max-width:1180px}
+main>.language-principle .language-principle-inner>*{grid-column:2}
+main>.language-principle .language-principle-inner>.eyebrow{grid-column:1;grid-row:1}
+main>.language-principle .language-principle-inner>h2{grid-column:1;grid-row:2/span 6;margin:0}
+}
+/* text column starts level with the heading */
+@media(min-width:961px){
+main>.language-principle h2+p{grid-row:2}
+main>.language-principle h2+p+p{grid-row:3}
+main>.language-principle h2+p+p+p{grid-row:4}
+main>.language-principle h2+p+p+p+p{grid-row:5}
+}
