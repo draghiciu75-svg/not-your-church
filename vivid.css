@@ -1,0 +1,73 @@
+/* Vivid layer for the home page: colour, pictures, motion. No text lives here. */
+:root{--coral:#ff6b5e;--sun:#ffc145;--teal:#0f9d94;--violet:#6d4ae0;--rose:#e8488b}
+.reading-progress{height:5px}.reading-progress span{background:linear-gradient(90deg,var(--sun),var(--coral),var(--rose),var(--violet),var(--teal))}
+.hero h1 em{color:var(--sun)}
+.hero .button-light{background:linear-gradient(120deg,var(--sun),var(--coral));color:#1d120c}
+
+/* pictures beside or above the text */
+.why-section{background:linear-gradient(180deg,#fff3df,#f6f3ed)}
+.why-inner::before{content:"";display:block;aspect-ratio:21/9;margin-bottom:40px;border-radius:24px;background:url("./img/editorial/community.webp") center 60%/cover;box-shadow:0 24px 50px #c2571f33}
+.why-section h2::after{width:120px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--sun),var(--coral),var(--violet))}
+
+.thought-section{background:linear-gradient(135deg,#ffe9e4,#fff6dc 55%,#e3f6f2)}
+.thought p{color:#1f2b27}
+@media(min-width:961px){
+.thought-section .thought-shell{max-width:1180px;display:grid;grid-template-columns:.8fr 1.2fr;column-gap:64px;align-content:start}
+.thought-shell>*{grid-column:2}
+.thought-shell::before{content:"";grid-column:1;grid-row:1/span 3;border-radius:24px;background:url("./img/editorial/coffee.webp") center/cover;box-shadow:0 26px 55px #b4472f40}
+}
+
+.language-principle.spirit-feature{background:linear-gradient(160deg,#e6f7f3,#efe9ff)}
+.spirit-feature h2 em{color:var(--violet)}
+.language-principle.spirit-feature h2::after{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--teal),var(--violet))}
+.language-principle.spirit-feature .language-principle-signoff{border-left:6px solid var(--violet);color:#2c2450}
+.spirit-feature .language-principle-inner::after{content:"";display:block;aspect-ratio:5/4;margin-top:32px;border-radius:24px;background:url("./img/editorial/healing.webp") center/cover;box-shadow:0 24px 50px #0f9d9440}
+@media(min-width:961px){
+main>.spirit-feature .language-principle-inner>h2{grid-row:2}
+main>.spirit-feature .language-principle-inner::after{grid-column:1;grid-row:3/span 3;align-self:start}
+}
+
+main #guiding-thought{background:linear-gradient(125deg,#0f7f86,#4b3aa8 55%,#9b2f74)}
+main #guiding-thought h2,main #guiding-thought p:not(.eyebrow){color:#fff}
+main #guiding-thought .eyebrow{color:var(--sun)}
+main #guiding-thought .language-principle-signoff{color:#ffe3a6;font-size:1.3rem}
+
+main .language-principle[aria-labelledby="language-principle-title"]{background:linear-gradient(90deg,rgba(24,12,52,.9),rgba(24,12,52,.66)),url("./img/editorial/stars.webp") center/cover}
+main .language-principle[aria-labelledby="language-principle-title"] :is(h2,p){color:#fff}
+main .language-principle[aria-labelledby="language-principle-title"] :is(.eyebrow,.language-principle-signoff){color:var(--sun)}
+
+/* coloured value cards */
+.values-row>div{padding:26px 26px 28px;border-radius:18px;color:#1c1410;transition:transform .3s,box-shadow .3s}
+.values-row>div:nth-child(1){background:#ff8a7a}.values-row>div:nth-child(2){background:var(--sun)}.values-row>div:nth-child(3){background:#56d3c4}
+.values-band .values-row h3{color:#1c1410}
+
+/* picture cards for the four questions */
+.dilemma-section .dilemma-card{overflow:hidden;border-radius:20px;border:0;box-shadow:0 14px 34px #142d271f}
+.dilemma-section .dilemma-card::before{content:"";display:block;height:170px;margin:-32px -32px 8px;background:center/cover;border-bottom:6px solid var(--c)}
+.dilemma-section .dilemma-card:nth-child(1){--c:var(--violet)}.dilemma-section .dilemma-card:nth-child(1)::before{background-image:url("./img/editorial/rain.webp")}
+.dilemma-section .dilemma-card:nth-child(2){--c:var(--coral)}.dilemma-section .dilemma-card:nth-child(2)::before{background-image:url("./img/editorial/field.webp")}
+.dilemma-section .dilemma-card:nth-child(3){--c:var(--teal)}.dilemma-section .dilemma-card:nth-child(3)::before{background-image:url("./img/editorial/mountain.webp")}
+.dilemma-section .dilemma-card:nth-child(4){--c:var(--sun)}.dilemma-section .dilemma-card:nth-child(4)::before{background-image:url("./img/editorial/friends.webp")}
+.dilemma-card:hover,.dilemma-card:focus-visible{background:var(--green)}
+@media(max-width:700px){.dilemma-section .dilemma-card::before{height:130px;margin:-22px -20px 6px}}
+
+.tiktok-hook{background:#14142b;color:#fff}
+.tiktok-hook .section-heading :is(h2,p){color:#fff}.tiktok-hook .section-heading h2 em{color:var(--sun)}.tiktok-hook .eyebrow{color:#56d3c4}
+.tiktok-hook .dilemma-card{border:0;color:#fff;background:linear-gradient(150deg,var(--violet),#3b2a8f)}
+.tiktok-hook .dilemma-card:nth-child(2){background:linear-gradient(150deg,#d9466f,#8f2455)}
+.tiktok-hook .dilemma-card:nth-child(3){background:linear-gradient(150deg,#0c837c,#0a5460)}
+.tiktok-hook .dilemma-card small{color:#ffe3a6}
+
+/* gallery: the picture you point at opens up */
+.editorial-gallery-section{background:linear-gradient(160deg,#10343a,#2b1f55)}
+@media(hover:hover){.editorial-gallery-card img{transition:filter .4s}.editorial-gallery:hover .editorial-gallery-card img{filter:saturate(.55) brightness(.8)}.editorial-gallery .editorial-gallery-card:hover img{filter:saturate(1.35)}}
+.fine-list li::before{color:#fff;background:var(--coral);border-radius:999px;width:32px;height:32px;display:grid;place-items:center;left:12px}
+.fine-list li:nth-child(2)::before{background:var(--violet)}.fine-list li:nth-child(3)::before{background:var(--teal)}.fine-list li:nth-child(4)::before{background:var(--rose)}
+.newsletter-section{background:linear-gradient(120deg,#c43d5c,#5b35b5)}
+.newsletter-layout h2 em,.newsletter-section .eyebrow{color:#ffe3a6}
+
+/* interaction: cards lean toward the pointer (vivid.js sets --rx / --ry) */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.tilt{transition:transform .2s ease,box-shadow .3s}
+.tilt:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);box-shadow:0 26px 48px #0004}
+}
