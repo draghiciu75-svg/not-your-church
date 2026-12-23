@@ -102,6 +102,34 @@
   var sticky=document.getElementById('tkSticky');
   var total=slides.length;
   function activate(slide){slides.forEach(function(s){s.classList.toggle('is-active',s===slide)});}
+  // Animate heading characters without changing their visible wording or markup structure.
+  slides.forEach(function(slide){
+    var heading=slide.querySelector('h2');
+    if(!heading)return;
+    heading.setAttribute('aria-label',heading.textContent.replace(/\s+/g,' ').trim());
+    var index=0;
+    function wrapText(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(child){
+        if(child.nodeType===3){
+          var fragment=document.createDocumentFragment();
+          Array.from(child.nodeValue).forEach(function(char){
+            if(/\s/.test(char)){fragment.appendChild(document.createTextNode(char));return;}
+            var letter=document.createElement('span');
+            letter.className='tk-letter';
+            letter.setAttribute('aria-hidden','true');
+            letter.textContent=char;
+            letter.style.setProperty('--letter-index',index++);
+            fragment.appendChild(letter);
+          });
+          node.replaceChild(fragment,child);
+        }else if(child.nodeType===1 && child.tagName!=='BR'){
+          wrapText(child);
+        }
+      });
+    }
+    wrapText(heading);
+    heading.classList.add('tk-letters-ready');
+  });
   if('IntersectionObserver' in window){
     feed.classList.add('is-enhanced');
     activate(slides[0]);
