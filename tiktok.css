@@ -215,3 +215,27 @@ body{overflow:hidden;background:#0a0618;color:var(--ink);font-family:Georgia,"Ti
   .tk-slide h2{font-size:clamp(1.9rem,8vw,2.7rem)}
   .tk-side-share{right:8px;padding:9px 7px}
 }
+
+
+/* Living headlines: each character rises in with a soft, staggered glow. */
+.tk-slide h2.tk-letters-ready .tk-letter{
+  display:inline-block;
+  opacity:0;
+  transform:translate3d(0,.42em,0) scale(.96);
+  filter:blur(3px);
+}
+.tk-feed.is-enhanced .tk-slide.is-active h2.tk-letters-ready .tk-letter{
+  animation:tkLetterRise .62s cubic-bezier(.2,.75,.25,1) both;
+  animation-delay:calc(.12s + var(--letter-index) * 22ms);
+}
+.tk-slide h2 em .tk-letter{text-shadow:0 0 18px currentColor}
+@keyframes tkLetterRise{
+  0%{opacity:0;transform:translate3d(0,.42em,0) scale(.96);filter:blur(3px)}
+  70%{opacity:1;filter:blur(0);transform:translate3d(0,-.045em,0) scale(1.015)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .tk-slide h2.tk-letters-ready .tk-letter{
+    opacity:1!important;transform:none!important;filter:none!important;animation:none!important;
+  }
+}
