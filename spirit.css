@@ -492,3 +492,6 @@ main>.language-principle h2+p+p{grid-row:3}
 main>.language-principle h2+p+p+p{grid-row:4}
 main>.language-principle h2+p+p+p+p{grid-row:5}
 }
+
+/* Seven menu items: tighten on narrow desktops */
+@media(min-width:961px) and (max-width:1100px){.primary-nav{gap:14px}.primary-nav a{font-size:.8rem}.primary-nav .nav-cta{padding:10px 14px}.nav-wrap{gap:14px}.brand{font-size:1.05rem}}
