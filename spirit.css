@@ -511,3 +511,11 @@ main>.language-principle h2+p+p+p+p{grid-row:5}
 .language-principle.spirit-feature h2::after{content:"";display:block;width:72px;height:2px;margin-top:28px;background:var(--gold)}
 .language-principle.spirit-feature h2+p{font:400 clamp(1.3rem,2vw,1.6rem)/1.55 var(--serif);color:var(--green)}
 .language-principle.spirit-feature .language-principle-signoff{margin-top:14px;padding:22px 26px;background:var(--white);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;line-height:1.75}
+
+/* Why this page exists */
+.why-section{background:var(--paper);padding:clamp(56px,8vw,96px) 0;text-align:center}
+.why-inner{max-width:760px}
+.why-section h2{font:500 clamp(2.1rem,4vw,3.2rem)/1.12 var(--serif);letter-spacing:-.025em;color:var(--green);margin:0}
+.why-section h2::after{content:"";display:block;width:72px;height:2px;margin:24px auto 28px;background:var(--gold)}
+.why-section p{font-size:1.12rem;line-height:1.85;margin:0 0 1em}
+.why-short{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid #142d2726}
