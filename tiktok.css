@@ -239,3 +239,10 @@ body{overflow:hidden;background:#0a0618;color:var(--ink);font-family:Georgia,"Ti
     opacity:1!important;transform:none!important;filter:none!important;animation:none!important;
   }
 }
+
+
+/* Keep each word intact while allowing natural line breaks between words. */
+.tk-slide h2.tk-letters-ready .tk-word{
+  display:inline-block;
+  white-space:nowrap;
+}
