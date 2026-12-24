@@ -10,6 +10,6 @@ Try this: “I love you, and I am not ready to debate this today.”
 
 Respect does not require agreement. And where there is intimidation or harm, your safety comes first.
 
-Not Your Church. Many paths. One humanity.
+“Not Your Church”. Many paths. One humanity.
 
-Find the full reflection on Not Your Church.
+Find the full reflection on “Not Your Church”.

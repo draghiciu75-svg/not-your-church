@@ -1,4 +1,4 @@
-// Not Your Church — Dynamic Thematic Photography & Scroll-Motion Layer
+// “Not Your Church” — Dynamic Thematic Photography & Scroll-Motion Layer
 // Pure visual/UI layer: adds content-matched photography, scroll reveals, progress bar & lightbox.
 // Zero editorial text added or modified.
 (() => {

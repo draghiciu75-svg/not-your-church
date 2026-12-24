@@ -10,6 +10,6 @@ Ask yourself: who was actually hurt?
 
 A good life does not need to be run by fear.
 
-Not Your Church. No sermons. Just room to think.
+“Not Your Church”. No sermons. Just room to think.
 
-Find the full reflection on Not Your Church.
+Find the full reflection on “Not Your Church”.

@@ -10,6 +10,6 @@ Try a few minutes of silence. Write down what is troubling you. Spend time in na
 
 You do not need a new rulebook to live with care.
 
-Not Your Church. Keep the wonder.
+“Not Your Church”. Keep the wonder.
 
-Find the full reflection on Not Your Church.
+Find the full reflection on “Not Your Church”.

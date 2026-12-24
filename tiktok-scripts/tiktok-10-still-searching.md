@@ -10,6 +10,6 @@ We are here for honest questions about faith, doubt, meaning and being human.
 
 Take people seriously. Take yourself with a pinch of salt.
 
-Not Your Church. Food for your soul.
+“Not Your Church”. Food for your soul.
 
 Visit: https://draghiciu75-svg.github.io/not-your-church/

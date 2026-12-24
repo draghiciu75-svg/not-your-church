@@ -8,6 +8,6 @@ You do not have to decide everything today. Keep what still feels honest. Set as
 
 Your dignity does not depend on the answer you reach.
 
-Not Your Church. Honest questions. Human respect.
+“Not Your Church”. Honest questions. Human respect.
 
-Find the full reflection on Not Your Church.
+Find the full reflection on “Not Your Church”.

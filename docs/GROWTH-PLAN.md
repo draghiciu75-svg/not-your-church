@@ -1,7 +1,7 @@
-# Not Your Church — 90-day audience growth plan
+# “Not Your Church” — 90-day audience growth plan
 
 ## Positioning
-Not Your Church is a human-led, inclusive editorial space for spirituality, belief, doubt, meaning and belonging. The voice is thoughtful, warm, lightly self-ironic and respectful of both religious and non-religious readers. The project does not mock faith or promise certainty.
+“Not Your Church” is a human-led, inclusive editorial space for spirituality, belief, doubt, meaning and belonging. The voice is thoughtful, warm, lightly self-ironic and respectful of both religious and non-religious readers. The project does not mock faith or promise certainty.
 
 ## Audience groups
 1. People rethinking inherited beliefs or leaving a religious community.

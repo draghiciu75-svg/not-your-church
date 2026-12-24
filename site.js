@@ -513,7 +513,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       const data = await res.json();
       sharedFilePosts = Array.isArray(data.posts) ? data.posts : [];
     } catch (err) {
-      console.warn("[Not Your Church] Could not load content/daily-posts.json", err);
+      console.warn("[“Not Your Church”] Could not load content/daily-posts.json", err);
       sharedFilePosts = [];
     }
     renderDailyPosts();
@@ -769,7 +769,7 @@ const ALL_LANGS = ["en", "ro", "de"];
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
-            _subject: `"Not Your Church" — Newsletter signup (${currentLang.toUpperCase()})`,
+            _subject: `"“Not Your Church”" — Newsletter signup (${currentLang.toUpperCase()})`,
             email,
             language: currentLang.toUpperCase(),
             source: "Newsletter box",
@@ -782,7 +782,7 @@ const ALL_LANGS = ["en", "ro", "de"];
         status.classList.add("success");
         status.textContent = t.nlSuccess;
       } catch (err) {
-        console.error("[Not Your Church newsletter]", err);
+        console.error("[“Not Your Church” newsletter]", err);
         status.classList.add("error");
         status.textContent = t.nlError;
       } finally {
@@ -827,7 +827,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       const interestLabel = TRANSLATIONS.en.interests[interestKey] || interestKey;
       const timezone = $("connectZone").value;
       const message = $("connectMessage").value.trim();
-      const subject = `"Not Your Church" — New inquiry (${timezone} · ${currentLang.toUpperCase()})`;
+      const subject = `"“Not Your Church”" — New inquiry (${timezone} · ${currentLang.toUpperCase()})`;
 
       if (!FORMSPREE_ENDPOINT) throw new Error("Formspree endpoint not configured");
       const res = await fetch(FORMSPREE_ENDPOINT, {
@@ -854,7 +854,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       status.classList.add("success");
       status.textContent = t.formSuccess;
     } catch (err) {
-      console.error("[Not Your Church contact form]", err);
+      console.error("[“Not Your Church” contact form]", err);
       status.classList.add("error");
       status.textContent = t.formError;
     } finally {

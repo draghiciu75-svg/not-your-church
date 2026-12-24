@@ -10,6 +10,6 @@ Religious traditions can hold wisdom. You can learn from them without accepting 
 
 Curiosity is allowed to breathe.
 
-Not Your Church. Leave the dogma. Keep the wonder.
+“Not Your Church”. Leave the dogma. Keep the wonder.
 
-Find the full reflection on Not Your Church.
+Find the full reflection on “Not Your Church”.

@@ -10,6 +10,6 @@ Try asking: who was actually hurt? What would repair look like? Do I still agree
 
 The answers may take time. Give yourself room to think.
 
-Not Your Church. Honest questions, no judgement.
+“Not Your Church”. Honest questions, no judgement.
 
-Find the full reflection on Not Your Church.
+Find the full reflection on “Not Your Church”.
