@@ -522,5 +522,5 @@ main>.language-principle h2+p+p+p+p{grid-row:5}
 
 /* Seventh card (Conversations) fills its own row */
 #main>.section-pad .topic-grid:not(.explore-topic-grid)>.topic-card:nth-child(7):last-child{grid-column:1/-1}
-#main .topic-grid>.topic-card:nth-child(7):last-child>img{object-position:center 66%;scale:1;animation:none}
+#main .topic-grid>.topic-card:nth-child(7):last-child>img{object-position:center 63%;scale:1;animation:none}
 @media(max-width:700px){#main .topic-grid>.topic-card:nth-child(7):last-child>img{object-position:center 90%}}
