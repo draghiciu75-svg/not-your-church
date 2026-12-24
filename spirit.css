@@ -519,3 +519,6 @@ main>.language-principle h2+p+p+p+p{grid-row:5}
 .why-section h2::after{content:"";display:block;width:72px;height:2px;margin:24px auto 28px;background:var(--gold)}
 .why-section p{font-size:1.12rem;line-height:1.85;margin:0 0 1em}
 .why-short{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid #142d2726}
+
+/* Seventh card (Conversations) fills its own row */
+#main>.section-pad .topic-grid:not(.explore-topic-grid)>.topic-card:nth-child(7):last-child{grid-column:1/-1}
