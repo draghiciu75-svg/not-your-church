@@ -524,3 +524,6 @@ main>.language-principle h2+p+p+p+p{grid-row:5}
 #main>.section-pad .topic-grid:not(.explore-topic-grid)>.topic-card:nth-child(7):last-child{grid-column:1/-1}
 #main .topic-grid>.topic-card:nth-child(7):last-child>img{object-position:center 63%;scale:1;animation:none}
 @media(max-width:700px){#main .topic-grid>.topic-card:nth-child(7):last-child>img{object-position:center 90%}}
+
+/* Open letter: one readable column, paragraphs in their written order */
+main>.language-principle.letter .language-principle-inner{display:block;max-width:760px}
