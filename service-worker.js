@@ -1,4 +1,4 @@
-const CACHE_NAME = "not-your-church-pwa-v31";
+const CACHE_NAME = "not-your-church-pwa-v32";
 const APP_SHELL = ["./", "./index.html", "./app.html", "./site.css", "./spirit.css", "./spirit.js", "./favicon.svg", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-512-maskable.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", event => {
