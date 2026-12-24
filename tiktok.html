@@ -112,9 +112,9 @@
       Array.prototype.slice.call(node.childNodes).forEach(function(child){
         if(child.nodeType===3){
           var fragment=document.createDocumentFragment();
-          child.nodeValue.split(/(\\s+)/).forEach(function(part){
+          child.nodeValue.split(/(\s+)/).forEach(function(part){
             if(!part)return;
-            if(/^\\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return;}
+            if(/^\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return;}
             var word=document.createElement('span');
             word.className='tk-word';
             word.setAttribute('aria-hidden','true');
