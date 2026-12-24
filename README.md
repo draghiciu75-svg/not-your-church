@@ -1,4 +1,4 @@
-# What Remains Sacred
+# „What Remains Sacred”
 
 **Where the soul still has room in the age of optimization.**
 
@@ -8,7 +8,7 @@ A thoughtful, open-minded editorial space exploring spirituality beyond dogma, t
 
 ## Short bio
 
-What Remains Sacred — Where the soul still has room in the age of optimization.
+„What Remains Sacred” — Where the soul still has room in the age of optimization.
 
 Essays and conversations on spirituality, religion, philosophy, art, beauty, and the human experience. Serious questions, open minds, and a healthy sense of humor. No dogma. No guru routine. No need to pretend we have all the answers.
 
