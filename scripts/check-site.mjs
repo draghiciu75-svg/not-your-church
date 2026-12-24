@@ -43,9 +43,7 @@ const appPage = fs.readFileSync(path.join(ROOT, "app.html"), "utf8");
 for (const required of ['href="./manifest.webmanifest"', 'href="./spirit.css"', 'src="./spirit.js"', 'class="skip-link"', 'id="menuToggle"', 'id="installAppButton"']) {
   if (!appPage.includes(required)) fail(`app.html is missing install/accessibility requirement: ${required}`);
 }
-for (const field of ['name="name"', 'name="email"', 'name="topic"', 'name="message"']) {
-  if (!conversationsPage.includes(field)) fail(`conversations.html form is missing ${field}`);
-}
+if (!conversationsPage.includes("mailto:11constantindan@gmail.com")) fail("conversations.html is missing the contact email");
 const newTerms = fs.readFileSync(path.join(ROOT, "terms.html"), "utf8");
 if (!/free of charge/i.test(newTerms)) fail("terms.html must state that conversations are free at launch");
 if (/Cal\.com|Zoom|refund|payment link/i.test(newTerms)) fail("terms.html contains obsolete paid-booking language");
@@ -170,7 +168,7 @@ if (fs.existsSync(path.join(ROOT, "investors.html"))) {
   fail("investors.html must not be published");
 }
 const privacy = fs.readFileSync(path.join(ROOT, "privacy.html"), "utf8");
-for (const svc of ["GitHub Pages", "Formspree", "Substack"]) {
+for (const svc of ["GitHub Pages", "Substack"]) {
   if (!privacy.includes(svc)) fail(`privacy.html does not list ${svc}`);
 }
 
