@@ -527,3 +527,4 @@ main>.language-principle h2+p+p+p+p{grid-row:5}
 
 /* Open letter: one readable column, paragraphs in their written order */
 main>.language-principle.letter .language-principle-inner{display:block;max-width:760px}
+main>.language-principle.letter h2{margin:0 0 24px}
