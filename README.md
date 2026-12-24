@@ -1,29 +1,32 @@
-# "Not Your Church" — Open Spiritual Community & Counseling
+# What Remains Sacred
 
-English static website for **"Not Your Church"**, hosted by Constantin Daniel Ziegler. Conversations are free at launch.
+**Where the soul still has room in the age of optimization.**
 
-**Live Website:** https://draghiciu75-svg.github.io/not-your-church/
+A thoughtful, open-minded editorial space exploring spirituality beyond dogma, the human search for meaning, art, beauty, and the things that make life matter.
 
-- Old `/ro/`, `/de/` and folder URLs redirect to the current English pages.
-- The contact form on `conversations.html` sends through Formspree.
-- `node scripts/build-i18n.mjs` regenerates `sitemap.xml`; add new pages to its list.
-- `site.js`, `visuals.*`, `legal.css` and `content/daily-posts.json` belong to the previous version and are no longer used.
+**Editorial motto:** We take the soul seriously — and our own certainty with a grain of salt.
 
-## Local Development & Verification
+## Short bio
+
+What Remains Sacred — Where the soul still has room in the age of optimization.
+
+Essays and conversations on spirituality, religion, philosophy, art, beauty, and the human experience. Serious questions, open minds, and a healthy sense of humor. No dogma. No guru routine. No need to pretend we have all the answers.
+
+## Editorial principle
+
+We should never make visitors feel that they must be religious, spiritual, intellectual, or even particularly optimistic to belong. Curiosity is enough.
+
+## Website
+
+https://draghiciu75-svg.github.io/not-your-church/
+
+## Development and verification
+
 ```bash
-# 1. Build articles and sitemap.xml
 node scripts/build-content.mjs
 node scripts/build-i18n.mjs
-
-# 2. Run automated link, SEO, font-privacy & accessibility checks
 node scripts/check-site.mjs
-
-# 3. Preview locally
 python3 -m http.server 8080
 ```
 
-## Editing Content
-Articles live in `content/articles/` (see `CONTENT-GUIDE.md`). Edit other HTML pages directly. If the contact form provider changes, update `privacy.html`.
-
-## License
-MIT — see [LICENSE](./LICENSE).
+The repository name and published URL remain unchanged for continuity. Existing articles, pages, and application links are retained.
