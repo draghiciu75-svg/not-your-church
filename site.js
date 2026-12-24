@@ -18,7 +18,7 @@ const ALL_LANGS = ["en", "ro", "de"];
 
   const TRANSLATIONS = {
     en: {
-      pageTitle: "\"Not Your Church\" — Honest conversations about faith and doubt",
+      pageTitle: "\"What Remains Sacred\" — Honest conversations about faith and doubt",
       pageDesc: "A judgment-free space for people who outgrew rigid religion but not their questions. Small online circles and one-on-one conversations with Constantin Daniel Ziegler, M.A. Theology.",
       navHow: "How it works",
       navAbout: "About",
@@ -27,7 +27,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       navContact: "Get in touch",
       heroEyebrow: "For seekers, doubters and the spiritually unaffiliated",
       heroTitle: "You outgrew the institution. <em>Not the questions.</em>",
-      heroLead: "\"Not Your Church\" is a calm, judgment-free space to talk honestly about faith, doubt and meaning — in small online circles or one-on-one, with a theologian who has spent two decades listening to people.",
+      heroLead: "\"What Remains Sacred\" is a calm, judgment-free space to talk honestly about faith, doubt and meaning — in small online circles or one-on-one, with a theologian who has spent two decades listening to people.",
       heroCtaPrimary: "Book a free intro call",
       heroCtaSecondary: "Try Not Your Bible Chat ↗",
       trust1: "<b>20+ years</b>pastoral conversations",
@@ -60,7 +60,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       aboutCred1: "M.A. Theology, Friedensau",
       aboutCred2: "20+ years pastoral work",
       aboutP1: "In our increasingly secularized society, I have met and continue to meet people who haven't lost their need for meaning — only their patience with institutions that offer neither satisfactory answers nor solutions.",
-      aboutP2: "\"Not Your Church\" is my answer to that: a place that takes people seriously with a smile on its face. You don't need to agree with me, believe what I believe, or stay any longer than is useful to you.",
+      aboutP2: "\"What Remains Sacred\" is my answer to that: a place that takes people seriously with a smile on its face. You don't need to agree with me, believe what I believe, or stay any longer than is useful to you.",
       aboutQuote: "“If an institution can't survive a good joke about itself, it probably takes itself far too seriously. Here we laugh at rigidity — while taking people seriously.”",
       dailyEyebrow: "Daily Devotional",
       dailyTitle: "Daily reflections",
@@ -94,7 +94,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       a1: "No. Circles include believers, former believers, agnostics and atheists. The only expectation is that you listen to others with the same respect you'd want.",
       q2: "Is this therapy?",
       a2: "No. These are spiritual and pastoral conversations, not psychotherapy or medical treatment. If you're dealing with a mental-health condition, please also work with a licensed professional. If you are in crisis in the US, call or text 988; in Europe, call 112.",
-      q3: "Why is it called \"Not Your Church\"?",
+      q3: "Why is it called \"What Remains Sacred\"?",
       a3: "Because it doesn't belong to any religion, doesn't tell you how to live, and you can leave anytime without anyone trying to win you back.",
       q4: "Is this satire, or do you actually care?",
       a4: "Both. We poke fun at institutions that take themselves too seriously, and we are completely serious about listening to people well.",
@@ -134,11 +134,11 @@ const ALL_LANGS = ["en", "ro", "de"];
       footTagline: "Honest conversations about faith and doubt.<br />Founded by Constantin Daniel Ziegler.",
       footFaq: "FAQ",
       footPrivacy: "Privacy",
-      footDisclaimer: "\"Not Your Church\" offers spiritual and pastoral conversation. It is not a licensed counseling, psychotherapy or medical service and does not diagnose or treat any condition. If you are in crisis, call or text 988 (US) or 112 (EU). © {year} Constantin Daniel Ziegler."
+      footDisclaimer: "\"What Remains Sacred\" offers spiritual and pastoral conversation. It is not a licensed counseling, psychotherapy or medical service and does not diagnose or treat any condition. If you are in crisis, call or text 988 (US) or 112 (EU). © {year} Constantin Daniel Ziegler."
     },
 
     ro: {
-      pageTitle: "\"Not Your Church\" — Conversații oneste despre credință și îndoială",
+      pageTitle: "\"What Remains Sacred\" — Conversații oneste despre credință și îndoială",
       pageDesc: "Un spațiu fără judecată pentru oamenii care au depășit religia rigidă, dar nu și întrebările. Cercuri online restrânse și conversații unu-la-unu cu Constantin Daniel Ziegler, M.A. Teologie.",
       navHow: "Cum funcționează",
       navAbout: "Despre",
@@ -147,7 +147,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       navContact: "Scrie-mi",
       heroEyebrow: "Pentru căutători, sceptici și cei neafiliați religios",
       heroTitle: "Ai depășit instituția. <em>Nu și întrebările.</em>",
-      heroLead: "\"Not Your Church\" este un spațiu calm, fără judecată, în care poți vorbi deschis despre credință, îndoială și sens — în cercuri online restrânse sau unu-la-unu, cu un teolog care ascultă oameni de peste două decenii.",
+      heroLead: "\"What Remains Sacred\" este un spațiu calm, fără judecată, în care poți vorbi deschis despre credință, îndoială și sens — în cercuri online restrânse sau unu-la-unu, cu un teolog care ascultă oameni de peste două decenii.",
       heroCtaPrimary: "Programează o discuție gratuită",
       heroCtaSecondary: "Încearcă Not Your Bible Chat ↗",
       trust1: "<b>20+ ani</b>conversații pastorale",
@@ -180,7 +180,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       aboutCred1: "M.A. Teologie, Friedensau",
       aboutCred2: "20+ ani de consiliere pastorală",
       aboutP1: "În societatea noastră tot mai secularizată am întâlnit și continui să întâlnesc oameni care nu și-au pierdut nevoia de sens — ci doar răbdarea față de instituțiile care nu oferă nici răspunsuri, nici soluții satisfăcătoare.",
-      aboutP2: "\"Not Your Church\" este răspunsul meu la asta: un loc care ia oamenii în serios cu zâmbetul pe buze. Nu trebuie să fii de acord cu mine, să crezi ce cred eu sau să rămâi mai mult decât îți este de folos.",
+      aboutP2: "\"What Remains Sacred\" este răspunsul meu la asta: un loc care ia oamenii în serios cu zâmbetul pe buze. Nu trebuie să fii de acord cu mine, să crezi ce cred eu sau să rămâi mai mult decât îți este de folos.",
       aboutQuote: "„Dacă o instituție nu poate supraviețui unei glume bune despre ea însăși, probabil se ia mult prea în serios. Aici râdem de rigiditate — dar luăm oamenii în serios.”",
       dailyEyebrow: "Devoțional zilnic",
       dailyTitle: "Rubrica zilnică",
@@ -214,7 +214,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       a1: "Nu. În cercuri participă credincioși, foști credincioși, agnostici și atei. Singura așteptare este să îi asculți pe ceilalți cu același respect pe care ți-l dorești și tu.",
       q2: "Este terapie?",
       a2: "Nu. Acestea sunt conversații spirituale și pastorale, nu psihoterapie sau tratament medical. Dacă te confrunți cu o problemă de sănătate mintală, te rog să lucrezi și cu un specialist autorizat. Dacă ești într-o situație de criză, sună la 112 (Europa) sau la 988 (SUA).",
-      q3: "De ce se numește \"Not Your Church\"?",
+      q3: "De ce se numește \"What Remains Sacred\"?",
       a3: "Pentru că nu aparține niciunei religii, nu îți dictează cum să trăiești și poți pleca oricând fără ca cineva să încerce să te convingă să revii.",
       q4: "E satiră sau chiar vă pasă?",
       a4: "Ambele. Facem haz de instituțiile care se iau prea în serios, dar suntem cât se poate de serioși când vine vorba să ascultăm cu adevărat oamenii.",
@@ -254,11 +254,11 @@ const ALL_LANGS = ["en", "ro", "de"];
       footTagline: "Conversații oneste despre credință și îndoială.<br />Fondat de Constantin Daniel Ziegler.",
       footFaq: "Întrebări",
       footPrivacy: "Confidențialitate",
-      footDisclaimer: "\"Not Your Church\" oferă conversații spirituale și pastorale. Nu reprezintă consiliere psihologică autorizată, psihoterapie sau servicii medicale și nu diagnostichează ori tratează afecțiuni. Dacă ești într-o situație de criză, sună la 112 (UE) sau 988 (SUA). © {year} Constantin Daniel Ziegler."
+      footDisclaimer: "\"What Remains Sacred\" oferă conversații spirituale și pastorale. Nu reprezintă consiliere psihologică autorizată, psihoterapie sau servicii medicale și nu diagnostichează ori tratează afecțiuni. Dacă ești într-o situație de criză, sună la 112 (UE) sau 988 (SUA). © {year} Constantin Daniel Ziegler."
     },
 
     de: {
-      pageTitle: "\"Not Your Church\" — Ehrliche Gespräche über Glaube und Zweifel",
+      pageTitle: "\"What Remains Sacred\" — Ehrliche Gespräche über Glaube und Zweifel",
       pageDesc: "Ein urteilsfreier Raum für Menschen, die aus starrer Religion herausgewachsen sind – nicht aber aus ihren Fragen. Kleine Online-Kreise und Einzelgespräche mit Constantin Daniel Ziegler, M.A. Theologie.",
       navHow: "So funktioniert's",
       navAbout: "Über mich",
@@ -267,7 +267,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       navContact: "Kontakt",
       heroEyebrow: "Für Suchende, Zweifelnde und konfessionsfreie Menschen",
       heroTitle: "Du bist aus der Institution herausgewachsen. <em>Nicht aus den Fragen.</em>",
-      heroLead: "\"Not Your Church\" ist ein ruhiger, urteilsfreier Raum, um ehrlich über Glaube, Zweifel und Sinn zu sprechen — in kleinen Online-Kreisen oder im Einzelgespräch, mit einem Theologen, der Menschen seit zwei Jahrzehnten zuhört.",
+      heroLead: "\"What Remains Sacred\" ist ein ruhiger, urteilsfreier Raum, um ehrlich über Glaube, Zweifel und Sinn zu sprechen — in kleinen Online-Kreisen oder im Einzelgespräch, mit einem Theologen, der Menschen seit zwei Jahrzehnten zuhört.",
       heroCtaPrimary: "Kostenloses Kennenlerngespräch",
       heroCtaSecondary: "Not Your Bible Chat testen ↗",
       trust1: "<b>20+ Jahre</b>Seelsorge &amp; Gespräche",
@@ -300,7 +300,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       aboutCred1: "M.A. Theologie, Friedensau",
       aboutCred2: "20+ Jahre Seelsorge",
       aboutP1: "In unserer zunehmend säkularisierten Gesellschaft bin ich immer wieder Menschen begegnet — und begegne ihnen weiterhin —, die nicht ihre Sehnsucht nach Sinn verloren haben, sondern nur die Geduld mit Institutionen, die weder zufriedenstellende Antworten noch Lösungen bieten.",
-      aboutP2: "\"Not Your Church\" ist meine Antwort darauf: ein Ort, der Menschen ernst nimmt — mit einem Lächeln auf den Lippen. Du musst nicht meiner Meinung sein, nicht glauben, was ich glaube, und nicht länger bleiben, als es dir gut tut.",
+      aboutP2: "\"What Remains Sacred\" ist meine Antwort darauf: ein Ort, der Menschen ernst nimmt — mit einem Lächeln auf den Lippen. Du musst nicht meiner Meinung sein, nicht glauben, was ich glaube, und nicht länger bleiben, als es dir gut tut.",
       aboutQuote: "„Wenn eine Institution einen guten Witz über sich selbst nicht aushält, nimmt sie sich wahrscheinlich viel zu ernst. Hier lachen wir über Starrheit — und nehmen Menschen ernst.“",
       dailyEyebrow: "Täglicher Impuls",
       dailyTitle: "Tägliche Kolumne",
@@ -334,7 +334,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       a1: "Nein. In den Kreisen treffen sich Gläubige, ehemalige Gläubige, Agnostiker und Atheisten. Die einzige Erwartung ist, anderen mit dem gleichen Respekt zuzuhören, den du dir selbst wünschst.",
       q2: "Ist das eine Therapie?",
       a2: "Nein. Dies sind spirituelle und seelsorgerliche Gespräche, keine Psychotherapie und keine medizinische Behandlung. Wenn du mit einer psychischen Erkrankung kämpfst, wende dich bitte auch an approbierte Fachkräfte. In einer akuten Krise erreichst du in Europa die 112 (TelefonSeelsorge in Deutschland: 0800 111 0 111) und in den USA die 988.",
-      q3: "Warum heißt es \"Not Your Church\"?",
+      q3: "Warum heißt es \"What Remains Sacred\"?",
       a3: "Weil es keiner Religion angehört, dir nicht vorschreibt, wie du leben sollst, und du jederzeit gehen kannst, ohne dass jemand versucht, dich zurückzuholen.",
       q4: "Ist das Satire, oder meint ihr das wirklich ernst?",
       a4: "Beides. Wir nehmen Institutionen aufs Korn, die sich selbst zu ernst nehmen — und meinen es vollkommen ernst damit, Menschen gut zuzuhören.",
@@ -374,7 +374,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       footTagline: "Ehrliche Gespräche über Glaube und Zweifel.<br />Gegründet von Constantin Daniel Ziegler.",
       footFaq: "FAQ",
       footPrivacy: "Datenschutz",
-      footDisclaimer: "\"Not Your Church\" bietet spirituelle und seelsorgerliche Gespräche an. Es handelt sich nicht um zugelassene psychologische Beratung, Psychotherapie oder medizinische Behandlung und es werden keine Diagnosen oder Therapien gestellt. In einer Krise wende dich an die 112 (EU) oder 988 (USA). © {year} Constantin Daniel Ziegler."
+      footDisclaimer: "\"What Remains Sacred\" bietet spirituelle und seelsorgerliche Gespräche an. Es handelt sich nicht um zugelassene psychologische Beratung, Psychotherapie oder medizinische Behandlung und es werden keine Diagnosen oder Therapien gestellt. In einer Krise wende dich an die 112 (EU) oder 988 (USA). © {year} Constantin Daniel Ziegler."
     }
   };
 
@@ -513,7 +513,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       const data = await res.json();
       sharedFilePosts = Array.isArray(data.posts) ? data.posts : [];
     } catch (err) {
-      console.warn("[“Not Your Church”] Could not load content/daily-posts.json", err);
+      console.warn("[“What Remains Sacred”] Could not load content/daily-posts.json", err);
       sharedFilePosts = [];
     }
     renderDailyPosts();
@@ -769,7 +769,7 @@ const ALL_LANGS = ["en", "ro", "de"];
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
-            _subject: `"“Not Your Church”" — Newsletter signup (${currentLang.toUpperCase()})`,
+            _subject: `"“What Remains Sacred”" — Newsletter signup (${currentLang.toUpperCase()})`,
             email,
             language: currentLang.toUpperCase(),
             source: "Newsletter box",
@@ -782,7 +782,7 @@ const ALL_LANGS = ["en", "ro", "de"];
         status.classList.add("success");
         status.textContent = t.nlSuccess;
       } catch (err) {
-        console.error("[“Not Your Church” newsletter]", err);
+        console.error("[“What Remains Sacred” newsletter]", err);
         status.classList.add("error");
         status.textContent = t.nlError;
       } finally {
@@ -827,7 +827,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       const interestLabel = TRANSLATIONS.en.interests[interestKey] || interestKey;
       const timezone = $("connectZone").value;
       const message = $("connectMessage").value.trim();
-      const subject = `"“Not Your Church”" — New inquiry (${timezone} · ${currentLang.toUpperCase()})`;
+      const subject = `"“What Remains Sacred”" — New inquiry (${timezone} · ${currentLang.toUpperCase()})`;
 
       if (!FORMSPREE_ENDPOINT) throw new Error("Formspree endpoint not configured");
       const res = await fetch(FORMSPREE_ENDPOINT, {
@@ -854,7 +854,7 @@ const ALL_LANGS = ["en", "ro", "de"];
       status.classList.add("success");
       status.textContent = t.formSuccess;
     } catch (err) {
-      console.error("[“Not Your Church” contact form]", err);
+      console.error("[“What Remains Sacred” contact form]", err);
       status.classList.add("error");
       status.textContent = t.formError;
     } finally {
