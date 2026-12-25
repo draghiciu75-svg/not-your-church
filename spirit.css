@@ -532,3 +532,11 @@ main>.language-principle.letter h2{margin:0 0 24px}
 .photo-banner{max-width:1180px;margin:56px auto;padding:0 20px}.photo-banner img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 20px 50px #0712182e}
 .button-ghost{border-color:#ffffffb3;color:#fff}.button-ghost:hover{background:#ffffff1f}
 .photo-banner.photo-banner-wide{max-width:none;width:100%;padding:0;margin:40px 0}.photo-banner-wide img{border-radius:0}
+/* Page intro: warm, light, and fading into the page background */
+.page-intro{background:linear-gradient(180deg,#e8e0d0 0%,#efeade 55%,var(--paper) 100%);color:var(--ink)}
+.page-intro h1{color:var(--green)}
+.page-intro .eyebrow{color:var(--gold-ink,#7d5729)}
+.page-intro p:last-child{color:#44544d}
+.page-intro a:not(.button){color:var(--green)}
+.page-intro :focus-visible{outline-color:var(--green)}
+.page-intro + .section-pad,main > .page-intro + section{background-color:var(--paper)}
