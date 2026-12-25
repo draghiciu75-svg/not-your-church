@@ -17,6 +17,7 @@ const PAGES = [
   { file: "perspectives.html", freq: "weekly", prio: "0.8" },
   { file: "about.html", freq: "monthly", prio: "0.7" },
   { file: "conversations.html", freq: "monthly", prio: "0.7" },
+  { file: "personal-conversations.html", freq: "monthly", prio: "0.6" },
   { file: "faq.html", freq: "monthly", prio: "0.6" },
   { file: "christianity-bible.html", freq: "weekly", prio: "0.75" },
   { file: "world-religions.html", freq: "weekly", prio: "0.75" },
