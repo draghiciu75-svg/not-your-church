@@ -1,4 +1,4 @@
-# “Not Your Church” — launch, monetisation and app roadmap
+# “What Remains Sacred” — launch, monetisation and app roadmap
 
 Updated: 22 December 2026
 

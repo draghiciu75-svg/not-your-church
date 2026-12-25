@@ -8,6 +8,6 @@ You can join a family tradition without pretending to believe everything behind 
 
 Respect means allowing another person to be sincere and different — and expecting the same in return.
 
-“Not Your Church”. Mutual respect, without pretending.
+“What Remains Sacred”. Mutual respect, without pretending.
 
-Find the full reflection on “Not Your Church”.
+Find the full reflection on “What Remains Sacred”.

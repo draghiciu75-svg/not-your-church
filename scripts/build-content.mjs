@@ -65,11 +65,11 @@ ${MARK}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#142d27">
-<title>${esc(title)} | Not Your Church</title>
+<title>${esc(title)} | What Remains Sacred</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${BASE}${file}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Not Your Church">
+<meta property="og:site_name" content="What Remains Sacred">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${BASE}${file}">
@@ -110,7 +110,7 @@ ${footer}`;
 ${others ? `<section class="related-reading"><div class="shell"><p class="eyebrow">You may also be asking</p><h2>Keep exploring</h2><div class="related-grid">${others}</div></div></section>` : ""}`));
   }
 
-  write("articles.html", page("articles.html", "Articles", "Reflections on faith, doubt, meaning and living with mutual respect.", `${intro("Not Your Church", "Articles", "Reflections on faith, doubt, meaning and living with mutual respect.")}
+  write("articles.html", page("articles.html", "Articles", "Reflections on faith, doubt, meaning and living with mutual respect.", `${intro("What Remains Sacred", "Articles", "Reflections on faith, doubt, meaning and living with mutual respect.")}
 <section class="section-pad"><div class="shell"><div class="related-grid">${articles.map(related).join("")}</div></div></section>`));
 
   const index = path.join(ROOT, "index.html");

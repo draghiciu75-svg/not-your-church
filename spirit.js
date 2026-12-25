@@ -112,7 +112,7 @@ document.documentElement.classList.add("js");
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js").catch(error => {
-      console.warn("“Not Your Church” offline support could not be registered:", error);
+      console.warn("“What Remains Sacred” offline support could not be registered:", error);
     });
   });
 }

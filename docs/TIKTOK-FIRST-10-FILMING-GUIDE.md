@@ -1,12 +1,12 @@
-# “Not Your Church” — TikTok Profile & First 10 Videos
+# “What Remains Sacred” — TikTok Profile & First 10 Videos
 _Last updated: 22 December 2026_
 
-This is the practical filming and publishing pack for the first “Not Your Church” TikTok series. The audience is primarily English-speaking, with an initial focus on the United States.
+This is the practical filming and publishing pack for the first “What Remains Sacred” TikTok series. The audience is primarily English-speaking, with an initial focus on the United States.
 
 ## 1. Profile setup
 
 **Display name**  
-“Not Your Church” | Food for Your Soul
+“What Remains Sacred” | Food for Your Soul
 
 **Suggested username**  
 Use `@notyourchurch` if available. If unavailable, try `@notyourchurch.community` or `@notyourchurchofficial`. Check availability in TikTok before choosing; these are suggestions, not verified handles.
@@ -20,7 +20,7 @@ https://draghiciu75-svg.github.io/not-your-church/tiktok.html
 Use the website field if it is available on the account. TikTok account type, region and eligibility can affect whether a clickable website link is offered. Do not put a plain URL in the bio and assume it will be clickable.
 
 **Profile image**  
-Use the existing “Not Your Church” brand mark, not a tiny photograph with unreadable detail. Keep the dark-green and muted-gold identity consistent with the website.
+Use the existing “What Remains Sacred” brand mark, not a tiny photograph with unreadable detail. Keep the dark-green and muted-gold identity consistent with the website.
 
 **Pinned videos after launch**  
 Pin Video 1 (the audience problem), Video 5 (the brand's humour), and Video 10 (the invitation). Pin only after all three are published.
@@ -69,7 +69,7 @@ The scripts are in the companion planning document / conversation. These directi
 - **Emphasis:** “simply because they're human” and “when nobody is keeping score”.
 - **Pause:** after each of the three questions.
 - **End overlay:** “Goodness shouldn't need a surveillance system.”
-- **CTA:** “More honest questions at “Not Your Church”. Link in bio.”
+- **CTA:** “More honest questions at “What Remains Sacred”. Link in bio.”
 
 ### Video 4 — You Don't Have to Replace Your Religion
 - **Opening overlay:** “What if you don't need a new religion?”
@@ -105,7 +105,7 @@ The scripts are in the companion planning document / conversation. These directi
 - **Emphasis:** “God”, “the Universe”, “nature”, “a word is not a password”.
 - **Pause:** after “Maybe you don't call it anything.”
 - **End overlay:** “Bring your own language.”
-- **CTA:** “At “Not Your Church”, you can bring your own language. Link in bio.”
+- **CTA:** “At “What Remains Sacred”, you can bring your own language. Link in bio.”
 
 ### Video 8 — The Human Ego Has a PR Department
 - **Opening overlay:** “Your ego has a better PR department than most corporations.”
@@ -132,7 +132,7 @@ The scripts are in the companion planning document / conversation. These directi
 - **Emphasis:** “Maybe you've left a church”, “Maybe you still believe”, “No sermons. No judgement.”
 - **Pause:** before the final invitation.
 - **End overlay:** “Still searching? Good. That's the whole point.”
-- **CTA:** “Visit “Not Your Church”. Subscribe to the free newsletter or start a conversation. Link in bio.”
+- **CTA:** “Visit “What Remains Sacred”. Subscribe to the free newsletter or start a conversation. Link in bio.”
 
 ## 4. Publishing order
 

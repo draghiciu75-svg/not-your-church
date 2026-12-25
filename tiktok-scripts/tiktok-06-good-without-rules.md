@@ -10,6 +10,6 @@ Try asking: “Who might be helped or hurt by what I do?”
 
 Conscience and kindness are human work.
 
-“Not Your Church”. Humanity first.
+“What Remains Sacred”. Humanity first.
 
-Find the full reflection on “Not Your Church”.
+Find the full reflection on “What Remains Sacred”.

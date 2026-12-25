@@ -10,6 +10,6 @@ A pause is not an answer — but it can be a healthy place to begin.
 
 You do not owe anyone a finished explanation of your inner life.
 
-“Not Your Church”. Doubt out loud. Stay human.
+“What Remains Sacred”. Doubt out loud. Stay human.
 
-Find the full reflection on “Not Your Church”.
+Find the full reflection on “What Remains Sacred”.

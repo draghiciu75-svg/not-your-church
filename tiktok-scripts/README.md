@@ -1,6 +1,6 @@
-# Not Your Church — TikTok video scripts
+# What Remains Sacred — TikTok video scripts
 
-These ten English scripts are adapted from the live Not Your Church articles and themes. They are written for short vertical videos, with one hook heading and short narration paragraphs.
+These ten English scripts are adapted from the live What Remains Sacred articles and themes. They are written for short vertical videos, with one hook heading and short narration paragraphs.
 
 ## Generate the videos on a Mac
 
