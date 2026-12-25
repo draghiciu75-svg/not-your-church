@@ -543,3 +543,11 @@ main>.language-principle.letter h2{margin:0 0 24px}
 
 /* Compact variant for long page titles */
 .page-intro h1.page-title-compact{font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.25;letter-spacing:-.02em}
+
+/* About page: two editorial photos */
+.about-gallery{padding:0 0 24px}
+.about-gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-gallery-grid figure{margin:0}
+.about-gallery-grid img{display:block;width:100%;height:auto;border-radius:14px}
+.about-gallery-grid figcaption{margin-top:8px;font-size:.85rem;color:#44544d}
+@media (max-width:640px){.about-gallery-grid{grid-template-columns:1fr}}
