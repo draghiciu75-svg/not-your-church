@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script defer src="./analytics.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#142d27">
@@ -14,13 +13,17 @@
 <meta property="og:description" content="I’m Constantin. I studied theology, kept asking questions and built a space where your dignity doesn’t depend on what you believe.">
 <meta property="og:url" content="https://draghiciu75-svg.github.io/not-your-church/about.html">
 <meta property="og:image" content="https://draghiciu75-svg.github.io/not-your-church/pastor.webp">
-<meta property="og:image:width" content="1452">
-<meta property="og:image:height" content="1083">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="895">
+<meta property="og:image:alt" content="Constantin Daniel Ziegler, founder of “What Remains Sacred”">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="./site.css?v=20261225-q1">
 <link rel="stylesheet" href="./spirit.css">
+<script defer src="./analytics.js"></script>
 <script defer src="./spirit.js"></script>
 <script type="application/ld+json">
 {
@@ -29,6 +32,7 @@
   "@id": "https://draghiciu75-svg.github.io/not-your-church/#founder",
   "name": "Constantin Daniel Ziegler",
   "url": "https://draghiciu75-svg.github.io/not-your-church/about.html",
+  "image": "https://draghiciu75-svg.github.io/not-your-church/pastor.webp",
   "jobTitle": "Founder and conversation host",
   "description": "Theology graduate and community builder, creating space for thoughtful conversations about spirituality, faith, doubt and meaning.",
   "affiliation": {
@@ -37,39 +41,67 @@
     "url": "https://draghiciu75-svg.github.io/not-your-church/"
   },
   "sameAs": [
+    "https://dandraghiciu.substack.com/",
     "https://www.instagram.com/dancos.1/",
     "https://x.com/danielc93591801"
   ]
 }
 </script>
 <style>
-/* Warm, light closing panel that blends with the sections above and below */
-.about-human.about-human{background:linear-gradient(180deg,#fffef9 0%,#f3ecdf 45%,#f3ecdf 70%,#fff3df 100%);color:var(--green)}
-.about-human .about-human-inner h2{color:var(--green)}
-.about-human .about-human-inner>p:not(.eyebrow){color:#3d4a45}
-.about-human .eyebrow{color:#7a5a2c}
-.about-human .button{background:var(--green);color:#fff;border-color:var(--green)}
-.about-human :focus-visible{outline-color:var(--green)}
-.about-principles article p+p{margin-top:1em}
+/* Page-scoped fixes: aligned gallery frames, landscape portrait crop, warm closing panel */
+.about-gallery-grid img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.about-photo-wrap img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.about-principles article p + p {
+  margin-top: 1em;
+}
+main > .about-human {
+  background: linear-gradient(180deg, #fffef9 0%, #f3ecdf 45%, #f3ecdf 70%, #fff3df 100%);
+  color: var(--green);
+}
+main > .about-human .about-human-inner h2 {
+  color: var(--green);
+}
+main > .about-human .about-human-inner > p:not(.eyebrow) {
+  color: #3d4a45;
+}
+main > .about-human .eyebrow {
+  color: #7a5a2c;
+}
+main > .about-human .button {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+main > .about-human :focus-visible {
+  outline-color: var(--green);
+}
 </style>
 </head>
 <body><a class="skip-link" href="#main">Skip to content</a><div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="./index.html" aria-label="“What Remains Sacred” home">“WHAT REMAINS SACRED”</a><button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button><nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./spirit-without-borders.html">Spirit Without Borders</a><a href="./explore.html">Explore</a><a href="./perspectives.html">Perspectives</a><a aria-current="page" href="./about.html">About</a><a href="./app.html">Get the app</a><a class="nav-cta" href="./conversations.html">Let’s talk</a></nav></div></header><main id="main" tabindex="-1">
-  <div class="page-intro">
+  <section class="page-intro">
     <div class="shell">
       <p class="eyebrow">The person behind the project</p>
       <h1 class="page-title-compact">Not a pulpit. A kitchen table. Fewer echoes, no marble steps, and anyone who tries to deliver a monologue is politely asked to sit down and pass the salt.</h1>
       <p>I started What Remains Sacred because you should be able to ask life’s biggest questions without being judged, recruited, or handed a ready-made answer designed for people considerably less complicated than we are.</p>
     </div>
-  </div>
+  </section>
 
   <section class="about-gallery" aria-label="A kitchen table and big questions">
     <div class="shell about-gallery-grid">
       <figure>
-        <img src="./img/editorial/coffee.webp" width="1000" height="667" alt="Coffee ready for an unhurried conversation" loading="lazy">
+        <img src="./img/editorial/coffee.webp" width="1000" height="667" alt="Coffee ready for an unhurried conversation" decoding="async">
         <figcaption>Not a pulpit. A kitchen table.</figcaption>
       </figure>
       <figure>
-        <img src="./img/editorial/big-questions.webp" width="1672" height="941" alt="People looking up at the evening sky: ask big questions and remember that even the universe has a sense of humor" loading="lazy">
+        <img src="./img/editorial/big-questions.webp" width="1672" height="941" alt="People looking up at the evening sky: ask big questions and remember that even the universe has a sense of humor" decoding="async">
         <figcaption>Ask life’s biggest questions.</figcaption>
       </figure>
     </div>
@@ -78,7 +110,7 @@
   <section class="about-section section-pad" id="about">
     <div class="shell about-layout">
       <div class="about-photo-wrap">
-        <img width="1452" height="1083" src="./pastor.webp" alt="Constantin Daniel Ziegler, founder of “What Remains Sacred”" loading="lazy">
+        <img width="1200" height="895" src="./pastor.webp" alt="Constantin Daniel Ziegler, founder of “What Remains Sacred”" loading="lazy" decoding="async">
         <span class="photo-caption">Constantin Daniel Ziegler · Founder</span>
       </div>
       <div class="about-copy">
@@ -98,7 +130,7 @@
     </div>
   </section>
 
-  <figure class="photo-banner"><img width="1672" height="941" src="./img/editorial/together.webp" alt="Friends and a golden retriever on a hilltop at sunset: ask big questions, laugh at life’s absurdities, enjoy the beautiful things, embrace our differences" loading="lazy"></figure>
+  <figure class="photo-banner"><img width="1672" height="941" src="./img/editorial/together.webp" alt="Friends and a golden retriever on a hilltop at sunset: ask big questions, laugh at life’s absurdities, enjoy the beautiful things, embrace our differences" loading="lazy" decoding="async"></figure>
   <section class="about-story section-pad">
     <div class="shell about-story-grid">
       <div>
@@ -135,7 +167,7 @@
       <h2>There is a person on the other side.</h2>
       <p>When you write through the Conversations page, you’re writing to me. Technology may help me stay organized. It doesn’t get to do the listening.</p>
       <p>Conversations are free at launch. Bring a question, a story, a disagreement or a thought you’ve been carrying around.</p>
-      <a class="button button-light" href="./conversations.html">Let's talk <span aria-hidden="true">↗</span></a>
+      <a class="button" href="./conversations.html">Let's talk <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -145,5 +177,5 @@
 <section class="values-band" aria-labelledby="values-title"><div class="shell"><h2 class="values-title" id="values-title">Core Values</h2><div class="values-row"><div><h3>Humanity first</h3><p>Basic human dignity is non-negotiable. No belief system required, no fine print attached.</p></div><div><h3>Tolerance</h3><p>Believer, doubter, or non-believer—all are welcome.</p></div><div><h3>Mutual respect</h3><p>I’ll share what I believe, and then—brace yourself—I’ll actually listen to what you believe.</p></div></div></div></section>
 
 <section class="fine-print section-pad"><div class="shell"><div class="section-heading"><div><p class="eyebrow">The fine print</p><h2>Honest<br><em>Disclaimers</em></h2></div><p>A bit of perspective helps—especially when talking about the meaning of life, humanity’s favorite centuries-old dinner-table debate. Before we dive in, here’s the honest fine print on me:</p></div><ul class="fine-list"><li><strong>I don’t have all the answers.</strong> Fortunately, that puts me on remarkably equal footing with everyone who claims they do.</li><li><strong>I studied theology.</strong> Contrary to what the title suggests, the degree didn’t come with a direct hotline to the universe—just sharper questions, heavier books, longer silences, and the occasional opportunity to say “it’s complicated” with tremendous scholarly authority.</li><li><strong>No miracles on the menu—</strong>just someone who lets you finish a thought without interrupting. In today’s world, some call that close enough.</li><li><strong>You’re always welcome to disagree.</strong> I may even thank you for challenging me—once my pride has quietly filed an appeal, lost on a technicality, and remembered that I personally invited you to do this.</li></ul><p class="fine-more">More in this spirit: <a href="./religion-start-up-and-ego.html">The Stone Age Start-Up and the Eternal Ego</a> · <a href="./hunger-strike-of-the-soul.html">Don’t Go on a Hunger Strike Over a Waiter</a></p></div></section>
-<p class="guiding-thought"><span data-gl="en">Religion began when lips learned to speak; spirituality began when silence learned to shine — and the universe listened.</span></p>
-</main><aside class="guiding-band" aria-label="Guiding thought"><div class="shell why-short"><p><strong>Why this project</strong> To bring the life of the soul back into the conversation—and to make room for a welcoming table where every person is valued as they are, never treated as a problem to fix. Because without the life of the soul, no life is lived to the full.</p><a href="./index.html#why-project">Read more <span aria-hidden="true">→</span></a></div><div class="shell"><p><strong>Don’t blame the game for the brawl.</strong> The game doesn’t throw the punch. Neither does a prayer. People do—and people can choose differently.</p><a href="./perspectives.html#guiding-thought">The thought behind this site <span aria-hidden="true">→</span></a></div></aside><footer class="site-footer"><div class="shell footer-main"><div><a class="brand brand-footer" href="./index.html">“WHAT REMAINS SACRED”</a><p>Humanity. Spirituality. Freedom.</p><p class="footer-tagline">Many paths. One humanity.</p></div><div class="footer-links"><a href="./spirit-without-borders.html">Spirit Without Borders</a><a href="./explore.html">Explore</a><a href="./perspectives.html">Perspectives</a><a href="./about.html">About</a><a href="./thoughts.html">Thought of the day</a><a href="./articles.html">Articles</a><a href="./conversations.html">Conversations</a><a href="./tiktok.html?utm_source=website&amp;utm_medium=footer&amp;utm_campaign=discover_feed">Short videos, swipe to browse →</a></div><div class="footer-links"><a href="https://dandraghiciu.substack.com/" target="_blank" rel="noopener noreferrer">Substack <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/dancos.1/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a><a href="https://x.com/danielc93591801" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./faq.html">FAQ</a><a href="mailto:11constantindan@gmail.com">Email</a></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> “What Remains Sacred”. All rights reserved. Most answers still pending.</span><span>Independent. Human-led. Open to honest questions—and the occasional excellent coffee.</span></div></footer></body></html>
+<p class="guiding-thought shell"><span data-gl="en">Religion began when lips learned to speak; spirituality began when silence learned to shine — and the universe listened.</span></p>
+</main><aside class="guiding-band" aria-label="Guiding thought"><div class="shell why-short"><p><strong>Why this project</strong> To bring the life of the soul back into the conversation—and to make room for a welcoming table where every person is valued as they are, never treated as a problem to fix. Because without the life of the soul, no life is lived to the full.</p><a href="./index.html#why-project">Read more <span aria-hidden="true">→</span></a></div><div class="shell"><p><strong>Don’t blame the game for the brawl.</strong> The game doesn’t throw the punch. Neither does a prayer. People do—and people can choose differently.</p><a href="./perspectives.html#guiding-thought">The thought behind this site <span aria-hidden="true">→</span></a></div></aside><footer class="site-footer"><div class="shell footer-main"><div><a class="brand brand-footer" href="./index.html">“WHAT REMAINS SACRED”</a><p>Humanity. Spirituality. Freedom.</p><p class="footer-tagline">Many paths. One humanity.</p></div><div class="footer-links"><a href="./spirit-without-borders.html">Spirit Without Borders</a><a href="./explore.html">Explore</a><a href="./perspectives.html">Perspectives</a><a aria-current="page" href="./about.html">About</a><a href="./thoughts.html">Thought of the day</a><a href="./articles.html">Articles</a><a href="./conversations.html">Conversations</a><a href="./tiktok.html?utm_source=website&amp;utm_medium=footer&amp;utm_campaign=discover_feed">Short videos, swipe to browse →</a></div><div class="footer-links"><a href="https://dandraghiciu.substack.com/" target="_blank" rel="noopener noreferrer">Substack <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/dancos.1/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a><a href="https://x.com/danielc93591801" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./faq.html">FAQ</a><a href="mailto:11constantindan@gmail.com">Email</a></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> “What Remains Sacred”. All rights reserved. Most answers still pending.</span><span>Independent. Human-led. Open to honest questions—and the occasional excellent coffee.</span></div></footer></body></html>
