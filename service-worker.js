@@ -1,5 +1,5 @@
-const CACHE_NAME = "not-your-church-pwa-v50";
-const APP_SHELL = ["./", "./index.html", "./app.html", "./site.css", "./spirit.css", "./spirit.js", "./favicon.svg", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-512-maskable.png", "./icons/apple-touch-icon.png"];
+const CACHE_NAME = "not-your-church-pwa-v51";
+const APP_SHELL = ["./", "./index.html", "./app.html", "./site.css", "./spirit.css", "./spirit.js", "./analytics.js", "./favicon.svg", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-512-maskable.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
