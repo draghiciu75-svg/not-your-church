@@ -8,7 +8,7 @@ Updated: 22 December 2026
 - The website is a static GitHub Pages site with a CMS-powered article library.
 - Dedicated 192px, 512px, maskable and Apple home-screen PNG icons have now been generated and committed.
 - A Progressive Web App foundation exists (`manifest.webmanifest`, `service-worker.js`, `app.html`). This is not yet a native Play Store or App Store release.
-- The site currently has no payment processor or analytics tracker enabled.
+- The site currently has no payment processor enabled. Consent-based Google Analytics (Consent Mode, default denied) is enabled since 25 December 2026; no analytics data is sent before the visitor accepts.
 
 ## 1. Quality assurance
 Before every public launch:
@@ -31,7 +31,7 @@ Nothing is sold on the site and no payment is requested. Articles, thoughts and 
 - Maintain the existing editorial voice: thoughtful, inclusive, self-aware and lightly humorous; no preaching or caricaturing religion.
 - Publish useful, original articles with clear titles, excerpts, canonical URLs and internal links.
 - Submit `sitemap.xml` in Google Search Console and inspect indexing/coverage. Re-submit after meaningful content changes.
-- Use GA4 only after a measurement ID is supplied and the privacy/cookie approach is updated. Prefer consent-aware, minimal analytics. Do not silently add tracking.
+- GA4 is connected with Consent Mode (measurement ID G-SDRSKB75TZ, default denied); the consent banner and the privacy notice are in place. Prefer consent-aware, minimal analytics. Do not silently add tracking or other analytics services without updating the privacy notice.
 - Use newsletter sign-up through the existing Substack page. Do not create a second email list without a clear consent flow.
 
 ## 5. Accounts and secrets still needed

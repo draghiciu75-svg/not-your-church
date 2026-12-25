@@ -23,7 +23,7 @@ const fail = (msg) => {
 const pass = (msg) => console.log(`  [PASS] ${msg}`);
 
 // 1. JS syntax checks
-for (const jsFile of ["spirit.js", "article-library.js", "service-worker.js", "scripts/build-content.mjs", "scripts/build-i18n.mjs"]) {
+for (const jsFile of ["spirit.js", "article-library.js", "service-worker.js", "analytics.js", "scripts/build-content.mjs", "scripts/build-i18n.mjs"]) {
   try {
     execFileSync(process.execPath, ["--check", path.join(ROOT, jsFile)], { stdio: "pipe" });
   } catch (e) {
@@ -168,7 +168,7 @@ if (fs.existsSync(path.join(ROOT, "investors.html"))) {
   fail("investors.html must not be published");
 }
 const privacy = fs.readFileSync(path.join(ROOT, "privacy.html"), "utf8");
-for (const svc of ["GitHub Pages", "Substack"]) {
+for (const svc of ["GitHub Pages", "Substack", "Google Analytics"]) {
   if (!privacy.includes(svc)) fail(`privacy.html does not list ${svc}`);
 }
 

@@ -82,6 +82,7 @@ ${MARK}
 <link rel="stylesheet" href="./site.css">
 <link rel="stylesheet" href="./spirit.css">
 <script defer src="./spirit.js"></script>
+<script defer src="./analytics.js"></script>
 </head>
 ${header}<main id="main" tabindex="-1">
 ${main}
