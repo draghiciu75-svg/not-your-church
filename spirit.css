@@ -540,3 +540,6 @@ main>.language-principle.letter h2{margin:0 0 24px}
 .page-intro a:not(.button){color:var(--green)}
 .page-intro :focus-visible{outline-color:var(--green)}
 .page-intro + .section-pad,main > .page-intro + section{background-color:var(--paper)}
+
+/* Compact variant for long page titles */
+.page-intro h1.page-title-compact{font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.25;letter-spacing:-.02em}
