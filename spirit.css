@@ -531,3 +531,4 @@ main>.language-principle.letter h2{margin:0 0 24px}
 
 .photo-banner{max-width:1180px;margin:56px auto;padding:0 20px}.photo-banner img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 20px 50px #0712182e}
 .button-ghost{border-color:#ffffffb3;color:#fff}.button-ghost:hover{background:#ffffff1f}
+.photo-banner.photo-banner-wide{max-width:none;width:100%;padding:0;margin:40px 0}.photo-banner-wide img{border-radius:0}
