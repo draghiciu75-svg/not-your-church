@@ -542,7 +542,7 @@ main>.language-principle.letter h2{margin:0 0 24px}
 .page-intro + .section-pad,main > .page-intro + section{background-color:var(--paper)}
 
 /* Compact variant for long page titles */
-.page-intro h1.page-title-compact{font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.25;letter-spacing:-.02em}
+.page-intro h1.page-title-compact{font-size:clamp(1.25rem,2vw,1.65rem);font-weight:500;line-height:1.38;letter-spacing:-.01em;max-width:760px}
 
 /* About page: two editorial photos */
 .about-gallery{padding:0 0 24px}
