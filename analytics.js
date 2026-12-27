@@ -150,7 +150,7 @@
     var button = document.createElement("button");
     button.type = "button";
     button.textContent = labels[pageLanguage()];
-    button.style.cssText = "background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left";
+    button.style.cssText = "display:block;background:none;border:0;padding:7px 0;color:#ffffffb8;font:inherit;font-size:.8rem;cursor:pointer;text-align:left";
     button.addEventListener("click", function () {
       if (!document.getElementById("analyticsBanner")) showBanner();
     });
