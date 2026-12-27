@@ -59,6 +59,38 @@
 </style>
 
 <style>
+/* Typography: expressive editorial headings, calm readable body copy. */
+.spirit-page{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.spirit-page h1,.spirit-page h2,.spirit-page h3,
+.spirit-page .meaning-heading h2,.spirit-page .meaning-card h3,
+.spirit-page .meaning-bridge h3,.spirit-page .humour-card h3{
+  font-family:"Fraunces",Georgia,serif;
+  font-weight:550;
+  letter-spacing:-.025em;
+  text-wrap:pretty;
+}
+.spirit-page .page-intro h1{font-size:clamp(3.1rem,7.2vw,6.4rem);line-height:1.02;letter-spacing:-.04em;font-weight:600}
+.spirit-page .page-intro p:last-child,
+.spirit-page .intro-large,.spirit-page .intro-copy,
+.spirit-page .meaning-card p,.spirit-page .meaning-bridge p,
+.spirit-page .humour-card p,.spirit-page .invitation-panel p{
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:1.025rem;
+  font-weight:400;
+  line-height:1.82;
+  letter-spacing:-.012em;
+}
+.spirit-page .meaning-heading h2{font-size:clamp(2.35rem,5vw,4.15rem);line-height:1.08;font-weight:580}
+.spirit-page .meaning-card h3{font-size:clamp(1.8rem,2.7vw,2.35rem);line-height:1.12}
+.spirit-page .meaning-bridge h3{font-size:clamp(2rem,3.8vw,3rem);line-height:1.08}
+.spirit-page .humour-card h3{font-size:1.35rem;font-weight:600}
+.spirit-page .eyebrow,.spirit-page .card-kicker{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;letter-spacing:.13em}
+.spirit-page em{font-family:"Fraunces",Georgia,serif;font-weight:500}
+@media(max-width:700px){
+ .spirit-page .page-intro h1{font-size:clamp(2.7rem,12vw,4.1rem)}
+ .spirit-page .meaning-heading h2{font-size:clamp(2.15rem,9vw,3.2rem)}
+ .spirit-page .page-intro p:last-child,.spirit-page .intro-large,.spirit-page .intro-copy,.spirit-page .meaning-card p,.spirit-page .meaning-bridge p,.spirit-page .humour-card p,.spirit-page .invitation-panel p{font-size:.98rem;line-height:1.78}
+}
 /* Religion and spirituality: an image-led editorial comparison. */
 .meaning-section{position:relative;overflow:hidden;background:#f3efe6;color:#172b26}
 .meaning-heading{max-width:820px;margin:0 auto 46px;text-align:center}
