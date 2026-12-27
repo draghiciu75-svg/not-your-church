@@ -20,7 +20,12 @@
     try { localStorage.setItem(STORAGE_KEY, value); } catch (e) {}
   }
 
+  var analyticsLoaded = false;
+
   function loadAnalytics() {
+    window["ga-disable-" + MEASUREMENT_ID] = false;
+    if (analyticsLoaded) return;
+    analyticsLoaded = true;
     var script = document.createElement("script");
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
@@ -83,7 +88,8 @@
   function showBanner() {
     var text = texts[pageLanguage()];
     var banner = document.createElement("div");
-    banner.setAttribute("role", "dialog");
+    banner.setAttribute("role", "region");
+    banner.id = "analyticsBanner";
     banner.setAttribute("aria-label", "Analytics consent");
     banner.style.cssText = "position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#142d27;color:#fff;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;font-family:inherit;font-size:14px;line-height:1.5;box-shadow:0 -2px 12px rgba(0,0,0,.25)";
 
@@ -114,6 +120,7 @@
     decline.addEventListener("click", function () {
       saveConsent("denied");
       banner.remove();
+      revokeConsent();
     });
 
     banner.appendChild(message);
@@ -121,6 +128,37 @@
     banner.appendChild(decline);
     document.body.appendChild(banner);
   }
+
+  function revokeConsent() {
+    window["ga-disable-" + MEASUREMENT_ID] = true;
+    gtag("consent", "update", { analytics_storage: "denied" });
+    var host = window.location.hostname;
+    document.cookie.split(";").forEach(function (pair) {
+      var name = pair.split("=")[0].trim();
+      if (name !== "_ga" && name.indexOf("_ga_") !== 0) return;
+      ["", "; domain=" + host, "; domain=." + host].forEach(function (domain) {
+        document.cookie = name + "=; Max-Age=0; path=/" + domain;
+      });
+    });
+  }
+
+  // A permanent footer control, so the choice can be changed at any time
+  function addSettingsButton() {
+    var groups = document.querySelectorAll(".footer-links");
+    if (!groups.length) return;
+    var labels = { en: "Cookie settings", ro: "Setări cookie", de: "Cookie-Einstellungen" };
+    var button = document.createElement("button");
+    button.type = "button";
+    button.textContent = labels[pageLanguage()];
+    button.style.cssText = "background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left";
+    button.addEventListener("click", function () {
+      if (!document.getElementById("analyticsBanner")) showBanner();
+    });
+    groups[groups.length - 1].appendChild(button);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addSettingsButton);
+  else addSettingsButton();
 
   var consent = readConsent();
   if (consent === "granted") {

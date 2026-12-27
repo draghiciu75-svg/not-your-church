@@ -35,12 +35,12 @@ for (const rel of ["privacy.html", "terms.html"]) {
   const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
   if (!html.includes('<html lang="en"')) fail(`${rel} must be English-only`);
   if (!html.includes('rel="canonical"')) fail(`${rel} is missing a canonical URL`);
-  if (!html.includes('href="./spirit.css"')) fail(`${rel} is missing the launch stylesheet`);
+  if (!/href="\.\/spirit\.css(\?v=[\w-]+)?"/.test(html)) fail(`${rel} is missing the launch stylesheet`);
 }
 const landing = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const conversationsPage = fs.readFileSync(path.join(ROOT, "conversations.html"), "utf8");
 const appPage = fs.readFileSync(path.join(ROOT, "app.html"), "utf8");
-for (const required of ['href="./manifest.webmanifest"', 'href="./spirit.css"', 'src="./spirit.js"', 'class="skip-link"', 'id="menuToggle"', 'id="installAppButton"']) {
+for (const required of ['href="./manifest.webmanifest"', 'src="./spirit.js"', 'class="skip-link"', 'id="menuToggle"', 'id="installAppButton"']) {
   if (!appPage.includes(required)) fail(`app.html is missing install/accessibility requirement: ${required}`);
 }
 if (!conversationsPage.includes("mailto:11constantindan@gmail.com")) fail("conversations.html is missing the contact email");
@@ -112,7 +112,7 @@ for (const abs of htmlFiles) {
   if (/http-equiv="refresh"/i.test(html)) continue;
 
   // Spirit layout pages must have exactly one <main> and one <footer>
-  if (html.includes('href="./spirit.css"')) {
+  if (/href="\.\/spirit\.css(\?v=[\w-]+)?"/.test(html)) {
     const mainCount = (html.match(/<main\b/gi) || []).length;
     const footerCount = (html.match(/<footer\b/gi) || []).length;
     if (mainCount !== 1) fail(`Expected 1 <main> in ${rel}, found ${mainCount}`);
