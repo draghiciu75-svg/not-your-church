@@ -6,5 +6,7 @@
   var bar = document.getElementById("tiktokBar");
   if (!bar) return;
   bar.hidden = false;
+  var hook = document.getElementById("tiktok");
+  if (hook) hook.hidden = false;
   document.body.classList.add("has-tiktok-bar");
 })();

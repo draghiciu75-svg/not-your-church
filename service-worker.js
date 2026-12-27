@@ -1,4 +1,4 @@
-const CACHE_NAME = "not-your-church-pwa-v53";
+const CACHE_NAME = "not-your-church-pwa-v54";
 const APP_SHELL = [
   "./",
   "./index.html",
