@@ -569,6 +569,8 @@ main>.language-principle.letter h2{margin:0 0 24px}
 .explore-opening .section-heading>div{flex:1 1 0}
 .explore-opening .section-heading h1{font:500 clamp(2.4rem,4.2vw,3.8rem)/1.1 var(--serif);letter-spacing:-.035em;margin:0;text-wrap:balance}
 .explore-opening .section-heading h1 em{font-weight:400;color:var(--gold)}
+.perspectives-section .section-heading h1{font:500 clamp(2.5rem,4.6vw,4.1rem)/1.08 var(--serif);letter-spacing:-.04em;margin:0;text-wrap:balance}
+.perspectives-section .section-heading h1 em{font-weight:400;color:var(--gold-deep)}
 .explore-opening .intro-copy{padding-top:34px}
 .explore-opening .intro-copy p:first-child{margin-top:0;color:var(--ink)}
 @media(max-width:960px){.explore-opening .intro-copy{padding-top:22px}}
