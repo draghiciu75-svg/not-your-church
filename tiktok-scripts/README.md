@@ -1,6 +1,6 @@
 # What Remains Sacred — TikTok video scripts
 
-These ten English scripts are adapted from the live What Remains Sacred articles and themes. They are written for short vertical videos, with one hook heading and short narration paragraphs.
+These 35 English scripts are adapted verbatim from the live What Remains Sacred articles and pages. They are written for short vertical videos, with one hook heading and short narration paragraphs.
 
 ## Generate the videos on a Mac
 
@@ -24,11 +24,11 @@ pip install -e ".[edge]"
 voiceover doctor
 ```
 
-3. Generate all ten videos. Replace `/FULL/PATH/TO/not-your-church` with the actual folder path of your website repository on the Mac:
+3. Generate all 35 videos. Replace `/FULL/PATH/TO/not-your-church` with the actual folder path of your website repository on the Mac:
 
 ```bash
 mkdir -p out/not-your-church
-for script in /FULL/PATH/TO/not-your-church/tiktok-scripts/*.md; do
+for script in /FULL/PATH/TO/not-your-church/tiktok-scripts/tiktok-*.md; do
   name=$(basename "${script%.md}")
   voiceover video --script "$script" --vertical --style tiktok --music ambient -o "out/not-your-church/$name.mp4"
 done
@@ -48,3 +48,23 @@ The renderer's vertical mode targets 1080×1920 and uses animated captions. The 
   - 03, 06, 09: https://draghiciu75-svg.github.io/not-your-church/meaning-without-religion.html
   - 04, 07: https://draghiciu75-svg.github.io/not-your-church/different-beliefs.html
   - 10: https://draghiciu75-svg.github.io/not-your-church/
+  - 11, 35: https://draghiciu75-svg.github.io/not-your-church/conversations.html
+  - 12, 13: https://draghiciu75-svg.github.io/not-your-church/spirituality-and-religion.html
+  - 14, 15, 16: https://draghiciu75-svg.github.io/not-your-church/christianity-bible-reading-the-bible-without-switching-off-your-questions.html
+  - 17: https://draghiciu75-svg.github.io/not-your-church/world-religions-how-should-we-begin-learning-about-a-religion.html
+  - 18: https://draghiciu75-svg.github.io/not-your-church/world-religions-what-happens-when-religious-traditions-meet.html
+  - 19: https://draghiciu75-svg.github.io/not-your-church/world-religions-can-one-person-represent-an-entire-religion.html
+  - 20: https://draghiciu75-svg.github.io/not-your-church/philosophy-meaning-does-life-need-one-great-purpose-to-be-meaningful.html
+  - 21: https://draghiciu75-svg.github.io/not-your-church/spirituality-reflection-what-can-silence-reveal-and-what-can-it-not.html
+  - 22: https://draghiciu75-svg.github.io/not-your-church/nature-humanity-why-does-nature-inspire-wonder.html
+  - 23: https://draghiciu75-svg.github.io/not-your-church/nature-humanity-is-compassion-a-feeling-a-belief-or-a-practice.html
+  - 24: https://draghiciu75-svg.github.io/not-your-church/nature-humanity-what-does-it-mean-to-belong-to-the-living-world.html
+  - 25: https://draghiciu75-svg.github.io/not-your-church/faith-doubt-beyond-religion-is-doubt-a-failure-of-faith.html
+  - 26: https://draghiciu75-svg.github.io/not-your-church/faith-doubt-beyond-religion-can-a-spiritual-life-exist-outside-organised-religion.html
+  - 27: https://draghiciu75-svg.github.io/not-your-church/faith-doubt-beyond-religion-what-if-my-beliefs-change-over-time.html
+  - 28: https://draghiciu75-svg.github.io/not-your-church/about.html
+  - 29, 30: https://draghiciu75-svg.github.io/not-your-church/about-house-rules.html
+  - 31: https://draghiciu75-svg.github.io/not-your-church/explore.html
+  - 32: https://draghiciu75-svg.github.io/not-your-church/about-human.html
+  - 33: https://draghiciu75-svg.github.io/not-your-church/about-language.html
+  - 34: https://draghiciu75-svg.github.io/not-your-church/about-why.html
