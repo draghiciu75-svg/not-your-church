@@ -572,3 +572,12 @@ main>.language-principle.letter h2{margin:0 0 24px}
 .explore-opening .intro-copy{padding-top:34px}
 .explore-opening .intro-copy p:first-child{margin-top:0;color:var(--ink)}
 @media(max-width:960px){.explore-opening .intro-copy{padding-top:22px}}
+
+/* Page headers flow into the first section instead of floating on their own */
+main .page-intro{padding-bottom:12px}
+main .page-intro + .section-pad{padding-top:40px}
+/* Less empty space between sections on large screens */
+@media(min-width:961px){.section-pad{padding:80px 0}}
+/* Short column beside a long text: stays at the top and follows the reader */
+.about-layout{align-items:start}
+@media(min-width:961px){.about-layout>:first-child,.about-story-grid>:first-child,.conversation-layout>.conversation-form{position:sticky;top:104px}}
