@@ -562,3 +562,13 @@ main>.language-principle.letter h2{margin:0 0 24px}
 .topic-grid.topic-grid-four{grid-template-columns:1fr 1fr}
 @media(max-width:700px){.topic-grid.topic-grid-four{grid-template-columns:1fr}}
 @media(max-width:420px){.nav-wrap{gap:8px}.nav-wrap .brand{font-size:.95rem;min-width:0}.menu-toggle{flex:none;padding:10px 0 10px 8px}}
+
+/* Explore: one opening block, title and introduction together above the cards */
+.explore-opening.section-pad{padding-top:64px}
+.explore-opening .section-heading{align-items:flex-start;margin-bottom:40px}
+.explore-opening .section-heading>div{flex:1 1 0}
+.explore-opening .section-heading h1{font:500 clamp(2.4rem,4.2vw,3.8rem)/1.1 var(--serif);letter-spacing:-.035em;margin:0;text-wrap:balance}
+.explore-opening .section-heading h1 em{font-weight:400;color:var(--gold)}
+.explore-opening .intro-copy{padding-top:34px}
+.explore-opening .intro-copy p:first-child{margin-top:0;color:var(--ink)}
+@media(max-width:960px){.explore-opening .intro-copy{padding-top:22px}}
