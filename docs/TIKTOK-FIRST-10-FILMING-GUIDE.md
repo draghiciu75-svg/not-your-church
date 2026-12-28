@@ -132,7 +132,7 @@ The scripts are in the companion planning document / conversation. These directi
 - **Emphasis:** “Maybe you've left a church”, “Maybe you still believe”, “No sermons. No judgement.”
 - **Pause:** before the final invitation.
 - **End overlay:** “Still searching? Good. That's the whole point.”
-- **CTA:** “Visit “What Remains Sacred”. Subscribe to the free newsletter or start a conversation. Link in bio.”
+- **CTA:** “Visit “What Remains Sacred” and start a conversation. Link in bio.”
 
 ## 4. Publishing order
 
@@ -154,7 +154,7 @@ Publish one video per day where practical. The first ten-video sequence can run 
 ## 5. Caption and comment practice
 
 - Use one short caption and 3–5 relevant hashtags. Avoid stuffing every post with generic trending tags.
-- Add a pinned comment such as: “The longer conversation and free newsletter are at the link in our bio.”
+- Add a pinned comment such as: “The longer articles and conversations are at the link in our bio.”
 - Reply to sincere comments with curiosity, not arguments.
 - Do not give individual viewers mental-health diagnoses or promise therapy.
 - Do not delete respectful disagreement simply because it is disagreement. Remove harassment, threats and spam.
@@ -168,7 +168,6 @@ Record these numbers after 24 hours and again after 7 days:
 - Shares, saves and meaningful comments
 - Profile views
 - Bio-link clicks (if available)
-- Newsletter sign-ups
 - Conversation form submissions
 
 Judge the first ten videos as an experiment, not a verdict. A low-view video can still reveal a strong message; a high-view video is not automatically a successful conversion.
@@ -179,9 +178,9 @@ Judge the first ten videos as an experiment, not a verdict. A low-view video can
 - [ ] Add the bio and profile image.
 - [ ] Confirm TikTok offers a clickable website field on this account.
 - [ ] Open the landing page on a phone and test all three article links.
-- [ ] Test the newsletter and conversation links.
+- [ ] Test the conversation and article links.
 - [ ] Film Videos 1, 2 and 10 first; these establish the problem, empathy and invitation.
 - [ ] Publish Video 1, then review comments before filming any needed follow-up.
 - [ ] Pin Videos 1, 5 and 10 once all three are live.
 
-**Important:** The website does not generate TikTok views. The videos earn attention; the landing page turns some of that attention into newsletter subscriptions or conversations. Keep the free offer clear and do not activate paid features as part of this launch.
+**Important:** The website does not generate TikTok views. The videos earn attention; the landing page turns some of that attention into readers or conversations. Keep the free offer clear and do not activate paid features as part of this launch.
