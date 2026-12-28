@@ -148,7 +148,7 @@
 .conversation-form button:disabled{opacity:.65;cursor:wait}
 .conversation-after{background:var(--green);color:white;padding:76px 0}
 .conversation-after-inner{max-width:820px;text-align:center}
-.conversation-after h2{font:600 clamp(2.5rem,5vw,4.2rem)/1.12 var(--serif);letter-spacing:-.035em;margin:8px 0 20px}
+.conversation-after h2{font:600 clamp(2.5rem,5vw,4.2rem)/1.12 var(--serif);letter-spacing:-.035em;margin:8px 0 20px;color:#f7f4ee}
 .conversation-after h2 em{font-weight:400;color:var(--gold)}
 .conversation-after-inner>p:last-child{max-width:700px;margin:0 auto;color:#ffffffc7;line-height:1.85}
 @media(max-width:700px){.conversation-layout{grid-template-columns:1fr;gap:38px}.conversation-copy h2{font-size:3rem}.conversation-form{padding:26px 21px}.conversation-after{padding:62px 0}.conversation-after h2{font-size:2.8rem}}
