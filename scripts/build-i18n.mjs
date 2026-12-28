@@ -16,6 +16,14 @@ const PAGES = [
   { file: "explore.html", freq: "weekly", prio: "0.85" },
   { file: "perspectives.html", freq: "weekly", prio: "0.8" },
   { file: "about.html", freq: "monthly", prio: "0.7" },
+  { file: "about-house-rules.html", freq: "monthly", prio: "0.65" },
+  { file: "about-human.html", freq: "monthly", prio: "0.65" },
+  { file: "about-language.html", freq: "monthly", prio: "0.65" },
+  { file: "about-why.html", freq: "monthly", prio: "0.65" },
+  { file: "app.html", freq: "monthly", prio: "0.7" },
+  { file: "open-letter.html", freq: "monthly", prio: "0.65" },
+  { file: "spirituality-and-religion.html", freq: "monthly", prio: "0.7" },
+  { file: "thoughts.html", freq: "weekly", prio: "0.7" },
   { file: "conversations.html", freq: "monthly", prio: "0.7" },
   { file: "personal-conversations.html", freq: "monthly", prio: "0.6" },
   { file: "faq.html", freq: "monthly", prio: "0.6" },
@@ -45,10 +53,27 @@ const PAGES = [
   { file: "faith-doubt-beyond-religion-what-if-my-beliefs-change-over-time.html", freq: "monthly", prio: "0.65" },
 ];
 PAGES.push({ file: "articles.html", freq: "weekly", prio: "0.8" });
-for (const a of readArticles()) PAGES.push({ file: a.file, freq: "monthly", prio: "0.8" });
+for (const a of readArticles()) PAGES.push({ file: a.file, freq: "monthly", prio: "0.8", lastmod: a.date });
 
-const urls = PAGES.map((p) =>
-  `  <url>\n    <loc>${BASE_URL}/${p.file}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>${p.freq}</changefreq>\n    <priority>${p.prio}</priority>\n  </url>`);
+const cmsPath = path.join(ROOT, "content", "articles.json");
+if (fs.existsSync(cmsPath)) {
+  const cmsArticles = JSON.parse(fs.readFileSync(cmsPath, "utf8"));
+  for (const a of cmsArticles) {
+    if (!a?.slug) continue;
+    PAGES.push({
+      file: `article.html?slug=${encodeURIComponent(a.slug)}`,
+      freq: "monthly",
+      prio: "0.65",
+      lastmod: /^\d{4}-\d{2}-\d{2}$/.test(a.date || "") ? a.date : TODAY,
+    });
+  }
+}
+
+const seen = new Set();
+const uniquePages = PAGES.filter((p) => (seen.has(p.file) ? false : seen.add(p.file)));
+
+const urls = uniquePages.map((p) =>
+  `  <url>\n    <loc>${BASE_URL}/${p.file}</loc>\n    <lastmod>${p.lastmod || TODAY}</lastmod>\n    <changefreq>${p.freq}</changefreq>\n    <priority>${p.prio}</priority>\n  </url>`);
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`, "utf8");
-console.log(`Built sitemap.xml (${PAGES.length} URLs).`);
+console.log(`Built sitemap.xml (${uniquePages.length} URLs).`);
