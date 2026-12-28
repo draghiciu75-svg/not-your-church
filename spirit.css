@@ -587,3 +587,73 @@ main .page-intro + .section-pad{padding-top:40px}
 /* Short column beside a long text: stays at the top and follows the reader */
 .about-layout{align-items:start}
 @media(min-width:961px){.about-layout>:first-child,.about-story-grid>:first-child,.conversation-layout>.conversation-form{position:sticky;top:104px}}
+
+/* === UNIFIED-EDITORIAL-SCALE === */
+html {
+  font-size: 16px;
+}
+body {
+  font-size: 1rem;
+  line-height: 1.72;
+}
+main section {
+  padding: clamp(52px, 7vw, 96px) 0;
+}
+main section .shell,
+main section .container,
+main .about-human-inner {
+  max-width: 72ch;
+}
+main section h1,
+main .page-intro h1 {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+main section h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: #162622;
+  margin-bottom: 0.55em;
+}
+main section h3 {
+  font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+  line-height: 1.25;
+  color: #162622;
+}
+main section p,
+main section li,
+main .page-intro p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #2c3a36;
+  max-width: 64ch;
+}
+main section p + p {
+  margin-top: 1.15em;
+}
+main section p::first-letter {
+  float: none;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  color: inherit;
+  font-weight: inherit;
+}
+main section .eyebrow,
+main section [class*="kicker"] {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b5e4c;
+}
+main section a:not(.button) {
+  color: #162622;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(22, 38, 34, 0.35);
+  padding-bottom: 1px;
+}
+main section a:not(.button):hover {
+  border-bottom-color: #162622;
+}
