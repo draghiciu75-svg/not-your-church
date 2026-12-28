@@ -665,3 +665,8 @@ main section a:not(.button) {
 main section a:not(.button):hover {
   border-bottom-color: #162622;
 }
+
+/* Discreet cross-link to companion site */
+.cross-link{margin:12px 0 0;font-size:.82rem;color:rgba(255,255,255,.72)}
+.cross-link a{color:#f0cf93;text-decoration:underline;text-underline-offset:2px}
+.cross-link a:hover{color:#fff}
