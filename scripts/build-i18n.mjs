@@ -22,6 +22,7 @@ const PAGES = [
   { file: "about-why.html", freq: "monthly", prio: "0.65" },
   { file: "app.html", freq: "monthly", prio: "0.7" },
   { file: "open-letter.html", freq: "monthly", prio: "0.65" },
+  { file: "the-open-door.html", freq: "monthly", prio: "0.8" },
   { file: "spirituality-and-religion.html", freq: "monthly", prio: "0.7" },
   { file: "thoughts.html", freq: "weekly", prio: "0.7" },
   { file: "conversations.html", freq: "monthly", prio: "0.7" },
