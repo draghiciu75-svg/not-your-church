@@ -129,6 +129,7 @@
 /* Long introduction: title on top, text in two columns below, no empty half */
 .editorial-gallery-heading { display: block; }
 .editorial-gallery-heading h2 { margin-bottom: 1.8rem; }
-.editorial-gallery-copy { columns: 2; column-gap: clamp(2rem, 5vw, 4rem); }
-.editorial-gallery-copy p { margin: 0 0 1em; }
+.editorial-gallery-copy { columns: 2; column-gap: clamp(2rem, 5vw, 4rem); color: #f0ece3; }
+.editorial-gallery-copy p,
+.editorial-gallery-section .editorial-gallery-copy p { margin: 0 0 1em; color: #f0ece3; }
 @media (max-width: 760px) { .editorial-gallery-copy { columns: 1; } }
