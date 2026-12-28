@@ -20,7 +20,56 @@
 <link rel="stylesheet" href="./spirit.css?v=20261227b">
 <script defer src="./analytics.js"></script>
 <script defer src="./spirit.js"></script>
-<style>main section, main section h1, main section h2, main section h3, main section p, main section li { color: #12221e !important; }</style>
+<style>/* editorial-polish */
+main section {
+  padding: clamp(56px, 8vw, 112px) 0;
+}
+main section .shell,
+main section .container {
+  max-width: 72ch;
+}
+main section h2,
+main section h3 {
+  color: #162622 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.55em;
+}
+main section p,
+main section li {
+  color: #2c3a36 !important;
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.78;
+  max-width: 62ch;
+}
+main section p + p {
+  margin-top: 1.25em;
+}
+main section p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.1em;
+  line-height: 0.88;
+  padding: 0.08em 0.14em 0 0;
+  color: #162622;
+  font-weight: 600;
+}
+main section .eyebrow,
+main section [class*="kicker"] {
+  color: #6b5e4c !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+main section a:not(.button) {
+  color: #162622;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(22, 38, 34, 0.35);
+  padding-bottom: 1px;
+}
+main section a:not(.button):hover {
+  border-bottom-color: #162622;
+}
+</style>
 </head>
 <body><a class="skip-link" href="#main">Skip to content</a><div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="./index.html" aria-label="“What Remains Sacred” home">“WHAT REMAINS SACRED”</a><button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button><nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./spirit-without-borders.html">Spirit Without Borders</a><a href="./explore.html">Explore</a><a href="./perspectives.html">Perspectives</a><a aria-current="page" href="./about.html">About</a><a href="./app.html">Get the app</a><a class="nav-cta" href="./conversations.html">Let’s talk</a></nav></div></header><main id="main" tabindex="-1">
 <div class="page-intro"><div class="shell"><p class="eyebrow">About</p><h1>A Human Project</h1></div></div>
