@@ -47,6 +47,7 @@ export function readArticles() {
 }
 
 function build() {
+  const force = process.argv.includes("--force");
   const articles = readArticles();
   const template = fs.readFileSync(path.join(ROOT, "about.html"), "utf8");
   const bodyStart = template.indexOf("<body>");
@@ -61,9 +62,11 @@ function build() {
   const page = (file, title, description, main) => `<!doctype html>
 <html lang="en">
 <head>
+<script defer src="./analytics.js"></script>
 ${MARK}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#142d27">
 <title>${esc(title)} | What Remains Sacred</title>
 <meta name="description" content="${esc(description)}">
@@ -73,16 +76,16 @@ ${MARK}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${BASE}${file}">
-<meta property="og:image" content="${BASE}pastor.jpg">
+<meta property="og:image" content="${BASE}pastor.webp">
 <meta property="og:image:width" content="1452">
 <meta property="og:image:height" content="1083">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${BASE}pastor.webp">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css">
-<link rel="stylesheet" href="./spirit.css">
+<link rel="stylesheet" href="./site.css?v=20261225-q1">
+<link rel="stylesheet" href="./spirit.css?v=20261227b">
 <script defer src="./spirit.js"></script>
-<script defer src="./analytics.js"></script>
 </head>
 ${header}<main id="main" tabindex="-1">
 ${main}
@@ -91,8 +94,15 @@ ${footer}`;
   const related = (a) => `<a class="related-card" href="./${a.file}"><span>${esc(a.title)}</span><small>Read more <span aria-hidden="true">→</span></small></a>`;
   const write = (file, html) => {
     const target = path.join(ROOT, file);
-    if (fs.existsSync(target) && !fs.readFileSync(target, "utf8").includes(MARK)) throw new Error(`${file} already exists as a hand-made page: rename your article`);
+    if (fs.existsSync(target) && !fs.readFileSync(target, "utf8").includes(MARK)) {
+      console.log(`Skipped hand-made page: ${file}`);
+      return false;
+    }
+    if (fs.existsSync(target) && !force) {
+      return false;
+    }
     fs.writeFileSync(target, html);
+    return true;
   };
 
   // Remove pages whose article was deleted or set to draft
@@ -101,14 +111,15 @@ ${footer}`;
     if (f.endsWith(".html") && !wanted.has(f) && fs.readFileSync(path.join(ROOT, f), "utf8").includes(MARK)) fs.unlinkSync(path.join(ROOT, f));
   }
 
+  let builtCount = 0;
   for (const a of articles) {
     const others = articles.filter((o) => o !== a).slice(0, 3).map(related).join("");
-    write(a.file, page(a.file, a.title, a.summary, `${intro(a.category, a.title, a.summary)}
+    if (write(a.file, page(a.file, a.title, a.summary, `${intro(a.category, a.title, a.summary)}
 <section class="category-reading section-pad"><div class="shell article-page-shell">
 <article class="category-article article-full">${markdown(a.body)}${a.question ? `<p class="article-close">A question to take with you: ${inline(a.question)}</p>` : ""}</article>
 <div class="category-end"><a class="button button-outline" href="./articles.html"><span aria-hidden="true">←</span> All articles</a><a class="button button-dark" href="./conversations.html">Talk to me about it <span aria-hidden="true">→</span></a></div>
 </div></section>
-${others ? `<section class="related-reading"><div class="shell"><p class="eyebrow">You may also be asking</p><h2>Keep exploring</h2><div class="related-grid">${others}</div></div></section>` : ""}`));
+${others ? `<section class="related-reading"><div class="shell"><p class="eyebrow">You may also be asking</p><h2>Keep exploring</h2><div class="related-grid">${others}</div></div></section>` : ""}`))) builtCount++;
   }
 
   write("articles.html", page("articles.html", "Articles", "Reflections on faith, doubt, meaning and living with mutual respect.", `${intro("What Remains Sacred", "Articles", "Reflections on faith, doubt, meaning and living with mutual respect.")}
@@ -118,9 +129,12 @@ ${others ? `<section class="related-reading"><div class="shell"><p class="eyebro
   const cards = articles.filter((a) => a.card).sort((a, b) => a.slug.localeCompare(b.slug) * 0 || Number(a.order || 99) - Number(b.order || 99))
     .map((a, i) => `<a class="dilemma-card" href="./${a.file}"><small>${String(i + 1).padStart(2, "0")} · ${esc(a.category)}</small><strong>“${esc(a.card)}”</strong><span>${esc(a.title)} <span aria-hidden="true">→</span></span></a>`).join("");
   const home = fs.readFileSync(index, "utf8");
-  if (!home.includes("<!-- cards -->")) throw new Error("index.html lost its <!-- cards --> markers");
-  fs.writeFileSync(index, home.replace(/<!-- cards -->[\s\S]*?<!-- \/cards -->/, () => `<!-- cards -->${cards}<!-- /cards -->`));
-  console.log(`Built ${articles.length} articles.`);
+  if (!home.includes("<!-- cards -->")) {
+    console.log("Skipped index.html card injection (no <!-- cards --> markers).");
+  } else {
+    fs.writeFileSync(index, home.replace(/<!-- cards -->[\s\S]*?<!-- \/cards -->/, () => `<!-- cards -->${cards}<!-- /cards -->`));
+  }
+  console.log(`Checked ${articles.length} articles (wrote ${builtCount}${force ? ", --force" : "; pass --force to regenerate existing generated pages"}).`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) build();
