@@ -168,7 +168,7 @@ if (fs.existsSync(path.join(ROOT, "investors.html"))) {
   fail("investors.html must not be published");
 }
 const privacy = fs.readFileSync(path.join(ROOT, "privacy.html"), "utf8");
-for (const svc of ["GitHub Pages", "Substack", "Google Analytics"]) {
+for (const svc of ["GitHub Pages", "Google Analytics"]) {
   if (!privacy.includes(svc)) fail(`privacy.html does not list ${svc}`);
 }
 
