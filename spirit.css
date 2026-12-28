@@ -670,3 +670,9 @@ main section a:not(.button):hover {
 .cross-link{margin:12px 0 0;font-size:.82rem;color:rgba(255,255,255,.72)}
 .cross-link a{color:#f0cf93;text-decoration:underline;text-underline-offset:2px}
 .cross-link a:hover{color:#fff}
+
+/* A Human Project: dark text on a warm white card */
+main .about-human.section-pad{background:var(--white);color:var(--ink)}
+main .about-human-inner>p:not(.eyebrow){color:#2c3a36;margin-inline:auto}
+main .about-human .eyebrow{color:#7d5729;margin-inline:auto}
+main .about-human-inner .button{background:var(--green);color:#fff}
