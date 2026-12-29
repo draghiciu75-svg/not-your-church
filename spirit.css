@@ -788,3 +788,38 @@ main > section#more-about .eyebrow {
 main > section#more-about .related-card {
   background: rgba(255, 253, 249, 0.96);
 }
+
+/* === About page: horizontal wide reading flow instead of narrow side column === */
+.about-layout {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 32px !important;
+  max-width: 960px !important;
+  margin-inline: auto !important;
+}
+.about-photo-wrap {
+  max-width: 420px;
+  margin: 0 auto !important;
+  position: static !important;
+}
+.about-copy {
+  width: 100%;
+  max-width: 920px !important;
+  margin: 0 auto;
+}
+.about-copy h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem) !important;
+  line-height: 1.15 !important;
+  max-width: 28ch;
+}
+.about-copy p {
+  max-width: 82ch !important;
+  line-height: 1.8 !important;
+}
+.about-facts,
+.about-credentials,
+.credentials-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
+  gap: 16px !important;
+}
