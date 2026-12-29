@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "not-your-church-pwa-";
-const CACHE_NAME = `${CACHE_PREFIX}v63`;
+const CACHE_NAME = `${CACHE_PREFIX}v64`;
 const APP_SHELL = [
   "./",
   "./index.html",
