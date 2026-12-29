@@ -714,21 +714,32 @@ main > :is(.page-intro, .library-hero, .app-hero, .explore-opening, .perspective
   border-bottom-color: rgba(255, 227, 166, 0.5);
 }
 /* Crisp dark ink inside light cards/forms/accordions sitting on dark bands */
-main > :is(.page-intro, .library-hero, .app-hero, .explore-opening, .perspectives-section, .conversation-section, .faq-section, .intro-section, .article-hero) :is(.card, .library-card, .dilemma-card, .faq-item, .faq-card, details, .conversation-form, .explore-card, .explore-bottom, .perspective-card, .perspective-editor, .perspective-voices, .values-card, .topic-panel) {
+main > :is(.page-intro, .library-hero, .app-hero, .explore-opening, .perspectives-section, .conversation-section, .faq-section, .intro-section, .article-hero) :is(.card, .library-card, .dilemma-card, .faq-item, .faq-card, details, .conversation-form, .explore-card, .explore-bottom, .perspective-card, .perspective-editor, .perspective-voices, .values-card, .topic-panel, .invitation-panel, .tolerance-panel) {
   color: #1c2a23;
 }
-main > :is(.page-intro, .library-hero, .app-hero, .explore-opening, .perspectives-section, .conversation-section, .faq-section, .intro-section, .article-hero) :is(.card, .library-card, .dilemma-card, .faq-item, .faq-card, details, .conversation-form, .explore-card, .explore-bottom, .perspective-card, .perspective-editor, .perspective-voices, .values-card, .topic-panel) :is(h1, h2, h3, h4, strong, summary, label) {
+main > :is(.page-intro, .library-hero, .app-hero, .explore-opening, .perspectives-section, .conversation-section, .faq-section, .intro-section, .article-hero) :is(.card, .library-card, .dilemma-card, .faq-item, .faq-card, details, .conversation-form, .explore-card, .explore-bottom, .perspective-card, .perspective-editor, .perspective-voices, .values-card, .topic-panel, .invitation-panel, .tolerance-panel) :is(h1, h2, h3, h4, strong, summary, label) {
   color: #142d27;
 }
-main > :is(.page-intro, .library-hero, .app-hero, .explore-opening, .perspectives-section, .conversation-section, .faq-section, .intro-section, .article-hero) :is(.card, .library-card, .dilemma-card, .faq-item, .faq-card, details, .conversation-form, .explore-card, .explore-bottom, .perspective-card, .perspective-editor, .perspective-voices, .values-card, .topic-panel) :is(p, li, span:not(.eyebrow):not(.note-mark)) {
+main > :is(.page-intro, .library-hero, .app-hero, .explore-opening, .perspectives-section, .conversation-section, .faq-section, .intro-section, .article-hero) :is(.card, .library-card, .dilemma-card, .faq-item, .faq-card, details, .conversation-form, .explore-card, .explore-bottom, .perspective-card, .perspective-editor, .perspective-voices, .values-card, .topic-panel, .invitation-panel, .tolerance-panel) :is(p, li, span:not(.eyebrow):not(.note-mark)) {
   color: #2f3e38;
 }
-main > :is(.page-intro, .library-hero, .app-hero, .explore-opening, .perspectives-section, .conversation-section, .faq-section, .intro-section, .article-hero) :is(.card, .library-card, .dilemma-card, .faq-item, .faq-card, details, .conversation-form, .explore-card, .explore-bottom, .perspective-card, .perspective-editor, .perspective-voices, .values-card, .topic-panel) a:not(.button) {
+main > :is(.page-intro, .library-hero, .app-hero, .explore-opening, .perspectives-section, .conversation-section, .faq-section, .intro-section, .article-hero) :is(.card, .library-card, .dilemma-card, .faq-item, .faq-card, details, .conversation-form, .explore-card, .explore-bottom, .perspective-card, .perspective-editor, .perspective-voices, .values-card, .topic-panel, .invitation-panel, .tolerance-panel) a:not(.button) {
   color: #142d27 !important;
   border-bottom-color: rgba(20, 45, 39, 0.35) !important;
 }
-main > :is(.page-intro, .library-hero, .app-hero, .explore-opening, .perspectives-section, .conversation-section, .faq-section, .intro-section, .article-hero) :is(.card, .library-card, .dilemma-card, .faq-item, .faq-card, details, .conversation-form, .explore-card, .explore-bottom, .perspective-card, .perspective-editor, .perspective-voices, .values-card, .topic-panel) :is(.eyebrow, .form-kicker) {
+main > :is(.page-intro, .library-hero, .app-hero, .explore-opening, .perspectives-section, .conversation-section, .faq-section, .intro-section, .article-hero) :is(.card, .library-card, .dilemma-card, .faq-item, .faq-card, details, .conversation-form, .explore-card, .explore-bottom, .perspective-card, .perspective-editor, .perspective-voices, .values-card, .topic-panel, .invitation-panel, .tolerance-panel) :is(.eyebrow, .form-kicker) {
   color: #7d5729 !important;
+}
+/* Spirit Without Borders: legible frosted callout for .coffee-aside on dark band */
+main > .intro-section .coffee-aside {
+  background: rgba(255, 253, 247, 0.12) !important;
+  border-left: 3px solid #f5b942 !important;
+  color: rgba(255, 254, 250, 0.94) !important;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+}
+main > .intro-section .coffee-aside strong {
+  color: #f5b942 !important;
 }
 /* Override legacy !important dark color on .conversation-lead inside dark band */
 main > .conversation-section .conversation-copy .conversation-lead {
