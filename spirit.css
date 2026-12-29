@@ -676,3 +676,57 @@ main .about-human.section-pad{background:var(--white);color:var(--ink)}
 main .about-human-inner>p:not(.eyebrow){color:#2c3a36;margin-inline:auto}
 main .about-human .eyebrow{color:#7d5729;margin-inline:auto}
 main .about-human-inner .button{background:var(--green);color:#fff}
+
+/* Site-wide atmospheric background with high-contrast text scrim */
+body {
+  position: relative;
+  background-color: #f6f3ed;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(246, 243, 237, 0.86) 0%, rgba(246, 243, 237, 0.82) 50%, rgba(246, 243, 237, 0.88) 100%),
+    url("./img/editorial/morning.webp") center / cover no-repeat;
+}
+.page-intro {
+  background:
+    linear-gradient(135deg, rgba(13, 34, 29, 0.88) 0%, rgba(20, 45, 39, 0.80) 100%),
+    url("./img/editorial/morning.webp") center / cover no-repeat;
+  color: #fffefa;
+}
+.page-intro h1,
+.page-intro h2 {
+  color: #fffefa;
+}
+main .page-intro p,
+.page-intro p {
+  color: rgba(255, 254, 250, 0.90);
+}
+.page-intro .eyebrow {
+  color: #e5c69c;
+}
+main .language-principle,
+main .section-pad,
+main .related-reading,
+main .guiding-quote-section,
+main .tiktok-questions {
+  background-color: rgba(255, 254, 250, 0.90);
+}
+main .fine-print,
+main .notebook,
+main .tiktok-founder {
+  background-color: rgba(240, 237, 230, 0.90);
+}
+main .about-human.section-pad {
+  background-color: rgba(255, 254, 250, 0.92);
+}
+main .values-band,
+main .newsletter-section,
+main .quote-section,
+main .conversation-after {
+  background-color: rgba(20, 45, 39, 0.94);
+}
