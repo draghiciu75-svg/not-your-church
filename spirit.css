@@ -756,3 +756,35 @@ main .quote-section,
 main .conversation-after {
   background-color: rgba(20, 45, 39, 0.94);
 }
+
+/* === About page lower sections: warm atmospheric photo backgrounds === */
+main > section#choosing-faith {
+  background:
+    linear-gradient(135deg, rgba(250, 246, 238, 0.92) 0%, rgba(242, 235, 222, 0.86) 100%),
+    url("./img/editorial/coffee.webp") center / cover no-repeat !important;
+  color: #1c2a23;
+}
+main > section#about {
+  background:
+    linear-gradient(135deg, rgba(250, 247, 241, 0.93) 0%, rgba(241, 235, 224, 0.88) 100%),
+    url("./img/editorial/library.webp") center / cover no-repeat !important;
+  color: #1c2a23;
+}
+main > section#more-about {
+  background:
+    linear-gradient(140deg, rgba(247, 243, 235, 0.90) 0%, rgba(238, 232, 220, 0.84) 100%),
+    url("./img/editorial/morning.webp") center / cover no-repeat !important;
+  color: #1c2a23;
+}
+main > section#choosing-faith :is(h2, h3, p, strong, em),
+main > section#about :is(h2, h3, p, strong, em) {
+  color: #1c2a23;
+}
+main > section#about .eyebrow,
+main > section#choosing-faith .eyebrow,
+main > section#more-about .eyebrow {
+  color: #7d5729;
+}
+main > section#more-about .related-card {
+  background: rgba(255, 253, 249, 0.96);
+}
