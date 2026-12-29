@@ -45,9 +45,6 @@
   }
 
   function pageLanguage() {
-    var path = window.location.pathname;
-    if (path.indexOf("/ro/") !== -1) return "ro";
-    if (path.indexOf("/de/") !== -1) return "de";
     return "en";
   }
 
@@ -68,20 +65,6 @@
       decline: "Decline",
       privacy: "Privacy notice",
       privacyUrl: "privacy.html"
-    },
-    ro: {
-      message: "Folosim Google Analytics, cu acordul tău, pentru a înțelege cum este folosit site-ul. Nu se colectează date de analiză înainte de alegerea ta.",
-      accept: "Accept",
-      decline: "Refuz",
-      privacy: "Confidențialitate",
-      privacyUrl: "ro/confidentialitate.html"
-    },
-    de: {
-      message: "Wir verwenden Google Analytics mit deiner Einwilligung, um zu verstehen, wie die Website genutzt wird. Es werden keine Analysedaten gesammelt, bevor du dich entscheidest.",
-      accept: "Akzeptieren",
-      decline: "Ablehnen",
-      privacy: "Datenschutzerklärung",
-      privacyUrl: "de/confidentialitate.html"
     }
   };
 
@@ -146,7 +129,7 @@
   function addSettingsButton() {
     var groups = document.querySelectorAll(".footer-links");
     if (!groups.length) return;
-    var labels = { en: "Cookie settings", ro: "Setări cookie", de: "Cookie-Einstellungen" };
+    var labels = { en: "Cookie settings" };
     var button = document.createElement("button");
     button.type = "button";
     button.textContent = labels[pageLanguage()];
